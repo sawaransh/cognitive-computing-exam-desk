@@ -273,3 +273,77 @@ Object.assign(solutions, {
     <p><strong>Document 1:</strong> learn, from and data tie for highest weight. <strong>Document 2:</strong> mimic, human and reasoning tie. Stop words were kept as the question instructed, so <em>from</em> remains in the first group.</p>
     <p>Zipf's law describes the tendency for word frequencies to decrease approximately as the inverse of frequency rank. A few common terms often appear across many documents and carry less information for distinguishing them. Here <em>cognitive</em> and <em>systems</em> appear in both documents, so df = N = 2 and log₁₀(N / df) = 0. Their TF-IDF is exactly zero under the printed formula.</p>`
 });
+
+Object.assign(solutions, {
+  'aux-1': `
+    <p>Sky has three values. AirTemp, Humidity, Wind, Water and Forecast each have two. EnjoySport is the target label.</p>
+    <h5>Hypothesis-space size</h5>
+    <p><strong>Semantic count: 973.</strong> There are 4 × 3⁵ = 972 tuples containing only concrete values and ?. All tuples with at least one ∅ accept no instance, so they contribute one additional meaning.</p>
+    <p><strong>Syntactic count: 5,120.</strong> Each position can be a concrete value, ? or ∅. There are therefore 5 × 4⁵ written tuples. The syntactic count is larger because it counts every spelling of the all-negative hypothesis separately.</p>
+    <h5>FIND-S trace</h5>
+    <table class="solution-table"><caption>Hypotheses in the attribute order printed in the paper</caption>
+      <thead><tr><th scope="col">Row</th><th scope="col">Hypothesis after the row</th></tr></thead>
+      <tbody><tr><th scope="row">Start</th><td>(∅, ∅, ∅, ∅, ∅, ∅)</td></tr>
+      <tr><th scope="row">1 · Yes</th><td>(Sunny, Warm, Normal, Strong, Warm, Same)</td></tr>
+      <tr><th scope="row">2 · Yes</th><td>(Sunny, Warm, ?, ?, Warm, Same)</td></tr>
+      <tr><th scope="row">3 · No</th><td>(Sunny, Warm, ?, ?, Warm, Same)</td></tr>
+      <tr><th scope="row">4 · Yes</th><td>(?, Warm, ?, ?, ?, ?)</td></tr></tbody></table>
+    <p><strong>Final hypothesis:</strong> (?, Warm, ?, ?, ?, ?). The negative third row is skipped, and only AirTemp remains fixed after all positive examples.</p>`,
+  'aux-2A': `
+    <p><strong>One solution:</strong> France violet, Spain blue, Switzerland blue, Italy rose.</p>
+    <ol><li>Assign France blue. Spain cannot be blue, so try jade first. Switzerland cannot be blue either, so it must be rose.</li>
+    <li>Italy can be blue or rose. Blue conflicts with France and rose conflicts with Switzerland. Backtrack. Switzerland has exhausted its colors. Trying the other admissible colors for Spain cannot resolve the France–Switzerland–Italy triangle, so eventually backtrack to France.</li>
+    <li>Assign France violet. Spain can be blue and Switzerland can be blue because they do not share an edge. Italy rejects blue against Switzerland and takes rose.</li></ol>
+    <p>The simulation tries each color in the order printed for its variable and records all rejections and returns.</p>`,
+  'aux-2B': `
+    <p><strong>Final domains:</strong> D(x₁) = {1}, D(x₂) = {2}, D(x₃) = {3}.</p>
+    <ol><li>Revise x₁ against x₂ for x₁ &lt; x₂. Only 1 has support, from x₂ = 2. Delete 2 and 3.</li>
+    <li>Revise x₂ against x₁. Only 2 is larger than the remaining x₁ value, so delete 1.</li>
+    <li>Revise the two inequality arcs between x₂ and x₃. The value x₂ = 2 still has support at x₃ = 3. For x₃, remove 2 because x₂ only has 2. Recheck any affected arcs until the queue is empty.</li></ol>`,
+  'aux-3A': `
+    <p>Keep the case as printed and treat <em>don’t</em> as one token. The vocabulary in first-appearance order is <strong>I, think, therefore, am, Can, you, don’t, know, who</strong>.</p>
+    <table class="solution-table"><caption>Bag-of-Words term counts in vocabulary order</caption>
+      <thead><tr><th scope="col">Document</th><th scope="col">Count vector</th></tr></thead>
+      <tbody><tr><th scope="row">D1</th><td>(2, 1, 1, 1, 0, 0, 0, 0, 0)</td></tr>
+      <tr><th scope="row">D2</th><td>(0, 1, 0, 0, 1, 1, 0, 0, 0)</td></tr>
+      <tr><th scope="row">D3</th><td>(3, 1, 1, 1, 0, 0, 2, 1, 1)</td></tr></tbody></table>
+    <p><strong>Drawbacks.</strong> BoW discards word order and grammar, so it can miss relationships and the effect of negation. Different forms or synonyms occupy separate columns. A large vocabulary gives sparse vectors, and high-frequency words can dominate raw counts.</p>
+    <p><strong>IDF = ln(3 / df).</strong> The term <em>think</em> appears in three documents and has IDF 0. <em>I, therefore, am</em> appear in two and have IDF ln(3/2) ≈ 0.4055. <em>Can, you, don’t, know, who</em> appear in one and have IDF ln 3 ≈ 1.0986. Repeated occurrences within a document affect BoW counts, but each document contributes at most one to df.</p>`,
+  'aux-3B': `
+    <p>The means are x̄ = 4.25 and ȳ = 17.5. The centered cross-product sum is 64.5 and the squared X deviation sum is 14.75. The least-squares slope is 64.5/14.75 = 258/59 and the intercept is −64/59.</p>
+    <p><strong>Fitted line:</strong> ŷ = (258x − 64)/59 ≈ 4.3729x − 1.0847.</p>
+    <table class="solution-table"><caption>Predictions and residuals e = y − ŷ</caption>
+      <thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">ŷ</th><th scope="col">e</th></tr></thead>
+      <tbody><tr><th scope="row">2</th><td>8</td><td>7.6610</td><td>0.3390</td></tr>
+      <tr><th scope="row">3</th><td>12</td><td>12.0339</td><td>−0.0339</td></tr>
+      <tr><th scope="row">5</th><td>20</td><td>20.7797</td><td>−0.7797</td></tr>
+      <tr><th scope="row">7</th><td>30</td><td>29.5254</td><td>0.4746</td></tr></tbody></table>
+    <p><strong>Prediction MSE</strong> = Σe²/4 = 14/59 ≈ <strong>0.2373</strong> squared score units. The residual variance estimate uses n − 2 degrees of freedom and is 28/59 ≈ 0.4746.</p>`,
+  'aux-4A': `
+    <p>Test H₀: μ = 20 months against H₁: μ ≠ 20 months with a two-tailed one-sample t-test. The population standard deviation is unknown, n = 7, and df = 6. The small-sample test assumes an approximately normal population.</p>
+    <p>The sample mean is 133/7 = 19. The sum of squared deviations from 19 is 82, so s = √(82/6) ≈ 3.6968 and the standard error is s/√7 ≈ 1.3973. This gives <strong>t = (19 − 20)/1.3973 ≈ −0.7157</strong>.</p>
+    <p>Since |t| = 0.7157 is less than 3.707, <strong>fail to reject H₀ at the 1% level</strong>. The sample does not give enough evidence to contradict the manufacturer's claim.</p>`,
+  'aux-4B.1': `
+    <p>A <strong>more general hypothesis</strong> covers every instance covered by a more specific hypothesis and may cover additional instances. A <strong>more specific hypothesis</strong> restricts more attributes or matches a smaller subset. For example, (Sunny, ?) is more general than (Sunny, Warm), because it accepts every temperature on sunny days. The all-? tuple accepts every instance, and a tuple with ∅ accepts none.</p>`,
+  'aux-4B.2': `
+    <p><strong>Case-based reasoning</strong> retrieves a similar stored case, reuses or adapts its solution, revises it after testing and can retain the new case. A help desk might reuse the fix for a similar device issue.</p>
+    <p><strong>Analogical reasoning</strong> transfers a relationship or structure from a familiar situation to a new one. For example, a traffic bottleneck can help explain limits on flow through a computer network. Both reuse prior knowledge, but analogy can work across different domains through a structural mapping.</p>`,
+  'aux-4B.3': solutions['dec25-2A'],
+  'aux-4B.4': `
+    <p><strong>Artificial intelligence</strong> is the broader field of building systems that perceive, learn, plan or decide, such as a robot that autonomously plans a route. <strong>Cognitive computing</strong> emphasizes contextual interpretation, learning from evidence, and reasoning that can support human judgment. A Watson-style assistant can rank options and present the evidence behind its recommendations. Cognitive systems use AI methods and often emphasize collaboration or decision support.</p>`,
+  'aux-5A': solutions['summer-5'],
+  'aux-5B': `
+    <ol><li><strong>Phonetics and phonology.</strong> Phonetics analyzes the speech sounds in “The dog barked loudly,” including their acoustic characteristics. Phonology identifies language-specific sound categories and patterns such as phonemes and stress.</li>
+      <li><strong>Morphology.</strong> Break <em>unhappiness</em> into prefix <em>un-</em>, base <em>happy</em> and nominal suffix <em>-ness</em>. The written y changes to i before the suffix.</li>
+      <li><strong>Lexical semantics.</strong> Identify the possible senses of <em>barked</em> and choose the dog's sharp vocalization in context. The word can also describe a person speaking sharply.</li>
+      <li><strong>Syntax.</strong> “The cat” is the subject noun phrase, “chased” is the verb, and “the mouse” is the direct object noun phrase.</li>
+      <li><strong>Semantic analysis.</strong> In “Mary gave John a book,” Mary is the giver or agent, a book is the transferred theme, and John is the recipient.</li></ol>`,
+  'aux-6.1': `
+    <p>A <strong>corpus</strong> is a collection of material, such as articles or transcripts, used for analysis or evidence. A <strong>taxonomy</strong> organizes concepts by hierarchy, for example Science → Computer Science → AI. An <strong>ontology</strong> defines domain concepts, attributes and relations, such as <em>Book writtenBy Author</em>. Together these resources supply evidence, organize it and help a system retrieve or infer related facts.</p>`,
+  'aux-6.2': `
+    <p><strong>Text analytics</strong> extracts structured insights from unstructured text. A typical workflow collects and cleans documents, tokenizes and normalizes them, represents the text with TF-IDF or embeddings, and then applies a method such as classification, entity recognition, sentiment scoring or topic discovery. A company can analyze reviews to track recurring complaints and sentiment by product.</p>`,
+  'aux-6.3': `
+    <p><strong>Image analytics</strong> converts visual inputs into usable information through tasks such as classification, object detection, segmentation or OCR. A workflow preprocesses the image, uses features or a trained vision model, and returns labels, locations or text. For example, an inspection camera can flag damaged components for a human to check.</p>`,
+  'aux-6.4': `
+    <p><strong>Common-sense reasoning</strong> uses everyday knowledge, context and defaults to make plausible inferences from incomplete information. A robot may infer that a wet floor is slippery and slow down. The default can be revised if it learns that the surface has high-grip treatment. Building broad, context-sensitive knowledge and handling exceptions are central challenges.</p>`
+});

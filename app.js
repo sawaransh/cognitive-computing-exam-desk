@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const state = { paper:'est', topic:'', marks:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
-const viewer = { paper:null, question:null, page:1 };
+const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const savedKey = 'cognitive-exam-desk.saved.v1';
 const doneKey = 'cognitive-exam-desk.done.v1';
 const paperKey = 'cognitive-exam-desk.paper.v1';
@@ -13,20 +13,28 @@ try {
 }
 
 function loadFlags(key) {
-  try {
-    const stored = JSON.parse(localStorage.getItem(key) || '[]');
-    return new Set(Array.isArray(stored) ? stored : []);
-  } catch {
-    return new Set();
-  }
+  const stored = JSON.parse(localStorage.getItem(key) || '[]');
+  return Array.isArray(stored) ? stored : [];
 }
 
-const saved = loadFlags(savedKey);
-const done = loadFlags(doneKey);
+function refreshFlags(key, flags) {
+  try {
+    const stored = loadFlags(key);
+    flags.clear();
+    stored.forEach(id=>flags.add(id));
+  } catch {
+    // Keep the current view usable when browser storage is unavailable.
+  }
+  return flags;
+}
+
+const saved = refreshFlags(savedKey,new Set());
+const done = refreshFlags(doneKey,new Set());
 const starts = {
   est:{'1A':.35,'1B':.51,'2A':.538,'2B':.591,'3A':.655,'3B':.832,'4A':.87,'4B':.043,'5A':.08,'5B':.24,'6A':.34,'6B':.72},
   dec25:{'1':.255,'2A':.58,'2B':.6,'2C':.64,'3A':.848,'3B':.236,'4A':.275,'4B':.324,'5A':.38,'5B':.488,'6A':.57,'6B':.602,'7A':.731,'7B':.857},
   ucs712:{'1A':.318,'1B':.381,'2A':.426,'2B':.449,'3A':.493,'3B':.664,'4A':.362,'4B':.441,'5A':.47,'5B':.546,'6A':.579,'6B':.627},
+  aux:{'1':.246,'2A':.561,'2B':.767,'3A':.82,'3B':.039,'4A':.224,'4B.1':.298,'4B.2':.333,'4B.3':.348,'4B.4':.363,'5A':.392,'5B':.646,'6.1':.83,'6.2':.862,'6.3':.877,'6.4':.894},
   summer:{'1A':.355,'1B':.547,'2A':.626,'2B':.702,'3A':.825,'3B':.136,'4A':.214,'4B':.323,'5':.373,'6A':.743,'6B':.815}
 };
 const escapeHtml = str => String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -48,23 +56,31 @@ function showProgress() {
   byId('progress').textContent = `${completed} / ${rows.length} done`;
 }
 
-function setDone(id, checked) {
-  if (checked) done.add(id);
-  else done.delete(id);
-  try { localStorage.setItem(doneKey,JSON.stringify([...done])); } catch {}
-  showProgress();
+function storeFlag(key, flags, id, checked) {
+  refreshFlags(key,flags);
+  if (checked) flags.add(id);
+  else flags.delete(id);
+  try { localStorage.setItem(key,JSON.stringify([...flags])); } catch {}
+}
 
+function showDone() {
+  showProgress();
   if (state.completion) {
     showRows();
   } else {
-    const row = byId('rows').querySelector(`[data-id="${id}"]`);
-    if (row) {
+    byId('rows').querySelectorAll('tr[data-id]').forEach(row=>{
+      const checked = done.has(row.dataset.id);
       row.querySelector('.done-box').checked = checked;
       row.classList.toggle('is-done',checked);
-    }
+    });
   }
   const viewerDone = byId('viewer-done');
-  if (viewerDone && viewer.question?.id === id) viewerDone.checked = checked;
+  if (viewerDone) viewerDone.checked = done.has(viewer.question.id);
+}
+
+function setDone(id, checked) {
+  storeFlag(doneKey,done,id,checked);
+  showDone();
 }
 
 function showPaper() {
@@ -73,13 +89,15 @@ function showPaper() {
   byId('paper-title').textContent = paper?.name || 'All question papers';
   byId('paper-code').textContent = paper?.code || 'UCS420 + UCS712';
   byId('paper-date').textContent = paper?.date || '2024–2026';
-  byId('paper-rule').textContent = paper?.rule || 'Browse the four papers in your study priority order.';
+  byId('paper-rule').textContent = paper?.rule || `Browse the ${papers.length} papers in your study priority order.`;
   byId('preview').hidden = !paper;
-  byId('max-marks').textContent = paper ? paper.max + ' marks' : '40–50 per paper';
+  const totals = papers.map(item=>item.max);
+  byId('max-marks').textContent = paper ? paper.max + ' marks' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
   byId('explorer-help').textContent = 'Open a question for its original page, lecture references and worked solution.';
   showProgress();
+  byId('paper-picker').value = state.paper;
   byId('papers').querySelectorAll('button').forEach(button => {
     if (button.dataset.paper === state.paper) button.setAttribute('aria-current','true');
     else button.removeAttribute('aria-current');
@@ -130,6 +148,8 @@ function showRows() {
     marks:(a,b) => a.marks-b.marks
   };
   matched.sort((a,b) => state.direction * compare[state.sort](a,b) || compare.number(a,b));
+  const sortValue = `${state.sort}:${state.direction}`;
+  byId('mobile-sort').value = sortValue;
   document.querySelectorAll('th[data-key]').forEach(th => {
     const current = th.dataset.key === state.sort;
     if (current) th.setAttribute('aria-sort',state.direction === 1 ? 'ascending' : 'descending');
@@ -142,15 +162,15 @@ function showRows() {
   byId('mode').textContent = state.savedOnly ? 'Saved questions only' : '';
   byId('rows').innerHTML = matched.length ? matched.map(q => {
     const label = questionLabel(q);
-    const location = state.paper === 'all' ? q.paper.code+' · '+q.paper.date.slice(-4)+' · '+pageLabel(q) : pageLabel(q);
+    const location = state.paper === 'all' ? q.paper.code+' · '+q.paper.name+' · '+pageLabel(q) : pageLabel(q);
     const fullLabel = escapeHtml(label+', '+q.paper.code+' '+q.paper.name);
-    return `<tr data-id="${q.id}" class="${done.has(q.id) ? 'is-done' : ''}">
-      <td class="q-cell"><button type="button" class="question" aria-label="Preview ${label}, ${escapeHtml(q.paper.code+' '+q.paper.name)}">${label}</button><span class="page-label">${location}</span></td>
-      <td class="topics-cell">${q.topics.map(topic => `<button type="button" class="tag" data-topic="${escapeHtml(topic)}" title="Filter by ${escapeHtml(topic)}">${escapeHtml(topic)}</button>`).join('')}</td>
-      <td class="description"><strong>${escapeHtml(q.subtopic)}</strong><small>${escapeHtml(q.prompt)}</small></td>
-      <td class="mark-cell"><strong>${q.marks} pts</strong><small>${percent(q.marks,q.paper.max)} of exam</small></td>
-      <td class="done-cell"><label><input type="checkbox" class="done-box" aria-label="Mark ${fullLabel} as done" ${done.has(q.id) ? 'checked' : ''}></label></td>
-      <td><button type="button" class="save" aria-pressed="${saved.has(q.id)}" aria-label="Save ${label}, ${escapeHtml(q.paper.code+' '+q.paper.name)}">${saved.has(q.id) ? '★' : '☆'}</button></td>
+    return `<tr role="row" data-id="${q.id}" class="${done.has(q.id) ? 'is-done' : ''}">
+      <td role="cell" class="q-cell"><button type="button" class="question" aria-label="Preview ${fullLabel}">${label}</button><span class="page-label">${escapeHtml(location)}</span></td>
+      <td role="cell" class="topics-cell">${q.topics.map(topic => `<button type="button" class="tag" data-topic="${escapeHtml(topic)}" title="Filter by ${escapeHtml(topic)}">${escapeHtml(topic)}</button>`).join('')}</td>
+      <td role="cell" class="description"><strong>${escapeHtml(q.subtopic)}</strong><small>${escapeHtml(q.prompt)}</small></td>
+      <td role="cell" class="mark-cell"><strong>${q.marks} pts</strong><small>${percent(q.marks,q.paper.max)} of exam</small></td>
+      <td role="cell" class="done-cell"><label><input type="checkbox" class="done-box" aria-label="Mark ${fullLabel} as done" ${done.has(q.id) ? 'checked' : ''}><span class="mobile-only">Done</span></label></td>
+      <td role="cell" class="save-cell"><button type="button" class="save" aria-pressed="${saved.has(q.id)}" aria-label="Save ${fullLabel}">${saved.has(q.id) ? '★' : '☆'}</button></td>
     </tr>`;
   }).join('') : '<tr><td class="empty" colspan="6">No questions match this view. Try clearing a filter or choosing another paper.</td></tr>';
 }
@@ -164,6 +184,14 @@ function filterTopic(topic) {
   byId('topic').value = state.topic;
   showRows();
   byId('topic').focus();
+}
+
+function showViewerPane(pane) {
+  byId('viewer-body').dataset.pane = pane;
+  byId('pane-question').setAttribute('aria-pressed',pane === 'question');
+  byId('pane-scan').setAttribute('aria-pressed',pane === 'scan');
+  byId('viewer').scrollTop = 0;
+  if (pane === 'scan') requestAnimationFrame(alignScan);
 }
 
 function openViewer(paper, question=null) {
@@ -209,21 +237,28 @@ function chooseQuestion(question) {
     }, {once:true});
   }
   document.querySelector('.viewer-text').scrollTop = 0;
+  showViewerPane(question ? 'question' : 'scan');
   showPage(question?.page || 1, Boolean(question));
+}
+
+function alignScan() {
+  const img = byId('scan');
+  if (!viewer.scrollPending || !img.complete || !img.clientHeight) return;
+  const fraction = starts[viewer.paper.id]?.[viewer.question?.number] || 0;
+  byId('scan-scroll').scrollTo({top:Math.max(0,img.clientHeight * fraction - 28),left:0});
+  viewer.scrollPending = false;
 }
 
 function showPage(page, align=false) {
   viewer.page = page;
+  viewer.scrollPending = align;
   const img = byId('scan');
   const scroller = byId('scan-scroll');
   byId('prev').disabled = page === 1;
   byId('next').disabled = page === viewer.paper.pages;
   byId('page-status').textContent = `Page ${page} of ${viewer.paper.pages}`;
   img.alt = `Original ${viewer.paper.code} ${viewer.paper.name}, page ${page}. Readable question details are available in the question selector.`;
-  const alignScan = () => {
-    const fraction = align ? starts[viewer.paper.id][viewer.question.number] : 0;
-    scroller.scrollTo({top:Math.max(0,img.clientHeight * fraction - 28),left:0});
-  };
+  scroller.scrollTo(0,0);
   img.onload = alignScan;
   img.src = asset(`papers/${viewer.paper.id}-${page}.jpg`);
   if (img.complete) requestAnimationFrame(alignScan);
@@ -232,14 +267,26 @@ function showPage(page, align=false) {
 byId('papers').innerHTML = papers.map(p =>
   `<button type="button" class="paper-tab" data-paper="${p.id}"><span class="tab-top"><strong>${p.code}</strong><small>${p.priority}</small></span><span class="tab-name">${p.name}</span></button>`
 ).join('') + '<button type="button" class="paper-tab all-paper" data-paper="all"><span class="tab-name">All papers</span></button>';
-byId('papers').addEventListener('click', event => {
-  const button = event.target.closest('button[data-paper]');
-  if (!button) return;
+byId('paper-picker').innerHTML = option('all','All papers') + papers.map(p=>option(p.id,`${p.code} · ${p.name}`)).join('');
+
+function selectPaper(id) {
   const savedOnly = state.savedOnly;
   clearFilters();
   state.savedOnly = savedOnly;
-  state.paper = button.dataset.paper;
+  state.paper = id;
   showPaper();
+}
+
+byId('papers').addEventListener('click', event => {
+  const button = event.target.closest('button[data-paper]');
+  if (button) selectPaper(button.dataset.paper);
+});
+byId('paper-picker').addEventListener('change',event=>selectPaper(event.target.value));
+byId('mobile-sort').addEventListener('change',event=>{
+  const [sort,direction] = event.target.value.split(':');
+  state.sort = sort;
+  state.direction = Number(direction);
+  showRows();
 });
 byId('review').addEventListener('click', () => {
   const turnOn = !state.savedOnly;
@@ -282,9 +329,7 @@ byId('rows').addEventListener('click', event => {
   if (tag) {
     filterTopic(tag.dataset.topic);
   } else if (event.target.closest('.save')) {
-    if (saved.has(q.id)) saved.delete(q.id);
-    else saved.add(q.id);
-    try { localStorage.setItem(savedKey,JSON.stringify([...saved])); } catch {}
+    storeFlag(savedKey,saved,q.id,!saved.has(q.id));
     showRows();
     (byId('rows').querySelector(`[data-id="${q.id}"] .save`) || byId('review')).focus();
   } else {
@@ -302,6 +347,8 @@ byId('transcript').addEventListener('change', event => {
 });
 byId('preview').addEventListener('click', () => openViewer(activePaper()));
 byId('close').addEventListener('click', () => byId('viewer').close());
+byId('pane-question').addEventListener('click',()=>showViewerPane('question'));
+byId('pane-scan').addEventListener('click',()=>showViewerPane('scan'));
 byId('jump').addEventListener('change', event => chooseQuestion(questions.find(q => q.id === event.target.value)));
 byId('prev').addEventListener('click', () => showPage(viewer.page-1));
 byId('next').addEventListener('click', () => showPage(viewer.page+1));
@@ -313,15 +360,13 @@ byId('zoom').addEventListener('change', event => {
   scroller.scrollTop = fraction * img.clientHeight;
 });
 window.addEventListener('storage', event => {
-  if (event.key !== savedKey && event.key !== doneKey && event.key !== null) return;
-  for (const [key, flags] of [[savedKey, saved], [doneKey, done]]) {
-    if (event.key !== key && event.key !== null) continue;
-    flags.clear();
-    loadFlags(key).forEach(id => flags.add(id));
+  if (event.key === doneKey || event.key === null) {
+    refreshFlags(doneKey,done);
+    showDone();
   }
-  showProgress();
-  showRows();
-  const viewerDone = byId('viewer-done');
-  if (viewerDone) viewerDone.checked = done.has(viewer.question.id);
+  if (event.key === savedKey || event.key === null) {
+    refreshFlags(savedKey,saved);
+    showRows();
+  }
 });
 showPaper();

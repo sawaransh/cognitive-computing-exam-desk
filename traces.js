@@ -3,8 +3,8 @@ const step = (title, explanation, headers = [], rows = [], lists = []) =>
 const tuple = values => '('+values.join(', ')+')';
 const rounded = (number, digits=4) => Number(number.toFixed(digits)).toString();
 
-function arcTrace(names, edges) {
-  const domains = names.map(() => [1,2,3]);
+function arcTrace(names, edges, initial = names.map(() => [1,2,3])) {
+  const domains = initial.map(domain=>[...domain]);
   const arcs = edges.flatMap(([x,y,relation,test]) => [
     {from:x,to:y,rule:`${names[x]} ${relation} ${names[y]}`,test},
     {from:y,to:x,rule:`${names[x]} ${relation} ${names[y]}`,test:(a,b) => test(b,a)}
@@ -45,14 +45,15 @@ function arcTrace(names, edges) {
 }
 
 function backtrackingTrace(variables, values, constraints) {
+  const domains = Array.isArray(values) ? Object.fromEntries(variables.map(name=>[name,values])) : values;
   const assignment = new Map();
   const board = (title,description) => step(title,description,['Variable','Current value'],
     variables.map(name=>[name,assignment.get(name) ?? 'Unassigned']));
-  const frames = [board('Start with no assignments','Variable order: '+variables.join(' → ')+'. Value order: '+values.join(', ')+'.')];
+  const frames = [board('Start with no assignments','Variable order: '+variables.join(' → ')+'. Domains in trial order: '+variables.map(name=>name+' '+tuple(domains[name])).join(', ')+'.')];
   function search(index) {
     if (index===variables.length) return true;
     const variable=variables[index];
-    for (const value of values) {
+    for (const value of domains[variable]) {
       assignment.set(variable,value);
       const violated=constraints.filter(([left,right,,test])=>
         assignment.has(left) && assignment.has(right) && !test(assignment.get(left),assignment.get(right)));
@@ -99,7 +100,9 @@ function conceptTraces(question) {
   const top=attributes.map(()=>any);
   const startDomain=domains.reduce((all,domain)=>all.flatMap(h=>[...domain,any].map(value=>[...h,value])),[[]]);
   let h=bottom, version=[bottom,...startDomain], specific=[bottom], general=[top];
-  const find = [step('Start at the most specific hypothesis','∅ accepts no value.',attributes,[h])];
+  const findFrame = (title,description)=>step(title,description,['Attribute','Current constraint'],
+    attributes.map((attribute,i)=>[attribute,h[i]]));
+  const find = [findFrame('Start at the most specific hypothesis','∅ accepts no value.')];
   const allVersion = [step('List the semantic hypothesis space',`${version.length} hypotheses: each concrete value or ?, plus one hypothesis that matches nothing.`,[],[],
     [['All initial hypotheses',version.map(tuple)]])];
   const boundaries = (title,description)=>step(title,description,['Boundary','Hypothesis'],
@@ -110,7 +113,7 @@ function conceptTraces(question) {
     const title = 'Process training row '+(i+1);
     const observation = rowDescription(values,positive);
     if (positive) h=h.map((value,j)=>value===none?values[j]:value===values[j]?value:any);
-    find.push(step(title,observation+' '+(positive?'Keep matching values and generalize disagreements to ?. An ∅ position takes its first positive value.':'FIND-S skips negative examples.'),attributes,[h]));
+    find.push(findFrame(title,observation+' '+(positive?'Keep matching values and generalize disagreements to ?. An ∅ position takes its first positive value.':'FIND-S skips negative examples.')));
 
     const removed=version.filter(hypothesis=>covers(hypothesis,values)!==positive);
     version=version.filter(hypothesis=>covers(hypothesis,values)===positive);
@@ -142,8 +145,10 @@ function conceptTraces(question) {
   ];
 }
 
+const documentTokens = question => question.data.split('\n').map(line=>line.slice(line.indexOf(': ')+2).split(' '));
+
 function tfTrace(question, base10=false) {
-  const docs = question.data.split('\n').map(line=>line.slice(line.indexOf(': ')+2).split(' '));
+  const docs = documentTokens(question);
   const vocabulary = [...new Set(docs.flat())];
   const logarithm = base10?Math.log10:Math.log;
   const logLabel = base10?'log₁₀':'ln';
@@ -210,6 +215,66 @@ function bayesTrace() {
   return frames;
 }
 
+function bagOfWordsTrace(question) {
+  const docs = documentTokens(question);
+  const vocabulary = [...new Set(docs.flat())];
+  const frames = [step('Tokenize each document','Keep case and treat don’t as one token.',['Document','Tokens'],
+    docs.map((doc,i)=>[i+1,doc.join(' · ')])),
+    step('Build the vocabulary','List each unique token in the order it first appears.',['Feature','Term'],vocabulary.map((term,i)=>[i+1,term]))];
+  docs.forEach((doc,i)=>{
+    const vector = vocabulary.map(term=>doc.filter(token=>token===term).length);
+    frames.push(step('Count the tokens in D'+(i+1),'The count vector in vocabulary order is '+tuple(vector)+'.',
+      ['Term','Count'],vocabulary.map((term,j)=>[term,vector[j]])));
+  });
+  vocabulary.forEach(term=>{
+    const matched = docs.flatMap((doc,i)=>doc.includes(term)?['D'+(i+1)]:[]);
+    frames.push(step('Compute IDF for “'+term+'”', 'Count documents containing the term. Repetition within a document does not increase df.',
+      ['Documents','df','IDF'],[[matched.join(', '),matched.length,rounded(Math.log(docs.length/matched.length),6)]]));
+  });
+  return frames;
+}
+
+function fitAuxRegression() {
+  const points = [[2,8],[3,12],[5,20],[7,30]];
+  const mean = axis=>points.reduce((sum,point)=>sum+point[axis],0)/points.length;
+  const [xMean,yMean] = [mean(0),mean(1)];
+  const deviations = points.map(([x,y])=>[x,x-xMean,y-yMean,(x-xMean)*(y-yMean),(x-xMean)**2]);
+  const sxy = deviations.reduce((sum,row)=>sum+row[3],0);
+  const sxx = deviations.reduce((sum,row)=>sum+row[4],0);
+  const slope = sxy/sxx;
+  const intercept = yMean-slope*xMean;
+  const residuals = points.map(([x,y])=>y-(slope*x+intercept));
+  const frames = [
+    step('Compute the means','Use all four paired observations.',['Mean X','Mean Y'],[[xMean,yMean]]),
+    step('Compute deviation products','Add the centered cross-products and the squared x deviations.',['x','x − x̄','y − ȳ','Cross-product','Squared x deviation'],[...deviations,['Total','—','—',sxy,sxx]]),
+    step('Fit the line','Slope = '+sxy+' / '+sxx+' ≈ '+rounded(slope)+'. Intercept = ȳ − slope × x̄ ≈ '+rounded(intercept)+'.')
+  ];
+  points.forEach(([x,y],i)=>frames.push(step('Find the fitted value for x = '+x,'Compute the fitted score and subtract it from the observed score.',
+    ['Observed y','Fitted score','Residual','Squared residual'],[[y,rounded(slope*x+intercept),rounded(residuals[i]),rounded(residuals[i]**2)]])));
+  const sse = residuals.reduce((sum,value)=>sum+value**2,0);
+  frames.push(step('Average squared residuals','Divide the sum of squared errors by four for prediction MSE.',['SSE','MSE'],[[rounded(sse),rounded(sse/points.length)]]));
+  return frames;
+}
+
+function auxTTest() {
+  const lifetimes = [19,21,25,16,17,14,21];
+  const count = lifetimes.length;
+  const mean = lifetimes.reduce((a,b)=>a+b,0)/count;
+  const deviations = lifetimes.map(value=>(value-mean)**2);
+  const sse = deviations.reduce((a,b)=>a+b,0);
+  const deviation = Math.sqrt(sse/(count-1));
+  const standardError = deviation/Math.sqrt(count);
+  const t = (mean-20)/standardError;
+  return [
+    step('State the hypotheses','H₀: μ = 20. H₁: μ ≠ 20. Use a two-tailed one-sample t-test at 1% significance.'),
+    step('Find the sample mean','The values sum to 133. Divide by 7 to get 19 months.'),
+    step('Find the sample standard deviation','Sum the squared deviations to get 82. Divide by 6, then take the square root.',
+      ['Lifetime','Squared deviation'],lifetimes.map((value,i)=>[value,deviations[i]])),
+    step('Compute t','Use (sample mean − 20) / standard error.',['Sample s','Standard error','t'],[[rounded(deviation),rounded(standardError),rounded(t)]]),
+    step('Apply the two-tailed decision rule','The magnitude '+rounded(Math.abs(t))+' is below 3.707. Fail to reject H₀ at 1%.')
+  ];
+}
+
 const numberConstraints = [['X','Y','≠',unequal],['Y','Z','≠',unequal],['X','Z','<',smaller]];
 const mapConstraints = [
   ['WA','NT'],['WA','SA'],['NT','SA'],['NT','Q'],['SA','Q'],
@@ -234,6 +299,16 @@ const traceFactories = {
   'dec25-5A': q => [{name:'TF-IDF',steps:tfTrace(q)}],
   'ucs712-3B': () => [{name:'Naïve Bayes',steps:bayesTrace()}],
   'ucs712-4A': () => [{name:'K-means · two iterations',steps:kmeansTrace()}],
+  'aux-1': conceptTraces,
+  'aux-2A': () => [{name:'Chronological backtracking',steps:backtrackingTrace(
+    ['France','Spain','Switzerland','Italy'],
+    {France:['Blue','Violet'],Spain:['Blue','Jade','Rose','Violet'],Switzerland:['Blue','Rose'],Italy:['Blue','Rose']},
+    [['France','Spain'],['France','Switzerland'],['France','Italy'],['Switzerland','Italy']].map(([a,b])=>[a,b,'≠',unequal]))}],
+  'aux-2B': () => [{name:'AC-3',steps:arcTrace(['x₁','x₂','x₃'],[[0,1,'<',smaller],[1,2,'≠',unequal]],[[1,2,3],[1,2],[2,3]])}],
+  'aux-3A': q => [{name:'Bag of Words and IDF',steps:bagOfWordsTrace(q)}],
+  'aux-3B': () => [{name:'Least-squares regression',steps:fitAuxRegression()}],
+  'aux-4A': () => [{name:'One-sample t-test',steps:auxTTest()}],
+  'aux-5A': () => traceFactories['summer-5'](),
   'summer-4A': () => [
     {name:'Backtracking · values 1, 2, 3',steps:backtrackingTrace(['X','Y','Z'],[1,2,3],numberConstraints)},
     {name:'Backtracking · values 3, 2, 1',steps:backtrackingTrace(['X','Y','Z'],[3,2,1],numberConstraints)}

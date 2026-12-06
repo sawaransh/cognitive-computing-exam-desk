@@ -2,6 +2,7 @@ const papers = [
   {id:'est', code:'UCS420', name:'EST · May 2025', date:'26 May 2025', priority:'Start here', max:50, pages:2, rule:'Attempt any 5 of 6 questions, including both parts.', file:'EST2025UCS420.pdf'},
   {id:'dec25', code:'UCS712', name:'EST · Dec 2025', date:'19 Dec 2025', priority:'Next', max:50, pages:2, rule:'Attempt any 4 of 7 questions with all parts (48 marks), plus 2 marks for following the page-number instruction.', file:'UCS712_EST_O_DEC25.pdf'},
   {id:'ucs712', code:'UCS712', name:'EST · Dec 2024', date:'13 Dec 2024', priority:'Next', max:50, pages:2, rule:'Attempt any 5 of 6 questions with all subparts.', file:'UCS712.PDF'},
+  {id:'aux', code:'UCS420', name:'Auxiliary · Aug 2025', date:'22 Aug 2025', priority:'Then', max:100, pages:2, rule:'Attempt any 5 of 6 questions in order, including all parts of each attempted question. Write the response page numbers on the front of the answer sheet.', file:'UCS420_AUX_O_Aug-Sep2025.pdf'},
   {id:'summer', code:'UCS420', name:'Summer EST · Jul 2026', date:'20 Jul 2026', priority:'Then', max:40, pages:2, rule:'Attempt any 5 of 6 questions with all subparts.', file:'UCS420_SUM_EST_E_July2026.pdf'}
 ];
 const lectures = {
@@ -72,6 +73,24 @@ ucs712: [
 ['5B',5,2,[M],'Reinforcement learning and spam filtering','Explain how a system can play chess using reinforcement learning and outline the steps for designing an email spam filter.','ml'],
 ['6A',5,2,[H,F],'Test tails; Watson question analysis','Discuss one- and two-tailed hypothesis testing with examples. Define question analysis and classification in IBM Watson services.','stats,watson'],
 ['6B',5,2,[R,A],'Meta-reasoning and predictive analytics','Write short notes with examples on meta-reasoning and predictive analytics.','meta,analytics']
+],
+aux: [
+['1',20,1,[L],'FIND-S and hypothesis-space size','Count the semantically and syntactically distinct hypotheses, explain the difference, and trace FIND-S after each EnjoySport training row.','concept','Columns: Sky, AirTemp, Humidity, Wind, Water, Forecast → EnjoySport\n1: Sunny, Warm, Normal, Strong, Warm, Same → Yes\n2: Sunny, Warm, High, Weak, Warm, Same → Yes\n3: Rainy, Cold, High, Strong, Warm, Change → No\n4: Cloudy, Warm, High, Strong, Cool, Change → Yes'],
+['2A',10,1,[C],'Chronological backtracking and map coloring','Color the four countries in the map using chronological backtracking, so neighbors have different colors.','csp','France x₁: {Blue, Violet}. Spain x₂: {Blue, Jade, Rose, Violet}. Switzerland x₃: {Blue, Rose}. Italy x₄: {Blue, Rose}. Edges: France–Spain, France–Switzerland, France–Italy, Switzerland–Italy.'],
+['2B',10,1,[C],'AC-3 and arc consistency','Simulate AC-3 and give the final domain of each variable.','csp','D(x₁) = {1, 2, 3}, D(x₂) = {1, 2}, D(x₃) = {2, 3}. Constraints: x₁ < x₂ and x₂ ≠ x₃.'],
+['3A',10,1,[N],'Bag of Words and inverse document frequency','Build the Bag of Words model, explain its drawbacks, and compute IDF for every unique term.','tf','Document 1: I think therefore I am\nDocument 2: Can you think\nDocument 3: I don’t think therefore I don’t know who I am'],
+['3B',10,2,[M],'Least squares, residuals and MSE','Fit a regression line from study hours to MST scores. Compute each fitted value, each residual and the mean squared error.','linear','(Study hours, MST score): (2, 8), (3, 12), (5, 20), (7, 30).'],
+['4A',10,2,[H],'Two-tailed one-sample t-test','At the 1% significance level, test the claim that mean thermometer life is 20 months. The paper gives the critical t value as 3.707.','stats','Lifetimes in months: 19, 21, 25, 16, 17, 14, 21.'],
+['4B.1',2.5,2,[L],'General and specific hypotheses','Compare general (called generic in the paper) and specific hypotheses.','concept'],
+['4B.2',2.5,2,[R],'Case-based and analogical reasoning','Compare case-based reasoning with analogical reasoning.','reason'],
+['4B.3',2.5,2,[L],'Concept learning and explanation-based learning','Compare concept learning with explanation-based learning.','ebl'],
+['4B.4',2.5,2,[F],'Cognitive computing and artificial intelligence','Compare cognitive computing with artificial intelligence.','ai'],
+['5A',10,2,[M],'Logistic regression and probability threshold','Using score Y = −64 + 2 × hours studied, calculate the pass probability at 33 hours and compare with the recorded outcome. Find the hours required for at least a 95% pass probability.','ml','Hours → result (1 = pass, 0 = fail): 29 → 0, 15 → 0, 33 → 1, 28 → 1, 39 → 1.'],
+['5B',10,2,[N],'Phonology, morphology, lexical semantics, syntax and semantics','Explain phonetics or phonology for a spoken sentence, the morphology of “unhappiness,” the lexical meaning of “barked,” the syntax of a cat chasing a mouse, and the roles in Mary giving John a book.','nlp'],
+['6.1',5,2,[K],'Corpus, ontologies and taxonomies','Write a short note on a corpus, ontologies and taxonomies.','ontology'],
+['6.2',5,2,[A,N],'Text analytics','Write a short note on text analytics.','text'],
+['6.3',5,2,[A],'Image analytics','Write a short note on image analytics.','image'],
+['6.4',5,2,[R],'Common-sense reasoning','Write a short note on common-sense reasoning.','reason,common']
 ],
 summer: [
 ['1A',4,1,[R],'Deductive, abductive, inductive and non-monotonic reasoning','Identify the reasoning type in each scenario: iron expands on heating, wet grass suggests rain, observed black crows suggest all crows are black, and learning Tweety is a penguin revises the conclusion that it flies.','reason'],

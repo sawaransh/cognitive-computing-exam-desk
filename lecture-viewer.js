@@ -6,6 +6,7 @@ const image = byId('lecture-slide');
 const scroller = byId('slides-viewport');
 const transcript = byId('lecture-transcript');
 const jump = byId('slide-number');
+const picker = byId('lecture-picker');
 const links = new Map();
 let visits = {last:null, slides:{}};
 
@@ -94,6 +95,7 @@ function showDeck(deck, slide, fromClick=false) {
     if (id === deck.id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  picker.value = deck.id;
 
   if (fromClick) history.pushState(null,'',slideLink(deck,slide));
   showSlide(slide,false);
@@ -133,19 +135,31 @@ for (const deck of lectureCatalog) {
   });
   links.set(deck.id,link);
   byId('lecture-list').append(link);
+  const choice = document.createElement('option');
+  choice.value = deck.id;
+  choice.textContent = `Lecture ${deck.number} · ${deck.title}`;
+  picker.append(choice);
 }
 
+picker.addEventListener('change',event=>{
+  const deck = lectureCatalog.find(item=>item.id === event.target.value);
+  if (deck) showDeck(deck,validSlide(visits.slides[deck.id],deck) || 1,true);
+});
 byId('lecture-search').addEventListener('input',event=>{
   const normalize = text => text.toLowerCase().replace(/–/g,'-');
   const terms = normalize(event.target.value).trim().split(/\s+/);
   let visible = 0;
-  for (const deck of lectureCatalog) {
+  for (const [index,deck] of lectureCatalog.entries()) {
     const available = normalize(`Lecture ${deck.number} ${deck.title} ${deck.filename}`);
     const match = terms.every(term=>available.includes(term));
     links.get(deck.id).hidden = !match;
+    picker.options[index+1].hidden = !match;
+    picker.options[index+1].disabled = !match;
     if (match) visible++;
   }
   byId('no-lectures').hidden = visible > 0;
+  picker.disabled = visible === 0;
+  picker.value = links.get(position.deck.id).hidden ? '' : position.deck.id;
 });
 byId('slide-prev').addEventListener('click',()=>showSlide(position.slide-1));
 byId('slide-next').addEventListener('click',()=>showSlide(position.slide+1));

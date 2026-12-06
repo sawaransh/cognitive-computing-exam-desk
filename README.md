@@ -1,6 +1,6 @@
 # Cognitive Computing Exam Desk
 
-An offline-capable study site for four Cognitive Computing past papers. It includes the original paper scans, 49 worked answers, and step-through simulations.
+An offline-capable study site for five Cognitive Computing past papers. It includes the original paper scans, 65 worked answers, and step-through simulations.
 
 ## GitHub Pages
 

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#18172b">
 <meta name="description" content="Browse and read the Cognitive Computing lecture slides.">
 <title>Lectures · Cognitive Computing Exam Desk</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=aux-mobile">
 <script defer src="lecture-catalog.js"></script>
-<script defer src="lecture-viewer.js"></script>
+<script defer src="lecture-viewer.js?v=aux-mobile"></script>
 </head>
 <body>
 <a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
@@ -18,6 +18,9 @@
     <h2 id="library-title">Lecture library</h2>
     <label for="lecture-search" class="sr">Find a lecture</label>
     <input type="search" id="lecture-search" placeholder="Find a lecture">
+    <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
+      <option value="" disabled>Choose a matching lecture</option>
+    </select>
     <nav id="lecture-list" aria-labelledby="library-title"></nav>
     <p id="no-lectures" hidden>No lectures match your search.</p>
   </aside>
