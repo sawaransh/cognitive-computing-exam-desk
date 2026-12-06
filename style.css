@@ -60,3 +60,45 @@ tbody tr.is-done:hover{background:#eef4ee}
 .trace-list ul{max-height:12rem;overflow:auto;padding-left:24px;margin:4px 8px 7px 0}
 .trace-list li{font-size:.8rem;margin:2px 0}
 .trace-list p{padding:0 8px}
+
+.site-tabs{display:flex;align-self:stretch;align-items:center;gap:4px;margin-left:auto}
+.site-tabs a{color:#e9e3fa;text-decoration:none;padding:7px 10px;border-radius:7px;font-size:.86rem;font-weight:650;white-space:nowrap}
+.site-tabs a:hover,.site-tabs a[aria-current=page]{background:#40365f;color:white}
+.site-tabs+.review{margin-left:0}
+.lecture-library input{margin-bottom:10px}
+.lecture-link{text-decoration:none}
+.lecture-link[aria-current=page]{background:#ece7fd;border-color:#ae9ce8;box-shadow:inset 3px 0 var(--purple)}
+.lecture-link-meta{color:var(--muted);font-size:.78rem}
+#no-lectures{font-size:.88rem;color:var(--muted)}
+.lecture-hero{margin-bottom:14px;min-height:114px}
+.lecture-hero h1{font-size:clamp(1.4rem,3.4vw,2.35rem);margin-bottom:3px}
+.slide-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 12px;color:var(--muted);font-size:.85rem}
+#slide-status{min-width:94px;text-align:center;font-variant-numeric:tabular-nums}
+#slide-jump,.slide-zoom{display:flex;align-items:center;gap:6px}
+#slide-jump{margin-left:auto}
+#slide-number{width:4.3rem;padding-right:4px}
+.slide-zoom select{width:auto}
+.slides-viewport{padding:10px;min-height:140px;max-height:72dvh;overflow:auto;background:#e7e4f1}
+.slides-viewport img{margin:auto;display:block;max-width:100%;max-height:66dvh;width:auto;height:auto;background:white;border-radius:2px;box-shadow:0 1px 4px #231e4a25}
+.slides-viewport img.is-zoomed{max-width:none;max-height:none;margin:0}
+#slide-error{padding:12px;text-align:center}
+.lecture-transcript{padding:11px 14px;border-top:1px solid var(--line)}
+.lecture-transcript summary{color:var(--purple);font-size:.88rem;font-weight:700;cursor:pointer}
+#slide-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;line-height:1.5;margin:10px 0 0}
+@media(max-width:740px){
+  .lecture-library nav{margin-bottom:7px}
+  .lecture-library nav .lecture-link{min-width:150px;width:165px;flex:none;white-space:normal}
+  .lecture-hero{min-height:102px;margin-bottom:9px}
+  .slide-tools{padding:8px}
+  .slides-viewport img{max-height:57dvh}
+}
+@media(max-width:590px){
+  .top-inner{gap:7px}
+  .top .course,.top .top-divider{display:none}
+}
+@media(max-width:380px){
+  .top .logo{display:none}
+  .site-tabs a{padding:7px}
+  .top .review{padding:6px 8px}
+  #slide-jump{margin-left:0}
+}
