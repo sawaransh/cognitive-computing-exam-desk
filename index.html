@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18172b">
+<meta name="description" content="Search, filter and preview Cognitive Computing past-paper questions.">
+<title>Cognitive Computing Exam Desk</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="solutions.js"></script>
+<script defer src="traces.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to questions</a>
+<header class="top"><div class="top-inner"><span class="logo" aria-hidden="true">▤</span><strong>Exam Desk</strong><span class="top-divider"></span><span class="course">Cognitive Computing</span><button id="review" class="review" type="button" aria-pressed="false">☆ Saved <span id="saved-count">0</span></button></div></header>
+<main class="layout">
+  <aside class="sidebar" aria-label="Paper selector">
+    <h2>Question papers</h2>
+    <nav id="papers" aria-label="Available papers"></nav>
+  </aside>
+  <section id="workspace" tabindex="-1" aria-labelledby="paper-title">
+    <header class="hero">
+      <div class="hero-content"><div class="hero-meta"><span id="paper-code"></span><span id="paper-date"></span></div><h1 id="paper-title"></h1><p id="paper-rule"></p></div>
+      <button class="preview-button" id="preview" type="button">▤ &nbsp; Preview paper</button>
+    </header>
+    <dl class="stats">
+      <div><dt>Exam maximum</dt><dd id="max-marks"></dd></div>
+      <div><dt>Indexed entries</dt><dd id="entries"></dd></div>
+      <div><dt>Marks across all listed entries</dt><dd id="listed-marks"></dd></div>
+      <div class="progress-stat"><dt>Practice progress</dt><dd id="progress" aria-live="polite"></dd></div>
+    </dl>
+    <section class="panel" aria-labelledby="table-title">
+      <div class="panel-title"><div><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div><button id="weights-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="weights">Topic weightage</button></div>
+      <div id="weights" class="weights" hidden></div>
+      <div class="filters">
+        <label class="search"><span>Search questions</span><input type="search" id="search" placeholder="e.g. TF-IDF, AC-3, Q2A"></label>
+        <label><span>Topic</span><select id="topic"></select></label>
+        <label><span>Marks</span><select id="marks"></select></label>
+        <label><span>Progress</span><select id="completion"><option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option></select></label>
+        <button id="reset" class="secondary reset" type="button">Reset</button>
+      </div>
+      <div class="results-line"><span id="results" role="status" aria-live="polite"></span><span id="mode"></span></div>
+      <div class="table-scroll" role="region" aria-label="Question table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col" data-key="number"><button type="button">Question <span aria-hidden="true"></span></button></th><th scope="col" data-key="topics"><button type="button">Topic <span aria-hidden="true"></span></button></th><th scope="col" data-key="subtopic"><button type="button">Subtopic &amp; question <span aria-hidden="true"></span></button></th><th scope="col" data-key="marks"><button type="button">Marks <span aria-hidden="true"></span></button></th><th scope="col" class="done-heading">Done</th><th scope="col"><span class="sr">Save</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="footnote">Weightage uses the printed marks and each paper’s exam maximum. Some subparts share a printed mark allocation.</p>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <header class="viewer-head"><div><h2 id="viewer-title"></h2><p id="viewer-meta"></p></div><button class="secondary" id="close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></header>
+  <div class="viewer-body">
+    <section class="viewer-text" aria-label="Readable question details">
+      <label for="jump">Jump to question</label><select id="jump"></select>
+      <div id="transcript"></div>
+    </section>
+    <section class="viewer-scan" aria-label="Original paper scan">
+      <div class="viewer-tools">
+        <button id="prev" class="secondary" type="button">Previous</button><span id="page-status" role="status"></span><button id="next" class="secondary" type="button">Next</button>
+        <label class="zoom">Zoom <select id="zoom"><option value="100">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+        <a id="pdf" class="secondary" download>PDF</a>
+      </div>
+      <div class="scan-scroll" id="scan-scroll" tabindex="0" role="region" aria-label="Scrollable paper page"><img id="scan" alt=""></div>
+    </section>
+  </div>
+</dialog>
+</body></html>
