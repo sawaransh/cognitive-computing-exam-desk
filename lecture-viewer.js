@@ -105,6 +105,9 @@ function restoreLocation() {
   const deck = lectureCatalog.find(item=>item.id === params.get('deck'))
     || lectureCatalog.find(item=>item.id === visits.last) || lectureCatalog[0];
   const slide = validSlide(params.get('slide'),deck) || validSlide(visits.slides[deck.id],deck) || 1;
+  if (params.get('deck') !== deck.id || params.get('slide') !== String(slide)) {
+    history.replaceState(null,'',slideLink(deck,slide));
+  }
   showDeck(deck,slide);
 }
 
