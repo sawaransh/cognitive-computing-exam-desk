@@ -3,7 +3,9 @@ const state = { paper:'est', topic:'', marks:'', completion:'', query:'', sort:'
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const savedKey = 'cognitive-exam-desk.saved.v1';
 const doneKey = 'cognitive-exam-desk.done.v1';
+const remarksKey = 'cognitive-exam-desk.remarks.v1';
 const paperKey = 'cognitive-exam-desk.paper.v1';
+const backupFields = {saved:savedKey,done:doneKey,remarks:remarksKey};
 
 try {
   const previousPaper = localStorage.getItem(paperKey);
@@ -30,6 +32,67 @@ function refreshFlags(key, flags) {
 
 const saved = refreshFlags(savedKey,new Set());
 const done = refreshFlags(doneKey,new Set());
+let remarks = new Map();
+let savingBackup = false;
+
+function refreshRemarks() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(remarksKey) || '{}');
+    remarks = new Map(Object.entries(stored).filter(([,text])=>typeof text === 'string'));
+  } catch {
+    // Keep typed remarks available during this session if storage is blocked.
+  }
+}
+
+function backupStatus(message) {
+  document.querySelectorAll('[data-backup-status]').forEach(status=>{ status.textContent = message; });
+}
+
+async function saveBackup() {
+  if (savingBackup) return;
+  savingBackup = true;
+  document.querySelectorAll('[data-save-backup]').forEach(button=>{ button.disabled = true; });
+  backupStatus('Saving backup…');
+  try {
+    await studyBackup.save({version:1,saved:[...saved],done:[...done],remarks:Object.fromEntries(remarks)});
+    backupStatus('Backup saved on this device.');
+  } catch {
+    backupStatus('Could not save a backup. Check that cookies and browser storage are enabled.');
+  } finally {
+    savingBackup = false;
+    document.querySelectorAll('[data-save-backup]').forEach(button=>{ button.disabled = false; });
+  }
+}
+
+async function recoverBackup() {
+  // An existing value, including an empty list, may contain changes made after the backup.
+  const missing = Object.entries(backupFields).filter(([,key])=>localStorage.getItem(key) === null);
+  if (!missing.length) return;
+  const snapshot = await studyBackup.load();
+  if (snapshot?.version !== 1) return;
+  let restored = false;
+  for (const [field,key] of missing) {
+    const data = snapshot[field];
+    const valid = field === 'remarks' ? data && typeof data === 'object' && !Array.isArray(data) : Array.isArray(data);
+    if (!valid || localStorage.getItem(key) !== null) continue;
+    localStorage.setItem(key,JSON.stringify(data));
+    if (field === 'remarks' ? Object.keys(data).length : data.length) restored = true;
+  }
+  refreshFlags(doneKey,done);
+  refreshFlags(savedKey,saved);
+  refreshRemarks();
+  showProgress();
+  showRows();
+  showQuestionRemark();
+  if (restored) backupStatus('Study data restored from your local backup.');
+}
+
+function showQuestionRemark() {
+  const input = byId('question-remark');
+  if (input && document.activeElement !== input) input.value = remarks.get(viewer.question.id) || '';
+}
+
+refreshRemarks();
 const starts = {
   est:{'1A':.35,'1B':.51,'2A':.538,'2B':.591,'3A':.655,'3B':.832,'4A':.87,'4B':.043,'5A':.08,'5B':.24,'6A':.34,'6B':.72},
   dec25:{'1':.255,'2A':.58,'2B':.6,'2C':.64,'3A':.848,'3B':.236,'4A':.275,'4B':.324,'5A':.38,'5B':.488,'6A':.57,'6B':.602,'7A':.731,'7B':.857},
@@ -218,6 +281,13 @@ function chooseQuestion(question) {
     <p><strong>${question.marks} marks · ${percent(question.marks,question.paper.max)} of exam · ${pageLabel(question)}</strong></p>
     <label class="viewer-done"><input type="checkbox" class="done-box" id="viewer-done" ${done.has(question.id) ? 'checked' : ''}> Mark as done</label>
     <p>${escapeHtml(question.prompt)}</p>
+    <details class="question-remarks"${remarks.has(question.id) ? ' open' : ''}>
+      <summary>Your remarks</summary>
+      <label for="question-remark" class="sr">Remarks for ${questionLabel(question)}</label>
+      <textarea id="question-remark" rows="3" placeholder="Add a reminder or note for this question."></textarea>
+      <button type="button" class="secondary backup-button" data-save-backup ${savingBackup ? 'disabled' : ''}>Save data locally</button>
+      <p class="backup-status" role="status" data-backup-status></p>
+    </details>
     ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">Worked answer prepared for practice</p>
       ${traceFactory ? `<section class="trace" aria-label="Algorithm simulation">
         <div class="trace-heading"><h4>Step-through simulation</h4><span class="trace-title"></span></div>
@@ -230,6 +300,7 @@ function chooseQuestion(question) {
     ${question.data ? `<p class="given">${escapeHtml(question.data)}</p>` : ''}
     <h4>Lecture references</h4><ul>${question.refs.map(ref => '<li>'+escapeHtml(ref)+'</li>').join('')}</ul>
   ` : `<h3>Paper overview</h3><p>${escapeHtml(viewer.paper.rule)}</p><p>Select a question for a readable prompt, any transcribed data and lecture references.</p>`;
+  showQuestionRemark();
   if (traceFactory) {
     const details = document.querySelector('#transcript .worked');
     details.addEventListener('toggle', () => {
@@ -345,6 +416,18 @@ byId('rows').addEventListener('change', event => {
 byId('transcript').addEventListener('change', event => {
   if (event.target.id === 'viewer-done') setDone(viewer.question.id,event.target.checked);
 });
+byId('transcript').addEventListener('input',event=>{
+  if (event.target.id !== 'question-remark') return;
+  const id = viewer.question.id;
+  const text = event.target.value;
+  refreshRemarks();
+  if (text.trim()) remarks.set(id,text);
+  else remarks.delete(id);
+  try { localStorage.setItem(remarksKey,JSON.stringify(Object.fromEntries(remarks))); } catch {}
+});
+document.addEventListener('click',event=>{
+  if (event.target.closest('[data-save-backup]')) saveBackup();
+});
 byId('preview').addEventListener('click', () => openViewer(activePaper()));
 byId('close').addEventListener('click', () => byId('viewer').close());
 byId('pane-question').addEventListener('click',()=>showViewerPane('question'));
@@ -368,5 +451,10 @@ window.addEventListener('storage', event => {
     refreshFlags(savedKey,saved);
     showRows();
   }
+  if (event.key === remarksKey || event.key === null) {
+    refreshRemarks();
+    showQuestionRemark();
+  }
 });
 showPaper();
+recoverBackup().catch(()=>{ /* A blocked or expired backup should leave regular navigation available. */ });

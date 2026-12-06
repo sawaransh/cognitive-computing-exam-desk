@@ -1,0 +1,111 @@
+const studyBackup = (() => {
+  const cookie = 'cced_progress_v1';
+  const offlineKey = 'cognitive-exam-desk.backup.v1';
+  const database = 'cognitive-exam-desk.backup';
+  const storeName = 'local';
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  let connection;
+
+  function openStore() {
+    if (!connection) {
+      connection = new Promise((resolve,reject) => {
+        const request = indexedDB.open(database,1);
+        request.onupgradeneeded = () => request.result.createObjectStore(storeName);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+        request.onblocked = () => reject(new Error('Browser storage is blocked'));
+      }).catch(error => {
+        connection = null;
+        throw error;
+      });
+    }
+    return connection;
+  }
+
+  async function read(key) {
+    const db = await openStore();
+    return new Promise((resolve,reject) => {
+      const request = db.transaction(storeName).objectStore(storeName).get(key);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function keep(key,value,reuse) {
+    const db = await openStore();
+    return new Promise((resolve,reject) => {
+      const transaction = db.transaction(storeName,'readwrite');
+      const store = transaction.objectStore(storeName);
+      transaction.oncomplete = () => resolve(value);
+      transaction.onabort = () => reject(transaction.error);
+      if (reuse) {
+        const request = store.get(key);
+        request.onsuccess = () => {
+          if (request.result) value = request.result;
+          else store.put(value,key);
+        };
+      } else {
+        store.put(value,key);
+      }
+    });
+  }
+
+  function readCookie() {
+    const prefix = cookie + '=';
+    return document.cookie.split('; ').find(item=>item.startsWith(prefix))?.slice(prefix.length);
+  }
+
+  async function transform(bytes,stream) {
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  }
+
+  function encode(bytes) {
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  }
+
+  function decode(value) {
+    return Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')),char=>char.charCodeAt(0));
+  }
+
+  return {
+    async save(snapshot) {
+      const json = JSON.stringify(snapshot);
+      if (location.protocol === 'file:') {
+        localStorage.setItem(offlineKey,json);
+        return;
+      }
+      let key = await read('key');
+      if (!key) {
+        key = await keep('key',await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),true);
+      }
+      const bytes = encoder.encode(json);
+      const compressed = typeof CompressionStream === 'function';
+      const payload = compressed ? await transform(bytes,new CompressionStream('gzip')) : bytes;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encrypted = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload));
+      const packed = [compressed?'z':'r',encode(iv),encode(encrypted)].join('.');
+      // Keep large snapshots on this device when the encrypted payload outgrows one cookie.
+      const value = packed.length > 3500 ? 'local' : packed;
+      if (value === 'local') await keep('large-backup',packed,false);
+      const path = new URL('.',location.href).pathname;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${cookie}=${value}; Path=${path}; Max-Age=31536000; SameSite=Strict${secure}`;
+      if (readCookie() !== value) throw new Error('The browser did not accept the backup cookie');
+    },
+    async load() {
+      if (location.protocol === 'file:') return JSON.parse(localStorage.getItem(offlineKey) || 'null');
+      const pointer = readCookie();
+      if (!pointer) return null;
+      const packed = pointer === 'local' ? await read('large-backup') : pointer;
+      const key = await read('key');
+      if (!key || !packed) return null;
+      const [type,nonce,ciphertext] = packed.split('.');
+      const bytes = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(nonce)},key,decode(ciphertext)));
+      const payload = type === 'z' ? await transform(bytes,new DecompressionStream('gzip')) : bytes;
+      return JSON.parse(decoder.decode(payload));
+    }
+  };
+})();

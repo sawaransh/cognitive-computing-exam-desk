@@ -15,3 +15,7 @@ Keep the storage keys in `app.js` and question IDs in `data.js` stable across re
 ## Lecture library
 
 The Lectures tab serves static WebP images of the supplied PowerPoint and PDF decks. The catalog records each deck's source filename and slide count. Slide images and extracted text load on demand, and the current lecture and slide are remembered separately from exam progress.
+
+## Study backup
+
+Each question supports a private remark. **Save data locally** takes a snapshot of remarks, stars and Done checks. On the hosted site it stores an encrypted browser cookie with a key held in IndexedDB on that browser. An oversized snapshot stays in IndexedDB with the cookie pointing to it. The standalone HTML uses local browser storage. If the usual progress entries are missing on load, the site restores them from the snapshot. Any existing progress entries take precedence.

@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#18172b">
 <meta name="description" content="Search, filter and preview Cognitive Computing past-paper questions.">
 <title>Cognitive Computing Exam Desk</title>
-<link rel="stylesheet" href="style.css?v=aux-mobile">
+<link rel="stylesheet" href="style.css?v=study-backup">
 <script defer src="data.js?v=aux-mobile"></script>
 <script defer src="solutions.js?v=aux-mobile"></script>
 <script defer src="traces.js?v=aux-mobile"></script>
-<script defer src="app.js?v=aux-mobile"></script>
+<script defer src="study-backup.js?v=study-backup"></script>
+<script defer src="app.js?v=study-backup"></script>
 </head>
 <body>
 <a class="skip" href="#workspace">Skip to questions</a>
@@ -33,7 +34,14 @@
       <div class="progress-stat"><dt>Practice progress</dt><dd id="progress" aria-live="polite"></dd></div>
     </dl>
     <section class="panel" aria-labelledby="table-title">
-      <div class="panel-title"><div><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div><button id="weights-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="weights">Topic weightage</button></div>
+      <div class="panel-title">
+        <div><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div>
+        <div class="panel-actions">
+          <button id="weights-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="weights">Topic weightage</button>
+          <button id="save-backup" type="button" class="secondary backup-button" data-save-backup>Save data locally</button>
+        </div>
+      </div>
+      <p class="backup-status page-backup-status" role="status" data-backup-status></p>
       <div id="weights" class="weights" hidden></div>
       <div class="filters">
         <label class="search"><span>Search questions</span><input type="search" id="search" placeholder="e.g. TF-IDF, AC-3, Q2A"></label>
