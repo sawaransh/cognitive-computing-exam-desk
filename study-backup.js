@@ -109,3 +109,54 @@ const studyBackup = (() => {
     }
   };
 })();
+
+const studyDataKeys = {
+  saved: 'cognitive-exam-desk.saved.v1',
+  done: 'cognitive-exam-desk.done.v1',
+  remarks: 'cognitive-exam-desk.remarks.v1',
+  diagramStars: 'cognitive-exam-desk.diagram-stars.v1'
+};
+
+const studyProgress = (() => {
+  const fields = Object.entries(studyDataKeys);
+  let recovery;
+
+  function valid(field,data) {
+    return field === 'remarks' ? data && typeof data === 'object' && !Array.isArray(data) : Array.isArray(data);
+  }
+
+  async function recover() {
+    const missing = fields.filter(([,key])=>localStorage.getItem(key) === null);
+    if (!missing.length) return [];
+    const snapshot = await studyBackup.load();
+    if (snapshot?.version !== 1) return [];
+    const restored = [];
+    for (const [field,key] of missing) {
+      const data = snapshot[field];
+      // An existing value, including an empty list, may be newer than the backup.
+      if (!valid(field,data) || localStorage.getItem(key) !== null) continue;
+      localStorage.setItem(key,JSON.stringify(data));
+      if (Object.keys(data).length) restored.push(field);
+    }
+    return restored;
+  }
+
+  function restore() {
+    if (!recovery) recovery = recover().finally(()=>{ recovery = null; });
+    return recovery;
+  }
+
+  async function save(fallback = {}) {
+    await restore().catch(()=>{});
+    const snapshot = {version:1};
+    for (const [field,key] of fields) {
+      let value;
+      try { value = JSON.parse(localStorage.getItem(key)); } catch {}
+      const data = valid(field,value) ? value : fallback[field];
+      if (valid(field,data)) snapshot[field] = data;
+    }
+    await studyBackup.save(snapshot);
+  }
+
+  return {restore,save};
+})();

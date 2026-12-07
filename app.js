@@ -1,11 +1,8 @@
 const byId = id => document.getElementById(id);
 const state = { paper:'est', topic:'', marks:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
-const savedKey = 'cognitive-exam-desk.saved.v1';
-const doneKey = 'cognitive-exam-desk.done.v1';
-const remarksKey = 'cognitive-exam-desk.remarks.v1';
+const {saved:savedKey,done:doneKey,remarks:remarksKey} = studyDataKeys;
 const paperKey = 'cognitive-exam-desk.paper.v1';
-const backupFields = {saved:savedKey,done:doneKey,remarks:remarksKey};
 
 try {
   const previousPaper = localStorage.getItem(paperKey);
@@ -54,7 +51,7 @@ async function saveBackup() {
   document.querySelectorAll('[data-save-backup]').forEach(button=>{ button.disabled = true; });
   backupStatus('Saving backup…');
   try {
-    await studyBackup.save({version:1,saved:[...saved],done:[...done],remarks:Object.fromEntries(remarks)});
+    await studyProgress.save({saved:[...saved],done:[...done],remarks:Object.fromEntries(remarks)});
     backupStatus('Backup saved on this device.');
   } catch {
     backupStatus('Could not save a backup. Check that cookies and browser storage are enabled.');
@@ -65,26 +62,15 @@ async function saveBackup() {
 }
 
 async function recoverBackup() {
-  // An existing value, including an empty list, may contain changes made after the backup.
-  const missing = Object.entries(backupFields).filter(([,key])=>localStorage.getItem(key) === null);
-  if (!missing.length) return;
-  const snapshot = await studyBackup.load();
-  if (snapshot?.version !== 1) return;
-  let restored = false;
-  for (const [field,key] of missing) {
-    const data = snapshot[field];
-    const valid = field === 'remarks' ? data && typeof data === 'object' && !Array.isArray(data) : Array.isArray(data);
-    if (!valid || localStorage.getItem(key) !== null) continue;
-    localStorage.setItem(key,JSON.stringify(data));
-    if (field === 'remarks' ? Object.keys(data).length : data.length) restored = true;
-  }
+  const restored = await studyProgress.restore();
+  if (!restored.some(field=>field !== 'diagramStars')) return;
   refreshFlags(doneKey,done);
   refreshFlags(savedKey,saved);
   refreshRemarks();
   showProgress();
   showRows();
   showQuestionRemark();
-  if (restored) backupStatus('Study data restored from your local backup.');
+  backupStatus('Study data restored from your local backup.');
 }
 
 function showQuestionRemark() {

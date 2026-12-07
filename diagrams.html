@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Browse key diagrams, flowcharts, and worked tables from the Cognitive Computing lectures.">
+<title>Diagram index · Cognitive Computing Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=diagram-index">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="study-backup.js?v=diagram-index"></script>
+<script defer src="lecture-catalog.js"></script>
+<script defer src="diagram-catalog.js"></script>
+<script defer src="diagram-library.js"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+</head>
+<body>
+<a class="skip" href="#diagram-heading">Skip to diagram index</a>
+<header class="top"><div class="top-inner"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><strong>Exam Desk</strong><span class="top-divider"></span><span class="course">Cognitive Computing</span><nav class="site-tabs" aria-label="Study sections"><a href="./">Exam papers</a><a href="lectures.html" aria-current="page">Lectures</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button></div></header>
+<main class="diagram-library">
+  <nav class="lecture-section-tabs" aria-label="Lecture sections">
+    <a href="lectures.html">Slides</a>
+    <a href="diagrams.html" aria-current="page">Diagram index</a>
+  </nav>
+  <header class="hero diagram-hero">
+    <div class="hero-content">
+      <h1 id="diagram-heading" tabindex="-1">Diagram index</h1>
+      <p>Key diagrams, flowcharts, charts, and worked tables from the lectures. Star any visual to pin it to the top.</p>
+    </div>
+    <div class="diagram-backup">
+      <button type="button" class="secondary backup-button" id="diagram-backup">Save data locally</button>
+      <p class="backup-status" id="diagram-backup-status" role="status"></p>
+    </div>
+  </header>
+  <section aria-label="Browse lecture diagrams">
+    <div class="diagram-filters">
+      <label>Search diagrams <input type="search" id="diagram-search" placeholder="Try AC-3, TF-IDF, or CNN"></label>
+      <label for="diagram-lecture">Lecture <select id="diagram-lecture"><option value="">All lectures</option></select></label>
+      <label for="diagram-type">Visual type <select id="diagram-type"><option value="">All types</option></select></label>
+      <button type="button" class="secondary" id="diagram-starred" aria-pressed="false"><span aria-hidden="true">★</span> Starred only</button>
+    </div>
+    <div class="diagram-results">
+      <p id="diagram-count" role="status"></p>
+      <button class="secondary" type="button" id="diagram-reset" hidden>Clear filters</button>
+    </div>
+    <div id="diagram-grid" class="diagram-grid"></div>
+    <p class="diagram-empty panel" id="diagram-empty" hidden></p>
+  </section>
+</main>
+<template id="diagram-card">
+  <article class="diagram-card panel">
+    <a class="diagram-preview" target="_blank" rel="noopener">
+      <img loading="lazy" decoding="async" alt="">
+    </a>
+    <div class="diagram-card-body">
+      <div class="diagram-card-top">
+        <p class="diagram-card-meta"><span class="diagram-type"></span><span class="diagram-source"></span></p>
+        <button type="button" class="diagram-star" aria-pressed="false"><span aria-hidden="true"></span></button>
+      </div>
+      <h2></h2>
+      <p class="diagram-context"></p>
+      <a class="diagram-open" target="_blank" rel="noopener">Open original slide <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    </div>
+  </article>
+</template>
+</body>
+</html>
