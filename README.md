@@ -23,3 +23,7 @@ Each question supports a private remark. **Save data locally** takes a snapshot 
 ## Appearance
 
 The theme follows the device preference until changed with the header toggle. The selected theme is shared by the papers and lecture pages in the same browser. Menus and panels respect the browser's reduced-motion preference.
+
+## Question-to-slide links
+
+Worked questions link directly to the relevant slide in the lecture viewer. The hand-checked mapping is in `lecture-links.js` and uses the viewer's one-based slide numbers. Opening a link in a new tab keeps the original question open.

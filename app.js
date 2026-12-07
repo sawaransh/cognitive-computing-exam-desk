@@ -112,6 +112,10 @@ const joinedHyphens = value => value.replace(/(?<=[a-z0-9])[-–](?=[a-z0-9])/gi
 const activePaper = () => papers.find(paper => paper.id === state.paper);
 const paperRows = () => questions.filter(q => state.paper === 'all' || q.paper.id === state.paper);
 const filters = ['search','topic','marks','completion'];
+const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
+const lectureViewerPath = window.examAssets
+  ? 'https://sawaransh.github.io/cognitive-computing-exam-desk/lectures.html'
+  : 'lectures.html';
 
 function showProgress() {
   const rows = paperRows();
@@ -158,7 +162,7 @@ function showPaper() {
   byId('max-marks').textContent = paper ? paper.max + ' marks' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
-  byId('explorer-help').textContent = 'Open a question for its original page, lecture references and worked solution.';
+  byId('explorer-help').textContent = 'Open a question for the original page, worked solution and linked lecture slides.';
   showProgress();
   byId('paper-picker').value = state.paper;
   byId('papers').querySelectorAll('button').forEach(button => {
@@ -276,6 +280,26 @@ function openViewer(paper, question=null) {
   chooseQuestion(question);
 }
 
+function renderLectureLinks(question) {
+  const references = questionLectureSlides[question.id];
+  if (!references?.length) {
+    return `<h4>Lecture references</h4><ul>${question.refs.map(ref=>`<li>${escapeHtml(ref)}</li>`).join('')}</ul>`;
+  }
+  const items = references.map(reference=>{
+    const [id,slide,label] = slideReferences[reference];
+    const deck = lectureDecks.get(id);
+    const address = lectureViewerPath + '?' + new URLSearchParams({deck:id,slide});
+    return `<li><a href="${escapeHtml(address)}" target="_blank" rel="noopener">
+      <strong>${escapeHtml(label)}</strong>
+      <span>Lecture ${escapeHtml(deck.number)} · Slide ${slide}</span>
+      <span class="sr">(opens in a new tab)</span>
+    </a></li>`;
+  });
+  return `<section class="question-slide-links" aria-labelledby="question-slide-title">
+    <h4 id="question-slide-title">Lecture slides</h4><ul>${items.join('')}</ul>
+  </section>`;
+}
+
 function chooseQuestion(question) {
   viewer.question = question;
   const solution = question && solutions[question.id];
@@ -302,8 +326,8 @@ function chooseQuestion(question) {
         <div class="trace-content" aria-live="polite"></div>
       </section>` : ''}
       ${solution}</div></details>` : ''}
+    ${renderLectureLinks(question)}
     ${question.data ? `<p class="given">${escapeHtml(question.data)}</p>` : ''}
-    <h4>Lecture references</h4><ul>${question.refs.map(ref => '<li>'+escapeHtml(ref)+'</li>').join('')}</ul>
   ` : `<h3>Paper overview</h3><p>${escapeHtml(viewer.paper.rule)}</p><p>Select a question for a readable prompt, any transcribed data and lecture references.</p>`;
   showQuestionRemark();
   if (traceFactory) {
