@@ -246,7 +246,12 @@ function filterTopic(topic) {
   state.topic = state.topic === topic ? '' : topic;
   byId('topic').value = state.topic;
   showRows();
-  byId('topic').focus();
+  focusSelect('topic');
+}
+
+function focusSelect(id) {
+  const select = byId(id);
+  (select.parentElement.querySelector('.select-trigger') || select).focus();
 }
 
 function showViewerPane(pane) {
@@ -411,7 +416,7 @@ byId('rows').addEventListener('click', event => {
 byId('rows').addEventListener('change', event => {
   if (!event.target.matches('.done-box')) return;
   setDone(event.target.closest('tr').dataset.id,event.target.checked);
-  if (state.completion) byId('completion').focus();
+  if (state.completion) focusSelect('completion');
 });
 byId('transcript').addEventListener('change', event => {
   if (event.target.id === 'viewer-done') setDone(viewer.question.id,event.target.checked);
