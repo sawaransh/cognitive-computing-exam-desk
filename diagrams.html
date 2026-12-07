@@ -7,13 +7,13 @@
 <meta name="description" content="Browse key diagrams, flowcharts, and worked tables from the Cognitive Computing lectures.">
 <title>Diagram index · Cognitive Computing Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=persistent-navigation">
+<link rel="stylesheet" href="style.css?v=diagram-views">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="study-backup.js?v=diagram-index"></script>
 <script defer src="lecture-catalog.js"></script>
 <script defer src="diagram-catalog.js?v=common-sense"></script>
-<script defer src="diagram-library.js"></script>
+<script defer src="diagram-library.js?v=diagram-views"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 </head>
 <body>
@@ -38,10 +38,21 @@
       <button type="button" class="secondary" id="diagram-starred" aria-pressed="false"><span aria-hidden="true">★</span> Starred only</button>
     </div>
     <div class="diagram-results">
-      <p id="diagram-count" role="status"></p>
-      <button class="secondary" type="button" id="diagram-reset" hidden>Clear filters</button>
+      <div class="diagram-result-status">
+        <p id="diagram-count" role="status"></p>
+        <button class="secondary" type="button" id="diagram-reset" hidden>Clear filters</button>
+      </div>
+      <div class="diagram-view-switch" role="group" aria-label="Diagram layout">
+        <button type="button" data-diagram-view="large" aria-pressed="true">Large</button>
+        <button type="button" data-diagram-view="compact" aria-pressed="false">Compact</button>
+        <button type="button" data-diagram-view="list" aria-pressed="false">List + Preview</button>
+      </div>
     </div>
     <div id="diagram-grid" class="diagram-grid"></div>
+    <div id="diagram-split" class="diagram-split" hidden>
+      <div id="diagram-list" class="diagram-list panel" role="region" aria-label="Diagram list" tabindex="0"></div>
+      <div id="diagram-detail" class="diagram-detail" role="region" aria-label="Selected diagram preview" aria-live="polite"></div>
+    </div>
     <p class="diagram-empty panel" id="diagram-empty" hidden></p>
   </section>
 </main>
@@ -60,6 +71,15 @@
       <a class="diagram-open" target="_blank" rel="noopener">Open original slide <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
     </div>
   </article>
+</template>
+<template id="diagram-list-row">
+  <div class="diagram-list-row">
+    <button type="button" class="diagram-pick" aria-pressed="false">
+      <strong></strong>
+      <span class="diagram-source"></span>
+    </button>
+    <button type="button" class="diagram-star" aria-pressed="false"><span aria-hidden="true"></span></button>
+  </div>
 </template>
 </body>
 </html>

@@ -5,14 +5,25 @@
   const typeFilter = byId('diagram-type');
   const starredFilter = byId('diagram-starred');
   const grid = byId('diagram-grid');
+  const split = byId('diagram-split');
+  const list = byId('diagram-list');
+  const detail = byId('diagram-detail');
+  const viewControls = [...document.querySelectorAll('[data-diagram-view]')];
   const template = byId('diagram-card');
+  const rowTemplate = byId('diagram-list-row');
   const empty = byId('diagram-empty');
   const reset = byId('diagram-reset');
   const backup = byId('diagram-backup');
   const backupStatus = byId('diagram-backup-status');
   const starKey = studyDataKeys.diagramStars;
+  const layoutKey = 'cognitive-exam-desk.diagram-layout.v1';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
-  const diagrams = diagramCatalog.map(diagram=>({...diagram,lecture:lectures.get(diagram.deck)}));
+  const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
+  const diagrams = diagramCatalog.map(diagram=>({...diagram,lecture:lectures.get(diagram.deck)}))
+    .sort((left,right)=>lectureOrder.get(left.deck)-lectureOrder.get(right.deck) || left.slide-right.slide);
+  let layout = 'large';
+  let selectedId;
+  let renderedDiagram;
   let stars = new Set();
   let starredOnly = false;
 
@@ -36,7 +47,70 @@
     }
   }
 
-  function render(focusId = document.activeElement?.dataset.diagramId) {
+  function slideLabel(diagram) {
+    return `Lecture ${diagram.lecture.number} · Slide ${diagram.slide}`;
+  }
+
+  function prepareStar(star,diagram) {
+    const starred = stars.has(diagram.id);
+    star.dataset.diagramId = diagram.id;
+    star.dataset.diagramAction = 'star';
+    star.setAttribute('aria-label',`Star ${diagram.title}`);
+    star.setAttribute('aria-pressed',String(starred));
+    star.title = starred ? 'Remove star' : 'Star diagram';
+    star.firstElementChild.textContent = starred ? '★' : '☆';
+    star.addEventListener('click',()=>toggleStar(diagram.id));
+  }
+
+  function makeCard(diagram,showStar = true) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const source = `lectures.html?deck=${diagram.deck}&slide=${diagram.slide}`;
+    const preview = card.querySelector('.diagram-preview');
+    preview.href = source;
+    preview.setAttribute('aria-label',`Preview ${diagram.title} on its original slide (new tab)`);
+    card.querySelector('img').src = `lectures/${diagram.deck}/${diagram.slide}.webp`;
+    card.querySelector('.diagram-type').textContent = diagram.type;
+    card.querySelector('.diagram-source').textContent = slideLabel(diagram);
+    card.querySelector('h2').textContent = diagram.title;
+    card.querySelector('.diagram-context').textContent = diagram.context;
+    const link = card.querySelector('.diagram-open');
+    link.href = source;
+    link.setAttribute('aria-label',`Open original slide for ${diagram.title} (new tab)`);
+    const star = card.querySelector('.diagram-star');
+    if (showStar) prepareStar(star,diagram);
+    else star.remove();
+    return card;
+  }
+
+  function showPreview(diagram) {
+    selectedId = diagram?.id;
+    if (renderedDiagram === diagram) return;
+    renderedDiagram = diagram;
+    detail.replaceChildren(...(diagram ? [makeCard(diagram,false)] : []));
+  }
+
+  function makeRow(diagram) {
+    const row = rowTemplate.content.firstElementChild.cloneNode(true);
+    const pick = row.querySelector('.diagram-pick');
+    pick.dataset.diagramId = diagram.id;
+    pick.dataset.diagramAction = 'pick';
+    pick.setAttribute('aria-pressed',String(diagram.id === selectedId));
+    pick.querySelector('strong').textContent = diagram.title;
+    pick.querySelector('.diagram-source').textContent = slideLabel(diagram);
+    pick.addEventListener('click',()=>{
+      list.querySelector('.diagram-pick[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      pick.setAttribute('aria-pressed','true');
+      showPreview(diagram);
+      if (matchMedia('(max-width: 740px)').matches && detail.getBoundingClientRect().bottom > window.innerHeight) {
+        detail.scrollIntoView({block:'start'});
+      }
+    });
+    prepareStar(row.querySelector('.diagram-star'),diagram);
+    return row;
+  }
+
+  function render() {
+    const {diagramId,diagramAction} = document.activeElement?.dataset || {};
     const query = normalize(search.value);
     const visible = diagrams.filter(diagram=>
       (!starredOnly || stars.has(diagram.id)) &&
@@ -44,43 +118,38 @@
       (!typeFilter.value || diagram.type === typeFilter.value) &&
       searchable.get(diagram.id).includes(query)
     );
-    visible.sort((left,right)=>Number(stars.has(right.id))-Number(stars.has(left.id)));
-    const starCount = visible.filter(diagram=>stars.has(diagram.id)).length;
-    byId('diagram-count').textContent = `${visible.length} of ${diagrams.length} entries${starCount ? ` · ${starCount} starred` : ''}`;
+    const pinned = visible.filter(diagram=>stars.has(diagram.id));
+    const ordered = pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
+    byId('diagram-count').textContent = `${visible.length} of ${diagrams.length} entries${pinned.length ? ` · ${pinned.length} starred` : ''}`;
     reset.hidden = !search.value && !lectureFilter.value && !typeFilter.value && !starredOnly;
     empty.hidden = visible.length > 0;
     empty.textContent = starredOnly && !stars.size
       ? 'Star a diagram to keep it at the top of the library.'
       : 'No entries match these filters.';
-    let focusTarget;
-    const cards = visible.map(diagram=>{
-      const card = template.content.firstElementChild.cloneNode(true);
-      const meta = `Lecture ${diagram.lecture.number} · Slide ${diagram.slide}`;
-      const source = `lectures.html?deck=${diagram.deck}&slide=${diagram.slide}`;
-      const preview = card.querySelector('.diagram-preview');
-      preview.href = source;
-      preview.setAttribute('aria-label',`Preview ${diagram.title} on its original slide (new tab)`);
-      card.querySelector('img').src = `lectures/${diagram.deck}/${diagram.slide}.webp`;
-      card.querySelector('.diagram-type').textContent = diagram.type;
-      card.querySelector('.diagram-source').textContent = meta;
-      card.querySelector('h2').textContent = diagram.title;
-      card.querySelector('.diagram-context').textContent = diagram.context;
-      const link = card.querySelector('.diagram-open');
-      link.href = source;
-      link.setAttribute('aria-label',`Open original slide for ${diagram.title} (new tab)`);
-      const star = card.querySelector('.diagram-star');
-      const starred = stars.has(diagram.id);
-      star.dataset.diagramId = diagram.id;
-      star.setAttribute('aria-label',`Star ${diagram.title}`);
-      star.setAttribute('aria-pressed',String(starred));
-      star.title = starred ? 'Remove star' : 'Star diagram';
-      star.firstElementChild.textContent = starred ? '★' : '☆';
-      star.addEventListener('click',()=>toggleStar(diagram.id));
-      if (focusId === diagram.id) focusTarget = star;
-      return card;
-    });
-    grid.replaceChildren(...cards);
-    if (focusId) (focusTarget || starredFilter).focus();
+
+    const listMode = layout === 'list';
+    grid.hidden = listMode || !ordered.length;
+    split.hidden = !listMode || !ordered.length;
+    grid.classList.toggle('is-compact',layout === 'compact');
+    const active = listMode ? list : grid;
+    const matchingFocus = diagramId && `[data-diagram-id="${diagramId}"][data-diagram-action="${diagramAction}"]`;
+    if (listMode) {
+      const listOffset = list.scrollTop;
+      showPreview(ordered.find(diagram=>diagram.id === selectedId) || ordered[0]);
+      list.replaceChildren(...ordered.map(makeRow));
+      list.scrollTop = listOffset;
+    } else {
+      grid.replaceChildren(...ordered.map(diagram=>makeCard(diagram)));
+    }
+    if (matchingFocus) (active.querySelector(matchingFocus) || starredFilter).focus({preventScroll:true});
+  }
+
+  function setLayout(value) {
+    layout = value;
+    for (const button of viewControls) {
+      button.setAttribute('aria-pressed',String(button.dataset.diagramView === layout));
+    }
+    render();
   }
 
   function toggleStar(id) {
@@ -92,7 +161,7 @@
     } catch {
       backupStatus.textContent = 'Browser storage is unavailable. Stars are available until you leave this page.';
     }
-    render(id);
+    render();
   }
 
   const decks = new Set(diagrams.map(diagram=>diagram.deck));
@@ -101,6 +170,13 @@
   }
   const types = {Chart:'Charts',Diagram:'Diagrams',Flowchart:'Flowcharts',Table:'Tables'};
   for (const [type,label] of Object.entries(types)) typeFilter.add(new Option(label,type));
+
+  for (const button of viewControls) {
+    button.addEventListener('click',()=>{
+      setLayout(button.dataset.diagramView);
+      try { localStorage.setItem(layoutKey,layout); } catch {}
+    });
+  }
 
   search.addEventListener('input',()=>render());
   lectureFilter.addEventListener('change',()=>render());
@@ -140,7 +216,11 @@
   });
 
   readStars();
-  render();
+  try {
+    const preference = localStorage.getItem(layoutKey);
+    if (viewControls.some(button=>button.dataset.diagramView === preference)) layout = preference;
+  } catch {}
+  setLayout(layout);
   studyProgress.restore().then(restored=>{
     if (!restored.includes('diagramStars')) return;
     readStars();
