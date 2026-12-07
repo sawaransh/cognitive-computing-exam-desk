@@ -19,3 +19,7 @@ The Lectures tab serves static WebP images of the supplied PowerPoint and PDF de
 ## Study backup
 
 Each question supports a private remark. **Save data locally** takes a snapshot of remarks, stars and Done checks. On the hosted site it stores an encrypted browser cookie with a key held in IndexedDB on that browser. An oversized snapshot stays in IndexedDB with the cookie pointing to it. The standalone HTML uses local browser storage. If the usual progress entries are missing on load, the site restores them from the snapshot. Any existing progress entries take precedence.
+
+## Appearance
+
+The theme follows the device preference until changed with the header toggle. The selected theme is shared by the papers and lecture pages in the same browser. Menus and panels respect the browser's reduced-motion preference.

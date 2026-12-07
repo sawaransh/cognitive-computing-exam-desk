@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   font-family: Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1b2130;
-  background: #f7f8fd;
+  color: var(--ink);
+  background: var(--canvas);
   --ink: #1b2130;
   --muted: #50596d;
   --primary: #364c9c;
@@ -18,10 +18,51 @@
   --outline: #9aa3b8;
   --success-container: #eaf5ed;
   --on-success: #23553b;
+  --success-hover: #e2f0e6;
+  --hero-badge: #ffffffa8;
+  --tonal-hover: #d1dcfb;
+  --study-surface: #f3f6ff;
+  --study-outline: #ccd8f7;
+  --overlay: #111c3e8c;
+  --paper: #fff;
   --radius: 20px;
   --pill: 999px;
   --elevation: 0 1px 2px #25304d17, 0 2px 6px #25304d0a;
+  --elevation-menu: 0 4px 18px #27345b29, 0 2px 4px #25304d16;
+  --elevation-dialog: 0 10px 42px #17234a35;
+  --ease-material: cubic-bezier(.2, 0, 0, 1);
+  --motion-fast: 140ms;
+  --motion-enter: 210ms;
   --layout-width: 1440px;
+}
+
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #eef0fa;
+  --muted: #bdc5d5;
+  --primary: #bcccff;
+  --primary-hover: #d2ddff;
+  --on-primary: #202d55;
+  --primary-container: #374568;
+  --on-primary-container: #e3eaff;
+  --canvas: #22252d;
+  --surface: #2b2f39;
+  --surface-low: #282c36;
+  --surface-high: #363c49;
+  --border: #4b5264;
+  --outline: #8993a7;
+  --success-container: #293d35;
+  --on-success: #bfead0;
+  --success-hover: #31483e;
+  --hero-badge: #48577c;
+  --tonal-hover: #465980;
+  --study-surface: #303849;
+  --study-outline: #55658a;
+  --overlay: #171b25a8;
+  --elevation: 0 1px 2px #11152126, 0 2px 6px #11152124;
+  --elevation-menu: 0 4px 18px #11152163, 0 2px 4px #11152142;
+  --elevation-dialog: 0 12px 42px #11152172;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -183,7 +224,7 @@ button:disabled { cursor: default; opacity: .46; }
   display: inline-block;
   padding: 4px 9px;
   border-radius: var(--pill);
-  background: #ffffffa8;
+  background: var(--hero-badge);
   font-weight: 720;
 }
 .hero h1 {
@@ -225,7 +266,7 @@ button:disabled { cursor: default; opacity: .46; }
 }
 .secondary:not(:disabled):hover { background: var(--surface-low); border-color: var(--outline); }
 .backup-button { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
-.backup-button:not(:disabled):hover { background: #d1dcfb; border-color: transparent; }
+.backup-button:not(:disabled):hover { background: var(--tonal-hover); border-color: transparent; }
 .weights .secondary { white-space: normal; }
 
 .stats {
@@ -346,7 +387,7 @@ td { padding: 9px 11px; border-top: 1px solid var(--border); vertical-align: mid
 .question-table tbody tr[data-id] { cursor: pointer; }
 .question-table tbody tr[data-id]:hover { background: var(--surface-low); }
 .question-table tbody tr.is-done { background: var(--success-container); }
-.question-table tbody tr.is-done:hover { background: #e2f0e6; }
+.question-table tbody tr.is-done:hover { background: var(--success-hover); }
 .q-cell { width: 14%; }
 .topics-cell { width: 20%; }
 .mark-cell { width: 85px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -402,9 +443,9 @@ dialog {
   background: var(--surface);
   color: var(--ink);
   overflow: auto;
-  box-shadow: 0 10px 42px #17234a35;
+  box-shadow: var(--elevation-dialog);
 }
-dialog::backdrop { background: #111c3e8c; }
+dialog::backdrop { background: var(--overlay); }
 .viewer-head {
   position: sticky;
   top: 0;
@@ -441,7 +482,7 @@ dialog::backdrop { background: #111c3e8c; }
 .zoom { display: flex; align-items: center; gap: 5px; margin-left: auto; }
 .zoom select { min-height: 40px; }
 .scan-scroll { max-height: 72dvh; overflow: auto; padding: 8px; }
-.scan-scroll img { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; background: white; }
+.scan-scroll img { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; background: var(--paper); }
 
 .worked, .question-remarks {
   margin: 11px 0;
@@ -449,7 +490,7 @@ dialog::backdrop { background: #111c3e8c; }
   border-radius: 13px;
   background: var(--surface-low);
 }
-.worked { border-color: #ccd8f7; background: #f3f6ff; }
+.worked { border-color: var(--study-outline); background: var(--study-surface); }
 .worked summary, .question-remarks summary, .lecture-transcript summary {
   min-height: 42px;
   align-content: center;
@@ -478,7 +519,7 @@ dialog::backdrop { background: #111c3e8c; }
 .trace {
   margin: 10px 0 14px;
   padding: 11px;
-  border: 1px solid #ccd8f7;
+  border: 1px solid var(--study-outline);
   border-radius: 12px;
   background: var(--surface);
 }
@@ -529,7 +570,7 @@ dialog::backdrop { background: #111c3e8c; }
   height: auto;
   margin: auto;
   border-radius: 3px;
-  background: white;
+  background: var(--paper);
   box-shadow: var(--elevation);
 }
 .slides-viewport img.is-zoomed { max-width: none; max-height: none; margin: 0; }
@@ -704,7 +745,7 @@ dialog::backdrop { background: #111c3e8c; }
   border-radius: 13px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 4px 18px #27345b29, 0 2px 4px #25304d16;
+  box-shadow: var(--elevation-menu);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -733,4 +774,89 @@ dialog::backdrop { background: #111c3e8c; }
   .select-trigger, .themed-option { min-height: 44px; font-size: .95rem; }
   .slide-zoom .themed-select { min-width: 64px; }
   .slide-zoom .select-trigger { padding-inline: 5px; }
+}
+
+/* Shared interaction treatments */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  color: var(--primary);
+  background: var(--surface-low);
+}
+.theme-toggle:hover { background: var(--surface-high); }
+.theme-toggle[aria-pressed=true] { background: var(--primary-container); color: var(--on-primary-container); }
+.theme-symbol { font-size: 1.38rem; line-height: 1; }
+.theme-symbol::before { content: "\263e\fe0e"; }
+.theme-toggle[aria-pressed=true] .theme-symbol::before { content: "\2600\fe0e"; }
+:root[data-theme=dark] .themed-menu { background: var(--surface-high); }
+:root[data-theme=dark] .themed-option[aria-selected=true] { background: var(--surface-low); }
+:root[data-theme=dark] .themed-option.is-active,
+:root[data-theme=dark] .themed-option:not([aria-disabled=true]):hover { background: var(--primary-container); }
+.question-table tr.is-done .done-cell { color: var(--on-success); }
+summary::marker { color: var(--primary); }
+
+@media (max-width: 740px) {
+  .top-inner { grid-template-columns: auto minmax(0,1fr) auto auto; row-gap: 2px; }
+  .theme-toggle { grid-area: 1 / 3; width: 44px; height: 44px; }
+  .top-inner:not(:has(.review)) .theme-toggle { grid-area: 1 / 4; }
+  .top .review { grid-area: 1 / 4; }
+  .site-tabs { grid-area: 2 / 1 / 3 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root, .top, .sidebar, .hero, .panel, .stats div, .viewer-head, .viewer-text, .viewer-scan,
+  .viewer-tools, .worked, .question-remarks, .trace, .trace-list, .slides-viewport,
+  .solution-table th, .given, .question-table td, .question-table th, .question-table tr,
+  .paper-tab, .site-tabs a, .secondary, .preview-button, .review, .save, .select-trigger,
+  .tag, .theme-toggle, input, select, textarea, summary, .themed-option {
+    transition:
+      background-color var(--motion-fast) var(--ease-material),
+      border-color var(--motion-fast) var(--ease-material),
+      color var(--motion-fast) var(--ease-material),
+      box-shadow var(--motion-fast) var(--ease-material),
+      scale var(--motion-fast) var(--ease-material);
+  }
+  .preview-button:not(:disabled):active, .secondary:not(:disabled):active,
+  .theme-toggle:active, .select-trigger:not(:disabled):active, .review:active, .save:active {
+    scale: .98;
+  }
+  dialog, .themed-menu {
+    opacity: 0;
+    transform: translateY(5px) scale(.985);
+    transition:
+      opacity var(--motion-enter) var(--ease-material),
+      transform var(--motion-enter) var(--ease-material),
+      display var(--motion-enter) allow-discrete,
+      overlay var(--motion-enter) allow-discrete;
+  }
+  .themed-menu { transform-origin: top center; }
+  .themed-menu[data-placement=above] { transform-origin: bottom center; }
+  .themed-menu:not([hidden]), dialog[open] { opacity: 1; transform: none; }
+  @starting-style {
+    .themed-menu:not([hidden]), dialog[open] { opacity: 0; transform: translateY(5px) scale(.985); }
+  }
+  dialog::backdrop {
+    background-color: transparent;
+    transition: background-color var(--motion-enter) var(--ease-material),
+      display var(--motion-enter) allow-discrete,
+      overlay var(--motion-enter) allow-discrete;
+  }
+  dialog[open]::backdrop { background-color: var(--overlay); }
+  @starting-style {
+    dialog[open]::backdrop { background-color: transparent; }
+  }
+  .worked[open] .solution-body, .question-remarks[open] textarea, .lecture-transcript[open] #slide-text,
+  .trace-list[open] > ul, .trace-content > h5, .trace-content > p, .trace-content > .trace-table-wrap {
+    animation: disclose-content var(--motion-enter) var(--ease-material) both;
+  }
+  @keyframes disclose-content {
+    from { opacity: 0; translate: 0 4px; }
+    to { opacity: 1; translate: none; }
+  }
 }

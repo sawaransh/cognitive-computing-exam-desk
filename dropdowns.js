@@ -89,6 +89,7 @@
     const above = field.top - offsetY - 14;
     const below = height + offsetY - field.bottom - 14;
     const useAbove = below < 195 && above > below;
+    menu.dataset.placement = useAbove ? 'above' : 'below';
     const menuWidth = Math.min(width - 20,Math.max(field.width,210));
     const left = Math.min(offsetX + width - menuWidth - 10,Math.max(offsetX + 10,field.left));
     menu.style.left = left + 'px';
