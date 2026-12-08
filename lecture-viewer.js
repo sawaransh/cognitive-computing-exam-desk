@@ -20,6 +20,26 @@ const links = new Map();
 const panel = byId('slide-panel');
 const fullscreen = byId('slide-fullscreen');
 const thumbnails = byId('lecture-thumbnails');
+const thumbnailHome = thumbnails.parentElement;
+const fullscreenWorkspace = panel.querySelector('.fullscreen-workspace');
+const pagesToggle = byId('fullscreen-pages');
+let railOpen = true;
+let inlineSlides = false;
+try { railOpen = localStorage.getItem('exam-desk.fullscreen-pages') !== 'closed'; } catch {}
+function displayRail() {
+  thumbnails.hidden = !railOpen;
+  pagesToggle.setAttribute('aria-expanded',String(railOpen));
+  pagesToggle.textContent = (railOpen ? 'Hide ' : 'Show ') + pageLabel(position.deck).toLowerCase() + 's';
+  if (railOpen) {
+    showThumbnails();
+    markThumbnail();
+  }
+}
+pagesToggle.addEventListener('click',()=>{
+  railOpen = !railOpen;
+  try { localStorage.setItem('exam-desk.fullscreen-pages',railOpen ? 'open' : 'closed'); } catch {}
+  displayRail();
+});
 const deckPanel = byId('lecture-decks');
 const browseDecks = byId('browse-decks');
 const browseSlides = byId('browse-slides');
@@ -122,7 +142,7 @@ function showThumbnails() {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       showSlide(slide);
-      if (matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({block:'start'});
+      if (!inFullscreen() && matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({block:'start'});
     });
     fragment.append(link);
   }
@@ -159,6 +179,15 @@ function setExpanded(value) {
   document.body.classList.toggle('slide-view-expanded',value);
   for (const element of document.querySelectorAll('body > .skip, body > .top, .lecture-layout > .sidebar, #lecture-viewer > :not(#slide-panel)')) {
     element.inert = value;
+  }
+  pagesToggle.hidden = !value;
+  if (value) {
+    inlineSlides = !thumbnails.hidden;
+    fullscreenWorkspace.prepend(thumbnails);
+    displayRail();
+  } else {
+    thumbnailHome.append(thumbnails);
+    setSlideSidebar(inlineSlides);
   }
   syncFullscreen();
   if (!value) window.scrollTo({top:previousScroll,behavior:'instant'});

@@ -16,11 +16,12 @@
   const backup = byId('diagram-backup');
   const backupStatus = byId('diagram-backup-status');
   const isErm = document.body.dataset.subject === 'erm';
-  const starField = isErm ? 'ermDiagramStars' : 'diagramStars';
+  const isCao = document.body.dataset.subject === 'cao';
+  const starField = isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
   const starKey = studyDataKeys[starField];
-  const layoutKey = isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
-  const lecturePage = isErm ? 'erm-lectures.html' : 'lectures.html';
-  const deckLabel = isErm ? 'Unit' : 'Lecture';
+  const layoutKey = isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
+  const lecturePage = isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
+  const deckLabel = isCao || isErm ? 'Unit' : 'Lecture';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
   const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
   const diagrams = diagramCatalog.map(diagram=>({...diagram,lecture:lectures.get(diagram.deck)}))
@@ -52,7 +53,7 @@
   }
 
   function slideLabel(diagram) {
-    return `${deckLabel} ${diagram.lecture.number} · Slide ${diagram.slide}`;
+    return `${deckLabel} ${diagram.lecture.number}${isCao ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
   }
 
   function prepareStar(star,diagram) {
@@ -120,12 +121,30 @@
     const query = normalize(search.value);
     const visible = diagrams.filter(diagram=>
       (!starredOnly || stars.has(diagram.id)) &&
-      (!lectureFilter.value || diagram.deck === lectureFilter.value) &&
+      (!lectureFilter.value || (isCao ? diagram.lecture.group : diagram.deck) === lectureFilter.value) &&
       (!typeFilter.value || diagram.type === typeFilter.value) &&
       searchable.get(diagram.id).includes(query)
     );
     const pinned = visible.filter(diagram=>stars.has(diagram.id));
-    const ordered = pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
+    if (isCao) {
+      const allPins = diagrams.filter(d=>stars.has(d.id));
+      byId('cao-pin-count').textContent = allPins.length;
+      const pinList = byId('cao-pins').querySelector('ul');
+      pinList.replaceChildren(...allPins.map(d=>{
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = lecturePage+'?'+new URLSearchParams({deck:d.deck,slide:d.slide});
+        link.textContent = d.title+' · '+slideLabel(d);
+        li.append(link);
+        return li;
+      }));
+      if (!allPins.length) {
+        const hint = document.createElement('li');
+        hint.textContent = 'Star a diagram to keep it here.';
+        pinList.append(hint);
+      }
+    }
+    const ordered = isCao ? visible : pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
     byId('diagram-count').textContent = `${visible.length} of ${diagrams.length} entries${pinned.length ? ` · ${pinned.length} starred` : ''}`;
     reset.hidden = !search.value && !lectureFilter.value && !typeFilter.value && !starredOnly;
     empty.hidden = visible.length > 0;
@@ -174,7 +193,10 @@
 
   const decks = new Set(diagrams.map(diagram=>diagram.deck));
   for (const lecture of lectureCatalog) {
-    if (decks.has(lecture.id)) lectureFilter.add(new Option(`${deckLabel} ${lecture.number} · ${lecture.title}`,lecture.id));
+    if (isCao) {
+      if (decks.has(lecture.id) && ![...lectureFilter.options].some(o=>o.value===lecture.group))
+        lectureFilter.add(new Option(lecture.group,lecture.group));
+    } else if (decks.has(lecture.id)) lectureFilter.add(new Option(`${deckLabel} ${lecture.number} · ${lecture.title}`,lecture.id));
   }
   const types = {Chart:'Charts',Diagram:'Diagrams',Flowchart:'Flowcharts',Table:'Tables'};
   for (const [type,label] of Object.entries(types)) typeFilter.add(new Option(label,type));

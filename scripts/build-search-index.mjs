@@ -15,7 +15,7 @@ const plain = html => collapse(html.replace(/<[^>]*>/g,' ').replace(/&(#x[\da-f]
 const courses = [
   {code:'ucs420',catalog:'lecture-catalog.js',viewer:'lectures.html',diagrams:'diagram-catalog.js'},
   {code:'ucs421',catalog:'erm-lecture-catalog.js',viewer:'erm-lectures.html',diagrams:'erm-diagram-catalog.js',syllabus:'erm-syllabus.html'},
-  {code:'ucs510',catalog:'cao-lecture-catalog.js',viewer:'cao-lectures.html',syllabus:'cao-syllabus.html'}
+  {code:'ucs510',catalog:'cao-lecture-catalog.js',viewer:'cao-lectures.html',diagrams:'cao-diagram-catalog.js',syllabus:'cao-syllabus.html'}
 ];
 const folder = 'search-index';
 mkdirSync(folder,{recursive:true});

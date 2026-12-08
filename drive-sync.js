@@ -34,6 +34,7 @@
     done:'Completed exam questions',
     remarks:'Exam question remarks',
     diagramStars:'UCS 420 diagram stars',
+    caoDiagramStars:'UCS 510 diagram stars',
     ermDiagramStars:'ERM diagram stars',
     ermAnswers:'ERM answers',
     ermSaved:'Saved ERM questions',

@@ -1647,3 +1647,17 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 .cao-slide {margin:1rem 0}
 .cao-slide img {display:block; width:100%; height:auto; border-radius:.6rem}
 .cao-wiring {overflow:auto; padding:.75rem; font-size:.8rem}
+
+.cao-pins {margin: .75rem 0 1rem; padding: .8rem 1rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px}
+.cao-pins summary {cursor:pointer;font-weight:650}
+.cao-pins ul {max-height:12rem;overflow:auto}
+.fullscreen-workspace {display:contents}
+.slide-panel.is-expanded .fullscreen-workspace {display:flex;flex:1;min-height:0;min-width:0}
+.slide-panel.is-expanded .fullscreen-workspace .slides-viewport {height:auto;min-width:0}
+.slide-panel.is-expanded .lecture-thumbnails {flex:0 0 clamp(7rem,18vw,15rem);height:100%;max-height:none;min-height:0;background:var(--surface);border-inline-end:1px solid var(--line)}
+.slide-panel.is-expanded .lecture-thumbnails:not([hidden]) {display:block}
+@media(max-width:600px){
+ .slide-panel.is-expanded .lecture-thumbnails {flex-basis:5rem}
+ .slide-panel.is-expanded .slide-thumbnail {grid-template-columns:minmax(0,1fr);text-align:center;gap:2px}
+ .slide-panel.is-expanded .slide-thumbnail img {width:100%}
+}

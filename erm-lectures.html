@@ -7,15 +7,15 @@
 <meta name="description" content="Browse and read the Ethics and Risk Mitigation in AI lecture slides.">
 <title>Lectures · Ethics and Risk Mitigation in AI Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=ucs510-search">
+<link rel="stylesheet" href="style.css?v=cao-diagrams">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="erm-lecture-catalog.js?v=erm-materials"></script>
-<script defer src="lecture-viewer.js?v=ucs510"></script>
+<script defer src="lecture-viewer.js?v=cao-diagrams"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
-<script defer src="study-backup.js?v=erm-progress"></script>
+<script defer src="study-backup.js?v=cao-diagrams"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js?v=erm-progress"></script>
+<script defer src="drive-sync.js?v=cao-diagrams"></script>
 <script defer src="finder.js?v=1"></script>
 </head>
 <body data-finder-subject="ucs421" data-subject="erm">
@@ -69,11 +69,14 @@
           <button class="secondary" type="submit">Go</button>
         </form>
         <label class="slide-zoom" for="slide-zoom">Zoom <select id="slide-zoom"><option value="fit">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+        <button class="secondary" id="fullscreen-pages" type="button" aria-controls="lecture-thumbnails" aria-expanded="true" hidden>Hide slides</button>
         <button class="secondary" id="slide-fullscreen" type="button" aria-pressed="false">Full screen</button>
       </div>
+      <div class="fullscreen-workspace">
       <div class="slides-viewport" id="slides-viewport" role="region" aria-label="Lecture slide image" tabindex="0">
         <img id="lecture-slide" sizes="(max-width: 740px) 94vw, (max-width: 900px) 90vw, 70vw" fetchpriority="high" decoding="async" alt="">
         <p id="slide-error" role="status" hidden>The slide could not load. <button type="button" class="secondary" id="retry-slide">Retry</button></p>
+      </div>
       </div>
       <details class="lecture-transcript" id="lecture-transcript">
         <summary>Read slide text</summary>
