@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Browse and read the Ethics and Risk Mitigation in AI lecture slides.">
+<title>Lectures · Ethics and Risk Mitigation in AI Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=subjects">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="erm-lecture-catalog.js"></script>
+<script defer src="lecture-viewer.js?v=subjects"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+</head>
+<body data-subject="erm">
+<a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
+<header class="top"><div class="top-inner">
+  <img class="logo" src="icons/exam-desk.png" width="34" height="34" alt="">
+  <strong class="site-name">Exam Desk</strong>
+  <nav class="subject-switch" aria-label="Subjects"><a href="./" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html">Sample questions</a><a href="erm-lectures.html" aria-current="page">Lectures</a><a href="erm-syllabus.html">Syllabus</a></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+
+</div></header>
+<main class="layout lecture-layout">
+  <aside class="sidebar lecture-library" aria-label="ERM lecture library">
+    <h2 id="library-title">ERM lecture library</h2>
+    <label for="lecture-search" class="sr">Find a unit</label>
+    <input type="search" id="lecture-search" placeholder="Find a unit">
+    <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
+      <option value="" disabled>Choose a matching unit</option>
+    </select>
+    <nav id="lecture-list" aria-labelledby="library-title"></nav>
+    <p id="no-lectures" hidden>No units match your search.</p>
+  </aside>
+  <section id="lecture-viewer" tabindex="-1" aria-labelledby="lecture-title">
+    <header class="hero lecture-hero"><div class="hero-content">
+      <div class="hero-meta"><span id="lecture-number"></span><span id="lecture-count"></span></div>
+      <h1 id="lecture-title">Lecture slides</h1>
+    </div></header>
+    <section class="panel slide-panel" aria-labelledby="slides-heading">
+      <h2 id="slides-heading" class="sr">Slide viewer</h2>
+      <div class="slide-tools">
+        <button class="secondary" type="button" id="slide-prev">Previous slide</button>
+        <span id="slide-status" role="status" aria-live="polite"></span>
+        <button class="secondary" type="button" id="slide-next">Next slide</button>
+        <form id="slide-jump">
+          <label for="slide-number">Go to</label>
+          <input id="slide-number" type="number" inputmode="numeric" min="1" step="1" required>
+          <button class="secondary" type="submit">Go</button>
+        </form>
+        <label class="slide-zoom" for="slide-zoom">Zoom <select id="slide-zoom"><option value="fit">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+      </div>
+      <div class="slides-viewport" id="slides-viewport" role="region" aria-label="Lecture slide image" tabindex="0">
+        <img id="lecture-slide" alt="">
+        <p id="slide-error" role="status" hidden>The slide could not load. <button type="button" class="secondary" id="retry-slide">Retry</button></p>
+      </div>
+      <details class="lecture-transcript" id="lecture-transcript">
+        <summary>Read slide text</summary>
+        <p id="slide-text" aria-live="polite"></p>
+      </details>
+    </section>
+    <p id="lecture-source" class="footnote"></p>
+    <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+  </section>
+</main>
+</body></html>

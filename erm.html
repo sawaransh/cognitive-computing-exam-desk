@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Practice the two instructor-supplied ERM sample questions and save your answers on this device.">
+<title>Sample questions · UCS 421 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=subjects">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="study-backup.js?v=subjects"></script>
+<script defer src="erm-practice.js"></script>
+</head>
+<body>
+<a class="skip" href="#erm-main">Skip to sample questions</a>
+<header class="top"><div class="top-inner">
+  <img class="logo" src="icons/exam-desk.png" width="34" height="34" alt="">
+  <strong class="site-name">Exam Desk</strong>
+  <nav class="subject-switch" aria-label="Subjects"><a href="./" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html" aria-current="page">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-syllabus.html">Syllabus</a></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+
+</div></header>
+<main class="layout erm-layout">
+  <aside class="sidebar">
+    <h2 id="erm-question-list">Sample questions</h2>
+    <nav aria-labelledby="erm-question-list">
+      <a class="paper-tab" href="#question-1"><strong>Question 1</strong><span>Smart city surveillance</span></a>
+      <a class="paper-tab" href="#question-2"><strong>Question 2</strong><span>AI-assisted cancer diagnosis</span></a>
+    </nav>
+  </aside>
+  <section id="erm-main" tabindex="-1" aria-labelledby="erm-title">
+    <header class="hero erm-hero">
+      <div class="hero-content">
+        <div class="hero-meta"><span>UCS 421</span></div>
+        <h1 id="erm-title">Ethics and Risk Mitigation in AI</h1>
+        <p>Exam scope per instructor: Units 1–4 only.</p>
+      </div>
+    </header>
+    <article class="erm-question panel" id="question-1" aria-labelledby="question-1-title">
+      <h2 id="question-1-title">Question 1 · Smart city surveillance</h2>
+      <div class="erm-prompt">
+        <p>A municipal corporation introduces an AI-based smart city management system to improve traffic management, public safety, and urban services. The system uses cameras, facial recognition, and smart sensors installed across the city to monitor traffic movement, identify individuals, and detect unusual activities. It also uses historical traffic data to predict congestion and automatically adjust traffic signals.</p>
+        <p>Within a few months, the system demonstrates improved traffic flow and faster identification of traffic violations. However, several concerns begin to emerge. The facial recognition system frequently misidentifies individuals belonging to certain demographic groups, raising questions about the fairness of its decisions. In one incident, an innocent citizen is wrongly flagged for a security violation. When the citizen seeks an explanation, officials state that the AI system generated the alert but cannot explain the specific factors behind its decision. Meanwhile, residents discover that the cameras continuously collect personal movement data, although they were never clearly informed about its collection, storage, or use. The municipal corporation argues that the system is legally compliant and has improved public safety.</p>
+        <ol type="a">
+          <li>Identify and explain the ethical concerns associated with this AI system with reference to fairness, accountability, transparency, and privacy.</li>
+          <li>Can a system be considered ethically responsible simply because it complies with existing laws and regulations? Justify your answer.</li>
+          <li>As engineers involved in developing this system, what measures would you recommend to minimise ethical risks and ensure responsible AI deployment?</li>
+        </ol>
+      </div>
+      <form class="erm-answer" data-erm-answer="q1">
+        <label for="answer-1">Your answer to Question 1</label>
+        <textarea id="answer-1" rows="7"></textarea>
+        <div class="erm-actions"><button class="secondary backup-button" type="submit">Save answer</button><p class="backup-status" role="status"></p></div>
+      </form>
+      <details class="worked">
+        <summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span><span class="sr"> for Question 1</span></summary>
+        <div class="solution-body erm-solution">
+<h3>(a) Ethical concerns</h3>
+          <p>The city has achieved a public benefit through better traffic flow and quicker detection of violations. Its ethical responsibility is to deliver those benefits while limiting harm to the people it monitors. The traffic prediction and facial recognition functions should be evaluated separately because they need different data and impose different risks.</p>
+          <ul>
+            <li><strong>Fairness.</strong> Higher misidentification rates for some demographic groups mean those residents face more false accusations, stops, or scrutiny for the same conduct. Citywide accuracy could conceal that disparity. Possible causes include underrepresentation in training or validation data, biased labels, and cameras whose performance varies with lighting or location. The unequal error rates are evidence of harm. The team must test the possible causes before attributing the failure to any one of them.</li>
+            <li><strong>Accountability.</strong> The municipality is responsible for how it uses the alert and for correcting the false flag. It needs named people responsible for the model, operational decisions, and appeals. Blaming the software leaves the resident without a person empowered to explain, investigate, or correct the decision.</li>
+            <li><strong>Transparency.</strong> Residents need to know what is being collected, the purposes of the system, and its limitations. A flagged citizen should get a meaningful explanation of the evidence used, whether a person verified it, and how to contest it. A source-code release would do little to answer those immediate questions.</li>
+            <li><strong>Privacy.</strong> Identifiable footage, biometric information, and continuous movement records can reveal routines and enable tracking across locations. Unclear collection, storage, sharing, and retention leave residents unable to understand how they are affected. Even useful traffic monitoring does not by itself justify collecting identity or keeping individual travel histories.</li>
+          </ul>
+          <h3>(b) Is legal compliance sufficient?</h3>
+          <p>No. Compliance asks whether the municipality meets applicable rules and standards. Ethical responsibility also asks whether the system is necessary, proportionate, and fair, and whether foreseeable harm can be avoided or remedied. Laws cannot anticipate every new use or failure. Even if the city's compliance claim is correct, an innocent resident was wrongly flagged, some groups bear more of the burden, and residents were poorly informed. The city should assess whether it can obtain the same public benefit with less intrusive means. For example, adjusting signals can use aggregate vehicle counts without identifying drivers or pedestrians.</p>
+          <h3>(c) Engineering measures</h3>
+          <ol>
+            <li><strong>Separate the functions and reduce collection.</strong> Map data flows and run a privacy impact assessment before further rollout. Start with aggregate traffic counts or local sensor processing that discards identifiable footage where possible. Require a separate, documented justification for any facial recognition use, specify who can use the data and for what purpose, and prevent reuse for unrelated monitoring. Provide clear public notices and seek informed, purpose-specific consent where appropriate.</li>
+            <li><strong>Test for unequal harm.</strong> Validate on representative, appropriately governed data. Measure false matches and missed matches separately across demographic groups and realistic conditions such as poor lighting or different camera angles. Investigate data, labeling, sensor, and threshold effects. Re-test after changes and establish thresholds for pausing the feature if subgroup performance remains unacceptable.</li>
+            <li><strong>Put people in charge of high-impact decisions.</strong> Treat a face match as a lead for review. Require trained staff to check the original evidence and obtain independent corroboration before penalizing or stopping someone. Give residents a way to challenge a flag and have incorrect records corrected. Document the model and dataset versions, alert confidence, review decision, and actions taken, with access and retention limits on the audit record.</li>
+            <li><strong>Protect data and monitor the rollout.</strong> Encrypt sensitive data, restrict access by role, audit access, and enforce deletion schedules. Pilot each function separately and monitor errors, complaints, privacy incidents, and outcomes such as pedestrian safety as well as traffic flow. Designate an owner who can suspend or roll back a harmful feature. Keep the traffic improvement if it meets those checks, and pause facial recognition until the city can justify its use and demonstrate acceptable performance and oversight.</li>
+          </ol>
+          <p class="erm-sources"><strong>Lecture references</strong> <a href="erm-lectures.html?deck=erm-u1&amp;slide=5">Unit 1 · Ethics and compliance</a> <a href="erm-lectures.html?deck=erm-u1&amp;slide=9">Unit 1 · Core principles</a> <a href="erm-lectures.html?deck=erm-u1&amp;slide=20">Unit 1 · Smart traffic signal</a> <a href="erm-lectures.html?deck=erm-u2&amp;slide=40">Unit 2 · Sources of bias</a> <a href="erm-lectures.html?deck=erm-u3&amp;slide=27">Unit 3 · Privacy controls</a> <a href="erm-lectures.html?deck=erm-u3&amp;slide=59">Unit 3 · Privacy impact assessment</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="erm-question panel" id="question-2" aria-labelledby="question-2-title">
+      <h2 id="question-2-title">Question 2 · AI-assisted cancer diagnosis</h2>
+      <div class="erm-prompt">
+        <p>A leading multi-speciality hospital introduces an AI-powered diagnostic system to assist doctors in detecting cancer through medical imaging. The system uses a deep neural network trained on thousands of historical patient scans and claims high diagnostic accuracy. Initially, doctors appreciate its ability to identify potential cancer cases quickly. However, concerns arise when the system incorrectly classifies some patients as cancer-free, while flagging others as high-risk without providing clear reasons for its predictions.</p>
+        <p>During an internal review, the hospital discovers that the AI model sometimes focuses on irrelevant image regions rather than the actual tumour. Doctors also find it difficult to understand which input features influenced a particular diagnosis. The hospital management argues that since the system has demonstrated high overall accuracy, its decisions should be trusted. However, some doctors insist that understanding the reasoning behind AI predictions is essential before relying on its recommendations for critical medical decisions.</p>
+        <p>The hospital&#x27;s technical team is now exploring ways to make the system more explainable, understand its decision-making process, identify errors, and improve doctors&#x27; confidence in its predictions.</p>
+        <ol type="a">
+          <li>Why is explainability important in this healthcare application? Differentiate between explainability and interpretability in this context.</li>
+          <li>How can understanding the contribution of different input features help doctors evaluate the reliability of the AI system&#x27;s predictions?</li>
+          <li>How can Explainable AI improve safety, accountability, transparency, and human-AI collaboration in this healthcare setting?</li>
+        </ol>
+      </div>
+      <form class="erm-answer" data-erm-answer="q2">
+        <label for="answer-2">Your answer to Question 2</label>
+        <textarea id="answer-2" rows="7"></textarea>
+        <div class="erm-actions"><button class="secondary backup-button" type="submit">Save answer</button><p class="backup-status" role="status"></p></div>
+      </form>
+      <details class="worked">
+        <summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span><span class="sr"> for Question 2</span></summary>
+        <div class="solution-body erm-solution">
+<h3>(a) Importance of explainability and its relation to interpretability</h3>
+          <p>High overall accuracy can conceal clinically important failures. A false negative may delay follow-up or treatment, while a false positive may cause anxiety and unnecessary investigations. A model can score well on historical scans while relying on cues that coincide with cancer in that dataset. This is the danger in the lecture’s mammography example, where the model focused on healthy tissue instead of the tumour. Doctors need to know when an apparently confident output deserves closer review.</p>
+          <p><strong>Explainability</strong> is the system’s ability to provide a meaningful account of its output. For an individual scan, a post-hoc explanation might show which regions increased or decreased the model’s cancer score. <strong>Interpretability</strong> is the clinician’s ability to build a usable mental model of how the system behaves, including which evidence usually matters, where it is unreliable, and how to troubleshoot errors. A short decision tree with traceable rules can be intrinsically interpretable. A deep neural network can remain a black box even when a tool supplies a useful local explanation. One understandable heatmap does not establish how the full model works or whether its reasoning generalizes.</p>
+          <h3>(b) How feature contribution helps assess reliability</h3>
+          <ol>
+            <li><strong>Explain the score for that scan.</strong> Treat image patches or regions as features. SHAP estimates how each feature contributes to the prediction relative to a reference output, distributing credit across feature combinations. LIME perturbs regions of the scan, queries the original model, and fits a simpler model to approximate its behaviour near that particular scan. A gradient-based saliency map is another way to visualize which pixels most affect the score locally.</li>
+            <li><strong>Compare the attribution with the clinical evidence.</strong> If a high-risk score depends mainly on an image border or acquisition artifact, the radiologist has reason to question it. If a scan with a suspicious lesion is labeled cancer-free and the attribution ignores the lesion, the clinician should re-read the scan and seek an independent review or follow-up as appropriate. Alignment with the lesion supports plausibility. It does not establish the diagnosis.</li>
+            <li><strong>Check whether the explanation reflects model behaviour.</strong> Compare the effect of masking the suspect region and masking irrelevant regions, using realistic perturbations. Check whether the explanation is stable across small changes that preserve clinical meaning. Test across correctly classified scans, false negatives, and false positives, and across scanners and patient groups. The lecture’s saliency sanity check shows why a convincing heatmap is insufficient. Some maps remain similar even when model layers are randomized. Attributions indicate what influenced a score under the method’s assumptions. They do not establish what caused the disease.</li>
+          </ol>
+          <h3>(c) How XAI improves deployment</h3>
+          <ul>
+            <li><strong>Safety.</strong> Use explanations to find shortcut learning and flag predictions for a second read when the model’s highlighted evidence conflicts with the scan. Track false negatives and false positives separately, validate on independent data, and investigate recurring errors before retraining or widening deployment. Have a clear route to normal clinical review when the model is unreliable or unavailable.</li>
+            <li><strong>Accountability.</strong> Record the model version, scan reference, prediction, explanation, and clinician’s review in an access-controlled audit trail. Assign responsibility for clinical decisions, model validation, and investigation of incidents. A traceable record lets the hospital reconstruct a disputed case and check whether similar cases are affected.</li>
+            <li><strong>Transparency.</strong> Show the predicted class, score, relevant regions, and known limitations in a format doctors can use. Make clear when an explanation describes only one prediction and when it is an approximation. Communicate the basis for further review to patients in plain language as appropriate, while protecting their imaging data.</li>
+            <li><strong>Human–AI collaboration.</strong> Use the system as a second reader that draws attention to possible findings. The clinician compares its output with the image, patient history, and other evidence, can override it, and can report misleading predictions to engineering. This feedback turns disagreement into a way to improve the model and gives doctors grounds for deciding when to rely on it.</li>
+          </ul>
+          <p class="erm-sources"><strong>Lecture references</strong> <a href="erm-lectures.html?deck=erm-u4-1&amp;slide=3">Unit 4.1 · Mammography example</a> <a href="erm-lectures.html?deck=erm-u4-1&amp;slide=13">Unit 4.1 · Why XAI matters</a> <a href="erm-lectures.html?deck=erm-u4-1&amp;slide=14">Unit 4.1 · Explainability and interpretability</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=21">Unit 4.2 · SHAP</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=37">Unit 4.2 · LIME</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=74">Unit 4.2 · Saliency checks</a></p>
+        </div>
+      </details>
+    </article>
+    <div class="erm-actions">
+      <button class="secondary" type="button" id="erm-backup">Save data locally</button>
+      <p class="backup-status" id="erm-backup-status" role="status"></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

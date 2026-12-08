@@ -1,5 +1,9 @@
 const byId = id => document.getElementById(id);
-const key = 'cognitive-exam-desk.lectures.v1';
+const isErm = document.body.dataset.subject === 'erm';
+const key = isErm ? 'cognitive-exam-desk.erm-lectures.v1' : 'cognitive-exam-desk.lectures.v1';
+const lecturePage = isErm ? 'erm-lectures.html' : 'lectures.html';
+const deckLabel = isErm ? 'Unit' : 'Lecture';
+const sourcePdf = byId('lecture-pdf');
 const position = {deck:null, slide:1};
 const documents = new Map();
 const image = byId('lecture-slide');
@@ -18,7 +22,7 @@ try {
 }
 
 function slideLink(deck, slide) {
-  return 'lectures.html?' + new URLSearchParams({deck:deck.id,slide});
+  return lecturePage + '?' + new URLSearchParams({deck:deck.id,slide});
 }
 
 function validSlide(value, deck) {
@@ -77,6 +81,7 @@ function showSlide(slide, updateAddress=true) {
   byId('slide-next').disabled = slide === deck.count;
   jump.max = deck.count;
   jump.value = slide;
+  if (sourcePdf) sourcePdf.href = `erm-assets/${encodeURIComponent(deck.filename)}#page=${slide}`;
   loadImage();
   showText();
   rememberSlide();
@@ -85,7 +90,7 @@ function showSlide(slide, updateAddress=true) {
 
 function showDeck(deck, slide, fromClick=false) {
   position.deck = deck;
-  byId('lecture-number').textContent = `Lecture ${deck.number}`;
+  byId('lecture-number').textContent = `${deckLabel} ${deck.number}`;
   byId('lecture-count').textContent = `${deck.count} slides`;
   byId('lecture-title').textContent = deck.title;
   byId('lecture-source').textContent = `Source file · ${deck.filename}`;
@@ -119,7 +124,7 @@ for (const deck of lectureCatalog) {
   link.href = slideLink(deck,validSlide(visits.slides[deck.id],deck) || 1);
   const label = document.createElement('span');
   label.className = 'lecture-link-meta';
-  label.textContent = `Lecture ${deck.number} · ${deck.count} slides`;
+  label.textContent = `${deckLabel} ${deck.number} · ${deck.count} slides`;
   const title = document.createElement('strong');
   title.className = 'tab-name';
   title.textContent = deck.title;
@@ -137,7 +142,7 @@ for (const deck of lectureCatalog) {
   byId('lecture-list').append(link);
   const choice = document.createElement('option');
   choice.value = deck.id;
-  choice.textContent = `Lecture ${deck.number} · ${deck.title}`;
+  choice.textContent = `${deckLabel} ${deck.number} · ${deck.title}`;
   picker.append(choice);
 }
 
@@ -150,7 +155,7 @@ byId('lecture-search').addEventListener('input',event=>{
   const terms = normalize(event.target.value).trim().split(/\s+/);
   let visible = 0;
   for (const [index,deck] of lectureCatalog.entries()) {
-    const available = normalize(`Lecture ${deck.number} ${deck.title} ${deck.filename}`);
+    const available = normalize(`${deckLabel} ${deck.number} ${deck.title} ${deck.filename}`);
     const match = terms.every(term=>available.includes(term));
     links.get(deck.id).hidden = !match;
     picker.options[index+1].hidden = !match;

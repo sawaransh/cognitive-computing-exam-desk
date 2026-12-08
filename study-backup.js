@@ -114,7 +114,8 @@ const studyDataKeys = {
   saved: 'cognitive-exam-desk.saved.v1',
   done: 'cognitive-exam-desk.done.v1',
   remarks: 'cognitive-exam-desk.remarks.v1',
-  diagramStars: 'cognitive-exam-desk.diagram-stars.v1'
+  diagramStars: 'cognitive-exam-desk.diagram-stars.v1',
+  ermAnswers: 'cognitive-exam-desk.erm-answers.v1'
 };
 
 const studyProgress = (() => {
@@ -122,7 +123,10 @@ const studyProgress = (() => {
   let recovery;
 
   function valid(field,data) {
-    return field === 'remarks' ? data && typeof data === 'object' && !Array.isArray(data) : Array.isArray(data);
+    if (field === 'remarks' || field === 'ermAnswers') {
+      return data && typeof data === 'object' && !Array.isArray(data);
+    }
+    return Array.isArray(data);
   }
 
   async function recover() {

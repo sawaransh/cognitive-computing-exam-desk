@@ -63,7 +63,7 @@ async function saveBackup() {
 
 async function recoverBackup() {
   const restored = await studyProgress.restore();
-  if (!restored.some(field=>field !== 'diagramStars')) return;
+  if (!restored.some(field=>field === 'saved' || field === 'done' || field === 'remarks')) return;
   refreshFlags(doneKey,done);
   refreshFlags(savedKey,saved);
   refreshRemarks();
