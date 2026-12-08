@@ -124,7 +124,9 @@ const studyDataKeys = {
   remarks: 'cognitive-exam-desk.remarks.v1',
   diagramStars: 'cognitive-exam-desk.diagram-stars.v1',
   ermDiagramStars: 'cognitive-exam-desk.erm-diagram-stars.v1',
-  ermAnswers: 'cognitive-exam-desk.erm-answers.v1'
+  ermAnswers: 'cognitive-exam-desk.erm-answers.v1',
+  ermSaved: 'cognitive-exam-desk.erm-saved.v1',
+  ermDone: 'cognitive-exam-desk.erm-done.v1'
 };
 
 const studyProgress = (() => {
@@ -175,9 +177,14 @@ const studyProgress = (() => {
     await studyBackup.save(snapshotLocal(fallback));
   }
 
+  function readFlags(key) {
+    const stored = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  }
+
   function changed(saved = true) {
     window.dispatchEvent(new CustomEvent('exam-desk-progress',{detail:{saved}}));
   }
 
-  return {restore,save,snapshotLocal,changed};
+  return {restore,save,snapshotLocal,readFlags,changed};
 })();

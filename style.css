@@ -1545,3 +1545,14 @@ body:has(.diagram-library) { overflow-anchor: none; }
   .site-tabs { min-width: 0; }
   .site-tabs a { padding-inline: 5px; text-align: center; white-space: normal; }
 }
+
+a.review { display: inline-flex; align-items: center; text-decoration: none; }
+.erm-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block: 10px; }
+.erm-progress .save { width: 44px; height: 44px; }
+.erm-progress .viewer-done { min-height: 44px; }
+.erm-progress .backup-status:not(:empty) { flex-basis: 100%; margin: 0; }
+.erm-saved-panel { padding: 14px 16px; margin-block: 12px; }
+.erm-saved-panel h2 { margin: 0; font-size: 1.05rem; }
+.erm-saved-panel ul { margin: 8px 0 0; padding-inline-start: 20px; }
+.erm-saved-panel li + li { margin-top: 6px; }
+.erm-saved-done { margin-inline-start: 8px; color: var(--on-success); font-size: .8rem; font-weight: 700; }

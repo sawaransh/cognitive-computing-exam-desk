@@ -5,7 +5,42 @@
   setQuestionMenu();
   compactLayout.addEventListener('change', setQuestionMenu);
 
-  const key = studyDataKeys.ermAnswers;
+  const progress = document.querySelector('[data-erm-progress]');
+  const questionId = progress.dataset.ermProgress;
+  const doneBox = progress.querySelector('.done-box');
+  const star = progress.querySelector('.save');
+  const progressStatus = progress.querySelector('[role="status"]');
+  const {ermAnswers:key,ermDone,ermSaved} = studyDataKeys;
+
+  function showFlags() {
+    try {
+      const done = studyProgress.readFlags(ermDone);
+      const saved = studyProgress.readFlags(ermSaved);
+      doneBox.checked = done.includes(questionId);
+      const starred = saved.includes(questionId);
+      star.textContent = starred ? '★' : '☆';
+      star.setAttribute('aria-pressed',String(starred));
+    } catch {
+      // Keep the displayed state if browser storage cannot be read.
+    }
+  }
+
+  async function updateFlag(storageKey, enabled) {
+    await recovery;
+    try {
+      const flags = new Set(studyProgress.readFlags(storageKey));
+      if (enabled) flags.add(questionId);
+      else flags.delete(questionId);
+      localStorage.setItem(storageKey,JSON.stringify([...flags]));
+      studyProgress.changed();
+      progressStatus.textContent = '';
+    } catch {
+      studyProgress.changed(false);
+      progressStatus.textContent = 'Could not save your progress on this device.';
+    }
+    showFlags();
+  }
+
   const editors = [...document.querySelectorAll('[data-erm-answer]')].map(form=>({
     form,
     id: form.dataset.ermAnswer,
@@ -36,10 +71,15 @@
     }
   }
 
+  showFlags();
   syncEditors();
   const recovery = studyProgress.restore().then(restored=>{
+    showFlags();
     if (restored.includes('ermAnswers')) syncEditors('Answer restored from your local backup.');
   }).catch(()=>{});
+
+  doneBox.addEventListener('change',()=>updateFlag(ermDone,doneBox.checked));
+  star.addEventListener('click',()=>updateFlag(ermSaved,star.getAttribute('aria-pressed') !== 'true'));
 
   for (const editor of editors) {
     const {form,id,input,status} = editor;
@@ -64,6 +104,7 @@
   }
 
   window.addEventListener('storage',event=>{
+    if (event.key === ermDone || event.key === ermSaved || event.key === null) showFlags();
     if (event.key === key || event.key === null) syncEditors('Saved answer updated from another tab.');
   });
   backup.addEventListener('click',async ()=>{

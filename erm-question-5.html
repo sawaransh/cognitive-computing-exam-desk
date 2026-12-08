@@ -7,13 +7,13 @@
 <meta name="description" content="Practice the ERM case on Measuring stereotype bias in a campus assistant and save your answer on this device.">
 <title>Question 5 · UCS 421 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=exam-navigation">
+<link rel="stylesheet" href="style.css?v=erm-progress">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="study-backup.js?v=drive-status"></script>
-<script defer src="erm-practice.js?v=exam-navigation"></script>
+<script defer src="study-backup.js?v=erm-progress"></script>
+<script defer src="erm-practice.js?v=erm-progress"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js?v=drive-status"></script>
+<script defer src="drive-sync.js?v=erm-progress"></script>
 </head>
 <body>
 <a class="skip" href="#erm-main">Skip to question</a>
@@ -21,6 +21,7 @@
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
   <a class="site-name" href="./">Exam Desk</a>
   <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm-question-1.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <a class="review" href="exam-papers.html?view=saved">☆ Saved</a>
   <nav class="site-tabs" aria-label="Study sections"><a href="erm-question-1.html" aria-current="page">Exam Papers</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
   <div class="header-tools">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
@@ -66,6 +67,11 @@
     </nav>
     <article class="erm-question panel" id="question-5" aria-labelledby="question-5-title">
       <h2 id="question-5-title">Question 5 · Measuring stereotype bias in a campus assistant</h2>
+      <div class="erm-progress" data-erm-progress="q5">
+        <label class="viewer-done"><input class="done-box" type="checkbox" aria-label="Mark ERM Question 5 as done"> Done</label>
+        <button class="save" type="button" aria-pressed="false" aria-label="Star ERM Question 5">☆</button>
+        <p class="backup-status" role="status"></p>
+      </div>
       <div class="erm-prompt"><p>A campus assistant completes prompts about professions. For two groups, the team runs 40 matched pairs of prompts with one demographic cue changed. On one side it produces 24 stereotype-consistent completions, and on the other side it produces 10. After a debiasing update, the figures are 14 and 12. On a separate set of ordinary student queries, useful answers fall from 45 out of 50 to 39 out of 50.</p><ol type="a"><li>Describe how to construct and label a paired benchmark so the change in demographic cue is isolated.</li><li>Calculate the gap in stereotype-consistent completion rates before and after the update. Explain why the gap by itself does not settle whether the model improved.</li><li>Explain the two stages of AutoDebias and recommend how the team should validate the update before deployment.</li></ol></div>
       <form class="erm-answer" data-erm-answer="q5">
         <label for="answer-5">Your answer to Question 5</label>

@@ -22,6 +22,7 @@
   const picker = document.getElementById('drive-file');
   const apply = document.getElementById('drive-apply');
   const credentialKey = 'exam-desk.drive.session.v1';
+  const connectionKey = 'exam-desk.drive.connection.v1';
   const sentKey = 'exam-desk.drive.sent.v1';
   const sentAtKey = 'exam-desk.drive.sent-at.v1';
   const deviceKey = 'exam-desk.drive.device.v1';
@@ -34,10 +35,13 @@
     remarks:'Exam question remarks',
     diagramStars:'UCS 420 diagram stars',
     ermDiagramStars:'ERM diagram stars',
-    ermAnswers:'ERM answers'
+    ermAnswers:'ERM answers',
+    ermSaved:'Saved ERM questions',
+    ermDone:'Completed ERM questions'
   };
   const fields = Object.keys(labels);
   let credentials;
+  let connection;
   let device;
   let tokenClient;
   let timer;
@@ -80,7 +84,19 @@
       device = crypto.randomUUID();
       localStorage.setItem(deviceKey,device);
     }
+    connection = localStorage.getItem(connectionKey);
     credentials = JSON.parse(sessionStorage.getItem(credentialKey) || 'null');
+    // Preserve an active Drive session from versions without a remembered preference.
+    if (connection === null && credentials?.token) {
+      connection = crypto.randomUUID();
+      localStorage.setItem(connectionKey,connection);
+      credentials.connection = connection;
+      sessionStorage.setItem(credentialKey,JSON.stringify(credentials));
+    }
+    if (!credentials?.token || credentials.connection !== connection || connection === 'off') {
+      credentials = null;
+      sessionStorage.removeItem(credentialKey);
+    }
   } catch {
     if (connect) connect.disabled = true;
     backupStatus('blocked');
@@ -88,14 +104,17 @@
     return;
   }
 
-  const connected = ()=>credentials?.expires > Date.now();
+  const enabled = ()=>Boolean(connection && connection !== 'off');
+  const connected = ()=>enabled() && credentials?.expires > Date.now();
+  const reconnectMessage = 'Drive backup is enabled. Reconnect Google Drive to resume. Progress is saved on this device.';
   const localReady = studyProgress.restore().catch(()=>{});
 
   function controls() {
     if (!connect) return;
     connect.disabled = !tokenClient || connected();
+    connect.textContent = enabled() && !connected() ? 'Reconnect Google Drive' : 'Connect Google Drive';
     restore.disabled = !connected() || !navigator.onLine;
-    disconnect.hidden = !credentials;
+    disconnect.hidden = !enabled();
   }
 
   function loseConnection(text, state = 'reconnect') {
@@ -115,7 +134,7 @@
     clearTimeout(expiryTimer);
     if (!connected()) return;
     expiryTimer = setTimeout(()=>{
-      loseConnection('Drive access expired. Progress is saved locally. Connect Drive to resume backup.');
+      loseConnection(reconnectMessage);
     },credentials.expires-Date.now());
   }
 
@@ -127,7 +146,7 @@
       headers:{...options.headers,Authorization:'Bearer '+active.token}
     });
     if (credentials !== active) throw new Error('Drive connection changed');
-    if (response.status === 401) loseConnection('Drive access expired. Progress is saved locally. Connect Drive to resume backup.');
+    if (response.status === 401) loseConnection(reconnectMessage);
     if (!response.ok) throw new Error('Google Drive returned '+response.status);
     return response.json();
   }
@@ -175,7 +194,7 @@
   function schedule(delay = 1500) {
     clearTimeout(timer);
     if (!connected()) {
-      if (credentials) backupStatus('reconnect');
+      backupStatus(enabled() ? 'reconnect' : 'local');
       return;
     }
     if (restoring) return;
@@ -285,7 +304,8 @@
 
   if (connect) {
     controls();
-    message(connected()?'Drive is connected. Changes back up automatically.':'Progress is saved locally. Connect Drive to enable automatic backup.');
+    if (connected()) message('Drive is connected. Changes back up automatically.');
+    else message(enabled() ? reconnectMessage : 'Progress is saved locally. Connect Drive to enable automatic backup.');
     const script = document.createElement('script');
     script.src = 'https://accounts.google.com/gsi/client';
     script.onload = ()=>{
@@ -296,8 +316,21 @@
             message('Drive access was not granted. Your progress stays on this device.');
             return;
           }
-          credentials = {token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-15000};
-          sessionStorage.setItem(credentialKey,JSON.stringify(credentials));
+          const nextConnection = crypto.randomUUID();
+          const nextCredentials = {
+            token:response.access_token,
+            expires:Date.now()+Number(response.expires_in)*1000-15000,
+            connection:nextConnection
+          };
+          try {
+            sessionStorage.setItem(credentialKey,JSON.stringify(nextCredentials));
+            localStorage.setItem(connectionKey,nextConnection);
+          } catch {
+            loseConnection('Could not save the Drive connection in this browser.');
+            return;
+          }
+          connection = nextConnection;
+          credentials = nextCredentials;
           sessionStorage.removeItem(sentKey);
           sessionStorage.removeItem(sentAtKey);
           controls();
@@ -312,7 +345,11 @@
     script.onerror = ()=>message('Google sign-in could not load. Your progress stays on this device.');
     document.head.append(script);
     connect.addEventListener('click',()=>tokenClient.requestAccessToken({prompt:'select_account'}));
-    disconnect.addEventListener('click',()=>loseConnection('Drive disconnected. Progress is saved locally.','local'));
+    disconnect.addEventListener('click',()=>{
+      localStorage.setItem(connectionKey,'off');
+      connection = 'off';
+      loseConnection('Drive disconnected. Progress is saved locally.','local');
+    });
     restore.addEventListener('click',async ()=>{
       restoring = true;
       backupStatus('paused');
@@ -369,10 +406,17 @@
   window.addEventListener('exam-desk-progress',event=>{
     storageFailed = event?.detail?.saved === false;
     if (storageFailed) backupStatus('blocked');
-    else if (!connected() && !credentials) backupStatus('local');
     schedule();
   });
   window.addEventListener('storage',event=>{
+    if (event.key === connectionKey || event.key === null) {
+      const next = localStorage.getItem(connectionKey);
+      if (connection !== next) {
+        connection = next;
+        if (enabled()) loseConnection(reconnectMessage);
+        else loseConnection('Drive disconnected. Progress is saved locally.','local');
+      }
+    }
     if (Object.values(studyDataKeys).includes(event.key)) schedule();
   });
   window.addEventListener('online',()=>{ controls(); schedule(0); });

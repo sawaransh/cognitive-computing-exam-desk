@@ -1,7 +1,8 @@
 const byId = id => document.getElementById(id);
+const openSaved = new URLSearchParams(location.search).get('view') === 'saved';
 const state = { paper:'est', topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
-const {saved:savedKey,done:doneKey,remarks:remarksKey} = studyDataKeys;
+const {saved:savedKey,done:doneKey,remarks:remarksKey,ermSaved:ermSavedKey,ermDone:ermDoneKey} = studyDataKeys;
 const paperKey = 'cognitive-exam-desk.paper.v1';
 
 try {
@@ -11,14 +12,10 @@ try {
   // The default paper remains available when browser storage is blocked.
 }
 
-function loadFlags(key) {
-  const stored = JSON.parse(localStorage.getItem(key) || '[]');
-  return Array.isArray(stored) ? stored : [];
-}
 
 function refreshFlags(key, flags) {
   try {
-    const stored = loadFlags(key);
+    const stored = studyProgress.readFlags(key);
     flags.clear();
     stored.forEach(id=>flags.add(id));
   } catch {
@@ -29,6 +26,9 @@ function refreshFlags(key, flags) {
 
 const saved = refreshFlags(savedKey,new Set());
 const done = refreshFlags(doneKey,new Set());
+const ermSaved = refreshFlags(ermSavedKey,new Set());
+const ermDone = refreshFlags(ermDoneKey,new Set());
+const ermEntries = document.querySelectorAll('[data-erm-saved]');
 let remarks = new Map();
 let savingBackup = false;
 
@@ -63,7 +63,9 @@ async function saveBackup() {
 
 async function recoverBackup() {
   const restored = await studyProgress.restore();
-  if (!restored.some(field=>field === 'saved' || field === 'done' || field === 'remarks')) return;
+  if (!restored.some(field=>['saved','done','remarks','ermSaved','ermDone'].includes(field))) return;
+  refreshFlags(ermSavedKey,ermSaved);
+  refreshFlags(ermDoneKey,ermDone);
   refreshFlags(doneKey,done);
   refreshFlags(savedKey,saved);
   refreshRemarks();
@@ -231,7 +233,15 @@ function showRows() {
     else th.removeAttribute('aria-sort');
     th.querySelector('span').textContent = current ? (state.direction === 1 ? '▴' : '▾') : '↕';
   });
-  byId('saved-count').textContent = saved.size;
+  let savedErmCount = 0;
+  for (const row of ermEntries) {
+    const id = row.dataset.ermSaved;
+    row.hidden = !ermSaved.has(id);
+    row.querySelector('.erm-saved-done').hidden = !ermDone.has(id);
+    if (!row.hidden) savedErmCount += 1;
+  }
+  byId('erm-saved').hidden = !state.savedOnly || !savedErmCount;
+  byId('saved-count').textContent = saved.size + savedErmCount;
   byId('review').setAttribute('aria-pressed',state.savedOnly);
   byId('results').textContent = `${matched.length} of ${scoped.length} entries · ${total(matched)} listed marks`;
   byId('mode').textContent = state.savedOnly ? 'Saved questions only' : '';
@@ -398,6 +408,11 @@ byId('mobile-sort').addEventListener('change',event=>{
 });
 byId('review').addEventListener('click', () => {
   const turnOn = !state.savedOnly;
+  if (openSaved && !turnOn) {
+    const url = new URL(location.href);
+    url.searchParams.delete('view');
+    history.replaceState(null,'',url);
+  }
   clearFilters();
   state.savedOnly = turnOn;
   if (turnOn) state.paper = 'all';
@@ -480,6 +495,11 @@ byId('zoom').addEventListener('change', event => {
   scroller.scrollTop = fraction * img.clientHeight;
 });
 window.addEventListener('storage', event => {
+  if (event.key === ermSavedKey || event.key === ermDoneKey || event.key === null) {
+    refreshFlags(ermSavedKey,ermSaved);
+    refreshFlags(ermDoneKey,ermDone);
+    showRows();
+  }
   if (event.key === doneKey || event.key === null) {
     refreshFlags(doneKey,done);
     showDone();
@@ -493,5 +513,6 @@ window.addEventListener('storage', event => {
     showQuestionRemark();
   }
 });
+if (openSaved) Object.assign(state,{savedOnly:true,paper:'all'});
 showPaper();
 recoverBackup().catch(()=>{ /* A blocked or expired backup should leave regular navigation available. */ });
