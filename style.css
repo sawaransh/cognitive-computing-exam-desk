@@ -1462,3 +1462,17 @@ body:has(.diagram-library) { overflow-anchor: none; }
     transition: background-color var(--motion-fast) var(--ease-material), border-color var(--motion-fast) var(--ease-material);
   }
 }
+
+/* ERM practice index and individual question routes */
+.erm-practice-home { padding-top: 24px; }
+.home-main .erm-hero h1 { margin: 7px 0 4px; }
+.erm-question-group { margin: 22px 0; }
+.erm-question-group h2 { margin: 0 0 9px; font-size: 1.22rem; }
+.erm-question-group .home-subject { min-height: 146px; padding: 15px 15px 48px; }
+.erm-question-group .home-subject h3 { margin: 10px 0 4px; font-size: 1.05rem; line-height: 1.25; }
+.erm-question-group .home-subject p { font-size: .88rem; }
+.erm-question-nav { margin-bottom: 12px; }
+.erm-coverage li + li { margin-top: 8px; }
+@media (max-width: 900px) {
+  .erm-question-page > .sidebar { display: none; }
+}

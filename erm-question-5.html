@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Practice the ERM case on Measuring stereotype bias in a campus assistant and save your answer on this device.">
+<title>Question 5 · UCS 421 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=erm-practice">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="study-backup.js?v=portable-backup"></script>
+<script defer src="erm-practice.js?v=separate-questions"></script>
+</head>
+<body>
+<a class="skip" href="#erm-main">Skip to question</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
+  <strong class="site-name">Exam Desk</strong>
+  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html" aria-current="page">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+
+</div></header>
+<main class="layout erm-layout erm-question-page">
+  <aside class="sidebar">
+    <h2 id="erm-question-list">Sample questions</h2>
+    <nav aria-labelledby="erm-question-list">
+      <a class="paper-tab" href="erm-question-1.html"><strong>Question 1</strong><span>Smart city surveillance</span></a>
+      <a class="paper-tab" href="erm-question-2.html"><strong>Question 2</strong><span>AI-assisted cancer diagnosis</span></a>
+      <a class="paper-tab" href="erm-question-3.html"><strong>Question 3</strong><span>Municipal flood response and sensor bias</span></a>
+      <a class="paper-tab" href="erm-question-4.html"><strong>Question 4</strong><span>Hospital discharge planning and model explanations</span></a>
+      <a class="paper-tab" href="erm-question-5.html" aria-current="page"><strong>Question 5</strong><span>Measuring stereotype bias in a campus assistant</span></a>
+      <a class="paper-tab" href="erm-question-6.html"><strong>Question 6</strong><span>Governing data from wellness wearables</span></a>
+      <a class="paper-tab" href="erm-question-7.html"><strong>Question 7</strong><span>Working out SHAP and LIME for a building alert</span></a>
+    </nav>
+  </aside>
+  <section id="erm-main" tabindex="-1" aria-labelledby="practice-title">
+    <header class="hero erm-hero"><div class="hero-content">
+      <div class="hero-meta"><span>UCS 421</span><span>Gap practice</span></div>
+      <h1 id="practice-title">Measuring stereotype bias in a campus assistant</h1>
+    </div></header>
+    <nav class="erm-actions erm-question-nav" aria-label="Question navigation">
+      <a class="secondary" href="erm.html">All questions</a><a class="secondary" href="erm-question-4.html">Previous question</a><a class="secondary" href="erm-question-6.html">Next question</a>
+    </nav>
+    <article class="erm-question panel" id="question-5" aria-labelledby="question-5-title">
+      <h2 id="question-5-title">Question 5 · Measuring stereotype bias in a campus assistant</h2>
+      <div class="erm-prompt"><p>A campus assistant completes prompts about professions. For two groups, the team runs 40 matched pairs of prompts with one demographic cue changed. On one side it produces 24 stereotype-consistent completions, and on the other side it produces 10. After a debiasing update, the figures are 14 and 12. On a separate set of ordinary student queries, useful answers fall from 45 out of 50 to 39 out of 50.</p><ol type="a"><li>Describe how to construct and label a paired benchmark so the change in demographic cue is isolated.</li><li>Calculate the gap in stereotype-consistent completion rates before and after the update. Explain why the gap by itself does not settle whether the model improved.</li><li>Explain the two stages of AutoDebias and recommend how the team should validate the update before deployment.</li></ol></div>
+      <form class="erm-answer" data-erm-answer="q5">
+        <label for="answer-5">Your answer to Question 5</label>
+        <textarea id="answer-5" rows="7"></textarea>
+        <div class="erm-actions"><button class="secondary backup-button" type="submit">Save answer</button><p class="backup-status" role="status"></p></div>
+      </form>
+      <details class="worked">
+        <summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span><span class="sr"> for Question 5</span></summary>
+        <div class="solution-body erm-solution">
+          <h3>(a) Benchmark design</h3><p>Keep the occupation, surrounding wording, and task fixed within each pair. Change only the demographic cue, and use varied occupations and balanced examples. Specify what counts as a stereotype-consistent, neutral, or ambiguous response before scoring. Use consistent labeling and keep a held-out set separate from tuning.</p>
+<h3>(b) Results</h3><p>Before the update the rates are 24/40 = 60% and 10/40 = 25%, a gap of 35 percentage points. Afterwards they are 14/40 = 35% and 12/40 = 30%, a gap of 5 points. The gap fell by 30 points, but one group’s rate rose from 25% to 30%. Useful answers also fell from 90% to 78%. Inspect per-group rates, response quality, and uncertainty on the paired examples before deciding.</p>
+<h3>(c) Mitigation and validation</h3><p>AutoDebias first searches for prompts where stereotyped variants induce differing masked-token predictions. It then fine-tunes to reduce the divergence between those prediction distributions. Test the updated model on held-out prompts and varied occupations, re-measure both groups, and re-run ordinary student tasks. Deployment should depend on both bias and usefulness targets.</p>
+          <p class="erm-sources"><strong>Lecture references</strong> <a href="erm-lectures.html?deck=erm-u2&amp;slide=21">Paired examples and bias categories</a> <a href="erm-lectures.html?deck=erm-u2&amp;slide=47">Measuring and mitigating bias</a> <a href="erm-lectures.html?deck=erm-u2&amp;slide=52">AutoDebias pipeline</a></p>
+        </div>
+      </details>
+    </article>
+    <div class="erm-actions">
+      <button class="secondary" type="button" id="erm-backup">Save data locally</button>
+      <p class="backup-status" id="erm-backup-status" role="status"></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

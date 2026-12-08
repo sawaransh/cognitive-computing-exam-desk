@@ -12,11 +12,7 @@
 
   function readAnswers() {
     const data = JSON.parse(localStorage.getItem(key) || '{}');
-    const answers = {};
-    for (const {id} of editors) {
-      if (typeof data?.[id] === 'string') answers[id] = data[id];
-    }
-    return answers;
+    return Object.fromEntries(Object.entries(data || {}).filter(([id,value])=>/^q\d+$/.test(id) && typeof value === 'string'));
   }
 
   function syncEditors(message) {

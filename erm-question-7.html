@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Practice the ERM case on Working out SHAP and LIME for a building alert and save your answer on this device.">
+<title>Question 7 · UCS 421 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=erm-practice">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="study-backup.js?v=portable-backup"></script>
+<script defer src="erm-practice.js?v=separate-questions"></script>
+</head>
+<body>
+<a class="skip" href="#erm-main">Skip to question</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
+  <strong class="site-name">Exam Desk</strong>
+  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html" aria-current="page">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+
+</div></header>
+<main class="layout erm-layout erm-question-page">
+  <aside class="sidebar">
+    <h2 id="erm-question-list">Sample questions</h2>
+    <nav aria-labelledby="erm-question-list">
+      <a class="paper-tab" href="erm-question-1.html"><strong>Question 1</strong><span>Smart city surveillance</span></a>
+      <a class="paper-tab" href="erm-question-2.html"><strong>Question 2</strong><span>AI-assisted cancer diagnosis</span></a>
+      <a class="paper-tab" href="erm-question-3.html"><strong>Question 3</strong><span>Municipal flood response and sensor bias</span></a>
+      <a class="paper-tab" href="erm-question-4.html"><strong>Question 4</strong><span>Hospital discharge planning and model explanations</span></a>
+      <a class="paper-tab" href="erm-question-5.html"><strong>Question 5</strong><span>Measuring stereotype bias in a campus assistant</span></a>
+      <a class="paper-tab" href="erm-question-6.html"><strong>Question 6</strong><span>Governing data from wellness wearables</span></a>
+      <a class="paper-tab" href="erm-question-7.html" aria-current="page"><strong>Question 7</strong><span>Working out SHAP and LIME for a building alert</span></a>
+    </nav>
+  </aside>
+  <section id="erm-main" tabindex="-1" aria-labelledby="practice-title">
+    <header class="hero erm-hero"><div class="hero-content">
+      <div class="hero-meta"><span>UCS 421</span><span>Gap practice</span></div>
+      <h1 id="practice-title">Working out SHAP and LIME for a building alert</h1>
+    </div></header>
+    <nav class="erm-actions erm-question-nav" aria-label="Question navigation">
+      <a class="secondary" href="erm.html">All questions</a><a class="secondary" href="erm-question-6.html">Previous question</a>
+    </nav>
+    <article class="erm-question panel" id="question-7" aria-labelledby="question-7-title">
+      <h2 id="question-7-title">Question 7 · Working out SHAP and LIME for a building alert</h2>
+      <div class="erm-prompt"><p>A building-control model flags possible equipment failure from two sensor features, A (vibration) and B (temperature). For one alert, the reference output using neither feature is 0.20. The model’s evaluated outputs are 0.50 with A only, 0.30 with B only, and 0.80 with both. Treat these as the coalition values for a two-feature Shapley calculation. For a separate LIME fit, three realistic perturbed inputs have distances 0.10, 0.35, and 0.80 from the alert.</p><ol type="a"><li>Calculate the Shapley contribution of each feature by averaging its marginal contribution across the two feature orders. Check that the baseline and contributions reconstruct the full output.</li><li>Explain what the contribution scores mean for this alert and why neither score establishes a physical cause of failure.</li><li>Rank the three perturbed inputs by influence when a decreasing proximity weight is used. Explain how LIME fits and validates a local surrogate.</li></ol></div>
+      <form class="erm-answer" data-erm-answer="q7">
+        <label for="answer-7">Your answer to Question 7</label>
+        <textarea id="answer-7" rows="7"></textarea>
+        <div class="erm-actions"><button class="secondary backup-button" type="submit">Save answer</button><p class="backup-status" role="status"></p></div>
+      </form>
+      <details class="worked">
+        <summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span><span class="sr"> for Question 7</span></summary>
+        <div class="solution-body erm-solution">
+          <h3>(a) Calculation</h3><p>A adds 0.50 − 0.20 = 0.30 when it enters first and 0.80 − 0.30 = 0.50 when it enters after B. Its Shapley contribution is (0.30 + 0.50)/2 = 0.40. B adds 0.30 − 0.20 = 0.10 when first and 0.80 − 0.50 = 0.30 when second. Its contribution is (0.10 + 0.30)/2 = 0.20. Reconstruct the full output as 0.20 + 0.40 + 0.20 = 0.80.</p>
+<h3>(b) Interpretation</h3><p>Both features raise the model’s score relative to the reference. A receives twice the attribution of B in this example. These are allocations of the model’s output for this case and these coalition values. A technician still needs independent checks to identify the physical cause.</p>
+<h3>(c) LIME calculation setup</h3><p>Rank influence as distance 0.10, then 0.35, then 0.80. Query the original model for each plausible perturbed input, weight the resulting predictions by proximity to the alert, and fit a simple surrogate such as a sparse linear model. Compare its predictions with the original model on other nearby points. Poor agreement or sensitivity to the choice of perturbations makes the explanation less reliable.</p>
+          <p class="erm-sources"><strong>Lecture references</strong> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=19">Shapley feature subsets</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=26">SHAP baseline and contributions</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=43">LIME objective and proximity</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=46">Worked perturbation table</a></p>
+        </div>
+      </details>
+    </article>
+    <div class="erm-actions">
+      <button class="secondary" type="button" id="erm-backup">Save data locally</button>
+      <p class="backup-status" id="erm-backup-status" role="status"></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
