@@ -1,9 +1,12 @@
 const byId = id => document.getElementById(id);
-const isErm = document.body.dataset.subject === 'erm';
-const key = isErm ? 'cognitive-exam-desk.erm-lectures.v1' : 'cognitive-exam-desk.lectures.v1';
-const lecturePage = isErm ? 'erm-lectures.html' : 'lectures.html';
-const deckLabel = deck => deck.section || (isErm ? 'Unit ' : 'Lecture ') + deck.number;
-const pageLabel = deck => deck.section ? 'Page' : 'Slide';
+const subject = document.body.dataset.subject;
+const isErm = subject === 'erm';
+const isCao = subject === 'cao';
+const lectureName = subject ? subject + '-lectures' : 'lectures';
+const key = 'cognitive-exam-desk.' + lectureName + '.v1';
+const lecturePage = lectureName + '.html';
+const deckLabel = deck => deck.section || (isErm || isCao ? 'Unit ' : 'Lecture ') + deck.number;
+const pageLabel = deck => (deck.section || deck.pageMode) ? 'Page' : 'Slide';
 const pageCount = deck => `${deck.count} ${pageLabel(deck).toLowerCase()}s`;
 const sourcePdf = byId('lecture-pdf');
 const position = {deck:null, slide:1};
@@ -244,7 +247,8 @@ function showDeck(deck, slide, fromClick=false) {
   byId('slide-prev').textContent = 'Previous ' + unit;
   byId('slide-next').textContent = 'Next ' + unit;
   transcript.querySelector('summary').textContent = 'Read ' + unit + ' text';
-  byId('lecture-pdf-label').textContent = deck.section ? 'Open original PDF' : 'Open original slide (PDF)';
+  byId('lecture-pdf-label').textContent = deck.section || (isCao && deck.filename.endsWith('.pdf'))
+    ? 'Open original PDF' : isCao ? 'Open PDF copy' : 'Open original slide (PDF)';
   scroller.setAttribute('aria-label',resource + ' image');
   byId('lecture-title').textContent = deck.title;
   byId('lecture-source').textContent = `Source file · ${deck.filename}`;
@@ -272,7 +276,22 @@ function restoreLocation() {
   showDeck(deck,slide);
 }
 
+const deckList = byId('lecture-list');
+const deckGroups = new Map();
 for (const deck of lectureCatalog) {
+  if (deck.group && !deckGroups.has(deck.group)) {
+    const section = document.createElement('section');
+    section.className = 'lecture-group';
+    const heading = document.createElement('h3');
+    heading.textContent = deck.group;
+    const options = document.createElement('optgroup');
+    options.label = deck.group;
+    section.append(heading);
+    deckList.append(section);
+    picker.append(options);
+    deckGroups.set(deck.group, {section, options});
+  }
+  const group = deckGroups.get(deck.group);
   const link = document.createElement('a');
   link.className = 'paper-tab lecture-link';
   link.href = slideLink(deck,validSlide(visits.slides[deck.id],deck) || 1);
@@ -293,11 +312,11 @@ for (const deck of lectureCatalog) {
     showDeck(deck,validSlide(visits.slides[deck.id],deck) || 1,true);
   });
   links.set(deck.id,link);
-  byId('lecture-list').append(link);
+  (group?.section || deckList).append(link);
   const choice = document.createElement('option');
   choice.value = deck.id;
   choice.textContent = `${deckLabel(deck)} · ${deck.title}`;
-  picker.append(choice);
+  (group?.options || picker).append(choice);
 }
 
 picker.addEventListener('change',event=>{
@@ -309,12 +328,17 @@ byId('lecture-search').addEventListener('input',event=>{
   const terms = normalize(event.target.value).trim().split(/\s+/);
   let visible = 0;
   for (const [index,deck] of lectureCatalog.entries()) {
-    const available = normalize(`${deckLabel(deck)} ${deck.title} ${deck.filename}`);
+    const available = normalize(`${deck.group || deckLabel(deck)} ${deck.title} ${deck.filename}`);
     const match = terms.every(term=>available.includes(term));
     links.get(deck.id).hidden = !match;
     picker.options[index+1].hidden = !match;
     picker.options[index+1].disabled = !match;
     if (match) visible++;
+  }
+  for (const {section, options} of deckGroups.values()) {
+    const empty = !section.querySelector('.lecture-link:not([hidden])');
+    section.hidden = empty;
+    options.hidden = empty;
   }
   byId('no-lectures').hidden = visible > 0;
   picker.disabled = visible === 0;
@@ -355,4 +379,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!isCao && !matchMedia('(max-width: 900px)').matches);

@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
-const openSaved = new URLSearchParams(location.search).get('view') === 'saved';
+const pageParams = new URLSearchParams(location.search);
+const openSaved = pageParams.get('view') === 'saved';
 const state = { paper:'est', topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const {saved:savedKey,done:doneKey,remarks:remarksKey,ermSaved:ermSavedKey,ermDone:ermDoneKey} = studyDataKeys;
@@ -514,5 +515,8 @@ window.addEventListener('storage', event => {
   }
 });
 if (openSaved) Object.assign(state,{savedOnly:true,paper:'all'});
+const linkedQuestion = questions.find(question => question.id === pageParams.get('question'));
+if (linkedQuestion) state.paper = linkedQuestion.paper.id;
 showPaper();
+if (linkedQuestion) openViewer(linkedQuestion.paper,linkedQuestion);
 recoverBackup().catch(()=>{ /* A blocked or expired backup should leave regular navigation available. */ });
