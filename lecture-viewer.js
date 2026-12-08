@@ -12,6 +12,17 @@ const transcript = byId('lecture-transcript');
 const jump = byId('slide-number');
 const picker = byId('lecture-picker');
 const links = new Map();
+const panel = byId('slide-panel');
+const fullscreen = byId('slide-fullscreen');
+const thumbnails = byId('lecture-thumbnails');
+const deckPanel = byId('lecture-decks');
+const browseDecks = byId('browse-decks');
+const browseSlides = byId('browse-slides');
+const normalSizes = image.sizes;
+let thumbnailDeck;
+let activeThumbnail;
+let preloaded;
+let expanded = false;
 let visits = {last:null, slides:{}};
 
 try {
@@ -37,18 +48,127 @@ function rememberSlide() {
   try { localStorage.setItem(key,JSON.stringify(visits)); } catch {}
 }
 
+function slideAsset(deck,slide) {
+  return `${deck.id}/${slide}.webp`;
+}
+
 function showZoom() {
   const value = byId('slide-zoom').value;
   image.style.width = value === 'fit' ? '' : value + '%';
   image.classList.toggle('is-zoomed',value !== 'fit');
+  image.sizes = value === 'fit' && !inFullscreen() ? normalSizes : '1600px';
 }
 
 function loadImage() {
+  const {deck,slide} = position;
+  const asset = slideAsset(deck,slide);
   byId('slide-error').hidden = true;
   image.hidden = false;
-  image.src = `lectures/${position.deck.id}/${position.slide}.webp`;
-  image.alt = `Slide ${position.slide} of ${position.deck.count} from ${position.deck.title}`;
+  image.alt = `Slide ${slide} of ${deck.count} from ${deck.title}`;
+  image.srcset = `slide-previews/screen/${asset} 840w, lectures/${asset} 1600w`;
+  image.src = `lectures/${asset}`;
   scroller.scrollTo(0,0);
+}
+
+function warmNextSlide() {
+  const {deck,slide} = position;
+  const connection = navigator.connection;
+  if (slide >= deck.count || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
+  const folder = image.currentSrc.includes('/slide-previews/screen/') ? 'slide-previews/screen' : 'lectures';
+  const url = new URL(`${folder}/${slideAsset(deck,slide+1)}`,location.href).href;
+  if (preloaded?.src === url) return;
+  preloaded = new Image();
+  preloaded.fetchPriority = 'low';
+  preloaded.src = url;
+}
+
+function markThumbnail() {
+  activeThumbnail?.removeAttribute('aria-current');
+  activeThumbnail = thumbnails.children[position.slide - 1];
+  if (!activeThumbnail) return;
+  activeThumbnail.setAttribute('aria-current','page');
+  if (thumbnails.hidden) return;
+  const item = activeThumbnail.getBoundingClientRect();
+  const sidebar = thumbnails.getBoundingClientRect();
+  if (item.top < sidebar.top) thumbnails.scrollTop -= sidebar.top - item.top;
+  if (item.bottom > sidebar.bottom) thumbnails.scrollTop += item.bottom - sidebar.bottom;
+}
+
+function showThumbnails() {
+  const {deck} = position;
+  if (thumbnailDeck === deck) return;
+  thumbnailDeck = deck;
+  const fragment = document.createDocumentFragment();
+  for (let slide=1; slide<=deck.count; slide++) {
+    const link = document.createElement('a');
+    link.href = slideLink(deck,slide);
+    link.className = 'slide-thumbnail';
+    const thumb = document.createElement('img');
+    thumb.loading = 'lazy';
+    thumb.decoding = 'async';
+    thumb.alt = '';
+    thumb.src = `slide-previews/thumb/${slideAsset(deck,slide)}`;
+    const label = document.createElement('span');
+    label.textContent = `Slide ${slide}`;
+    link.append(thumb,label);
+    link.addEventListener('click',event=>{
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showSlide(slide);
+      if (matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({block:'start'});
+    });
+    fragment.append(link);
+  }
+  thumbnails.replaceChildren(fragment);
+}
+
+function setSlideSidebar(showSlides) {
+  deckPanel.hidden = showSlides;
+  thumbnails.hidden = !showSlides;
+  browseDecks.setAttribute('aria-pressed',String(!showSlides));
+  browseSlides.setAttribute('aria-pressed',String(showSlides));
+  if (showSlides) {
+    showThumbnails();
+    markThumbnail();
+  }
+}
+
+function inFullscreen() {
+  return expanded || document.fullscreenElement === panel;
+}
+
+function syncFullscreen() {
+  const active = inFullscreen();
+  fullscreen.setAttribute('aria-pressed',String(active));
+  fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
+  showZoom();
+}
+
+function setExpanded(value) {
+  expanded = value;
+  panel.classList.toggle('is-expanded',value);
+  document.body.classList.toggle('slide-view-expanded',value);
+  for (const element of document.querySelectorAll('body > .skip, body > .top, .lecture-layout > .sidebar, #lecture-viewer > :not(#slide-panel)')) {
+    element.inert = value;
+  }
+  syncFullscreen();
+  fullscreen.focus({preventScroll:true});
+}
+
+async function toggleFullscreen() {
+  if (expanded) {
+    setExpanded(false);
+    return;
+  }
+  if (document.fullscreenElement === panel) {
+    await document.exitFullscreen();
+    return;
+  }
+  try {
+    await panel.requestFullscreen();
+  } catch {
+    setExpanded(true);
+  }
 }
 
 async function showText() {
@@ -83,6 +203,10 @@ function showSlide(slide, updateAddress=true) {
   jump.value = slide;
   if (sourcePdf) sourcePdf.href = `erm-assets/${encodeURIComponent(deck.filename)}#page=${slide}`;
   loadImage();
+  if (!thumbnails.hidden) {
+    showThumbnails();
+    markThumbnail();
+  }
   showText();
   rememberSlide();
   if (updateAddress) history.replaceState(null,'',slideLink(deck,slide));
@@ -166,6 +290,20 @@ byId('lecture-search').addEventListener('input',event=>{
   picker.disabled = visible === 0;
   picker.value = links.get(position.deck.id).hidden ? '' : position.deck.id;
 });
+browseDecks.addEventListener('click',()=>setSlideSidebar(false));
+browseSlides.addEventListener('click',()=>setSlideSidebar(true));
+fullscreen.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && expanded) setExpanded(false);
+  if (!inFullscreen() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('input, select, [role="combobox"], [role="listbox"]')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showSlide(position.slide + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+image.addEventListener('load',warmNextSlide);
 byId('slide-prev').addEventListener('click',()=>showSlide(position.slide-1));
 byId('slide-next').addEventListener('click',()=>showSlide(position.slide+1));
 byId('slide-jump').addEventListener('submit',event=>{
@@ -187,3 +325,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
+setSlideSidebar(!matchMedia('(max-width: 900px)').matches);

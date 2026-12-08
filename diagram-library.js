@@ -15,8 +15,12 @@
   const reset = byId('diagram-reset');
   const backup = byId('diagram-backup');
   const backupStatus = byId('diagram-backup-status');
-  const starKey = studyDataKeys.diagramStars;
-  const layoutKey = 'cognitive-exam-desk.diagram-layout.v1';
+  const isErm = document.body.dataset.subject === 'erm';
+  const starField = isErm ? 'ermDiagramStars' : 'diagramStars';
+  const starKey = studyDataKeys[starField];
+  const layoutKey = isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
+  const lecturePage = isErm ? 'erm-lectures.html' : 'lectures.html';
+  const deckLabel = isErm ? 'Unit' : 'Lecture';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
   const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
   const diagrams = diagramCatalog.map(diagram=>({...diagram,lecture:lectures.get(diagram.deck)}))
@@ -35,7 +39,7 @@
   }
 
   const searchable = new Map(diagrams.map(({id,lecture,title,type,context})=>[
-    id, normalize(`Lecture ${lecture.number} ${lecture.title} ${title} ${type} ${context}`)
+    id, normalize(`${deckLabel} ${lecture.number} ${lecture.title} ${title} ${type} ${context}`)
   ]));
 
   function readStars() {
@@ -48,7 +52,7 @@
   }
 
   function slideLabel(diagram) {
-    return `Lecture ${diagram.lecture.number} · Slide ${diagram.slide}`;
+    return `${deckLabel} ${diagram.lecture.number} · Slide ${diagram.slide}`;
   }
 
   function prepareStar(star,diagram) {
@@ -64,11 +68,13 @@
 
   function makeCard(diagram,showStar = true) {
     const card = template.content.firstElementChild.cloneNode(true);
-    const source = `lectures.html?deck=${diagram.deck}&slide=${diagram.slide}`;
+    const source = `${lecturePage}?deck=${diagram.deck}&slide=${diagram.slide}`;
     const preview = card.querySelector('.diagram-preview');
     preview.href = source;
     preview.setAttribute('aria-label',`Preview ${diagram.title} on its original slide (new tab)`);
-    card.querySelector('img').src = `lectures/${diagram.deck}/${diagram.slide}.webp`;
+    const image = card.querySelector('img');
+    const asset = `${diagram.deck}/${diagram.slide}.webp`;
+    image.src = showStar ? `slide-previews/screen/${asset}` : `lectures/${asset}`;
     card.querySelector('.diagram-type').textContent = diagram.type;
     card.querySelector('.diagram-source').textContent = slideLabel(diagram);
     card.querySelector('h2').textContent = diagram.title;
@@ -166,7 +172,7 @@
 
   const decks = new Set(diagrams.map(diagram=>diagram.deck));
   for (const lecture of lectureCatalog) {
-    if (decks.has(lecture.id)) lectureFilter.add(new Option(`Lecture ${lecture.number} · ${lecture.title}`,lecture.id));
+    if (decks.has(lecture.id)) lectureFilter.add(new Option(`${deckLabel} ${lecture.number} · ${lecture.title}`,lecture.id));
   }
   const types = {Chart:'Charts',Diagram:'Diagrams',Flowchart:'Flowcharts',Table:'Tables'};
   for (const [type,label] of Object.entries(types)) typeFilter.add(new Option(label,type));
@@ -199,7 +205,7 @@
     backup.disabled = true;
     backupStatus.textContent = 'Saving backup…';
     try {
-      await studyProgress.save({diagramStars:[...stars]});
+      await studyProgress.save({[starField]:[...stars]});
       backupStatus.textContent = 'Backup saved on this device.';
     } catch {
       backupStatus.textContent = 'Could not save a backup. Check that cookies and browser storage are enabled.';
@@ -222,7 +228,7 @@
   } catch {}
   setLayout(layout);
   studyProgress.restore().then(restored=>{
-    if (!restored.includes('diagramStars')) return;
+    if (!restored.includes(starField)) return;
     readStars();
     render();
     backupStatus.textContent = 'Diagram stars restored from your local backup.';

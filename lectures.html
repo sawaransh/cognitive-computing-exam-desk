@@ -7,11 +7,11 @@
 <meta name="description" content="Browse and read the Cognitive Computing lecture slides.">
 <title>Lectures · Cognitive Computing Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=subjects">
+<link rel="stylesheet" href="style.css?v=study-viewer">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="lecture-catalog.js"></script>
-<script defer src="lecture-viewer.js?v=subjects"></script>
+<script defer src="lecture-viewer.js?v=study-viewer"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 </head>
 <body>
@@ -27,20 +27,27 @@
 <main class="layout lecture-layout">
   <aside class="sidebar lecture-library" aria-label="Lecture library">
     <h2 id="library-title">Lecture library</h2>
-    <label for="lecture-search" class="sr">Find a lecture</label>
-    <input type="search" id="lecture-search" placeholder="Find a lecture">
-    <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
-      <option value="" disabled>Choose a matching lecture</option>
-    </select>
-    <nav id="lecture-list" aria-labelledby="library-title"></nav>
-    <p id="no-lectures" hidden>No lectures match your search.</p>
+    <div class="lecture-nav-choice" role="group" aria-label="Lecture navigation">
+      <button class="secondary" id="browse-decks" type="button" aria-pressed="true" aria-controls="lecture-decks">Decks</button>
+      <button class="secondary" id="browse-slides" type="button" aria-pressed="false" aria-controls="lecture-thumbnails">Slides</button>
+    </div>
+    <div id="lecture-decks">
+      <label for="lecture-search" class="sr">Find a lecture</label>
+      <input type="search" id="lecture-search" placeholder="Find a lecture">
+      <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
+        <option value="" disabled>Choose a matching lecture</option>
+      </select>
+      <nav id="lecture-list" aria-labelledby="library-title"></nav>
+      <p id="no-lectures" hidden>No lectures match your search.</p>
+    </div>
+    <nav id="lecture-thumbnails" class="lecture-thumbnails" aria-label="Slides in the current deck" hidden></nav>
   </aside>
   <section id="lecture-viewer" tabindex="-1" aria-labelledby="lecture-title">
     <header class="hero lecture-hero"><div class="hero-content">
       <div class="hero-meta"><span id="lecture-number"></span><span id="lecture-count"></span></div>
       <h1 id="lecture-title">Lecture slides</h1>
     </div></header>
-    <section class="panel slide-panel" aria-labelledby="slides-heading">
+    <section id="slide-panel" class="panel slide-panel" aria-labelledby="slides-heading">
       <h2 id="slides-heading" class="sr">Slide viewer</h2>
       <div class="slide-tools">
         <button class="secondary" type="button" id="slide-prev">Previous slide</button>
@@ -52,9 +59,10 @@
           <button class="secondary" type="submit">Go</button>
         </form>
         <label class="slide-zoom" for="slide-zoom">Zoom <select id="slide-zoom"><option value="fit">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+        <button class="secondary" id="slide-fullscreen" type="button" aria-pressed="false">Full screen</button>
       </div>
       <div class="slides-viewport" id="slides-viewport" role="region" aria-label="Lecture slide image" tabindex="0">
-        <img id="lecture-slide" alt="">
+        <img id="lecture-slide" sizes="(max-width: 740px) 94vw, (max-width: 900px) 90vw, 70vw" fetchpriority="high" decoding="async" alt="">
         <p id="slide-error" role="status" hidden>The slide could not load. <button type="button" class="secondary" id="retry-slide">Retry</button></p>
       </div>
       <details class="lecture-transcript" id="lecture-transcript">

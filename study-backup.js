@@ -115,6 +115,7 @@ const studyDataKeys = {
   done: 'cognitive-exam-desk.done.v1',
   remarks: 'cognitive-exam-desk.remarks.v1',
   diagramStars: 'cognitive-exam-desk.diagram-stars.v1',
+  ermDiagramStars: 'cognitive-exam-desk.erm-diagram-stars.v1',
   ermAnswers: 'cognitive-exam-desk.erm-answers.v1'
 };
 

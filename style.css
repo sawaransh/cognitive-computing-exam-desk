@@ -312,7 +312,6 @@ button:disabled { cursor: default; opacity: .46; }
 .backup-status:empty { margin: 0; padding: 0; }
 .page-backup-status:not(:empty) { margin: 0 16px 9px; }
 .weights { padding: 0 16px 10px; color: var(--muted); font-size: .86rem; }
-.weight-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
 .weights p { margin: 4px 0 8px; }
 
 /* Search, filters and the question table */
@@ -806,7 +805,10 @@ summary::marker { color: var(--primary); }
   .top-inner { grid-template-columns: auto minmax(0,1fr) auto auto; row-gap: 2px; }
   .theme-toggle { grid-area: 1 / 3; width: 44px; height: 44px; }
   .top-inner:not(:has(.review)) .theme-toggle { grid-area: 1 / 4; }
-  .top .review { grid-area: 1 / 4; }
+  .top-inner:has(.review) .review { grid-area: 1 / 1; padding-inline: 8px; }
+  .top-inner:has(.review) .logo { grid-area: 1 / 2; }
+  .top-inner:has(.review) .subject-switch { grid-area: 1 / 3; }
+  .top-inner:has(.review) .theme-toggle { grid-area: 1 / 4; }
   .site-tabs { grid-area: 2 / 1 / 3 / -1; }
 }
 
@@ -1183,7 +1185,6 @@ body:has(.diagram-library) { overflow-anchor: none; }
 .erm-question h2 { margin: 0 0 10px; font-size: 1.28rem; }
 .erm-question ol, .erm-question ul { padding-inline-start: 1.45rem; }
 .erm-prompt, .erm-solution, .erm-units {
-  max-width: 83ch;
   line-height: 1.6;
 }
 .erm-prompt p { margin: 0 0 9px; }
@@ -1191,7 +1192,6 @@ body:has(.diagram-library) { overflow-anchor: none; }
 .erm-answer {
   display: grid;
   gap: 7px;
-  max-width: 83ch;
 }
 .erm-answer label { color: var(--muted); font-size: .89rem; font-weight: 690; }
 .erm-answer textarea { width: 100%; min-height: 135px; resize: vertical; line-height: 1.52; }
@@ -1236,4 +1236,145 @@ body:has(.diagram-library) { overflow-anchor: none; }
   .subject-switch a {
     transition: background-color var(--motion-fast) var(--ease-material), color var(--motion-fast) var(--ease-material);
   }
+}
+
+/* Lecture navigation and full-screen slide viewer */
+.lecture-nav-choice { display: flex; gap: 6px; margin: 0 6px 8px; }
+.lecture-nav-choice button { flex: 1; min-height: 44px; }
+.lecture-nav-choice button[aria-pressed=true] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
+}
+.lecture-thumbnails {
+  max-height: min(67dvh,760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px 4px;
+  scrollbar-gutter: stable;
+}
+.slide-thumbnail {
+  display: grid;
+  grid-template-columns: 65px minmax(0,1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.slide-thumbnail img {
+  width: 65px;
+  height: 43px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--surface-high);
+}
+.slide-thumbnail:hover { background: var(--surface-high); }
+.slide-thumbnail[aria-current=page] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.slide-thumbnail:focus-visible { outline-offset: -2px; }
+.slide-tools #slide-fullscreen { margin-left: auto; }
+.slides-viewport {
+  display: flex;
+  height: min(66dvh, calc(55vw - 115px));
+  min-height: 210px;
+}
+.slides-viewport img { max-height: 100%; }
+.slides-viewport img.is-zoomed { flex: none; }
+.slide-panel:is(:fullscreen,.is-expanded) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+.slide-panel.is-expanded { position: fixed; inset: 0; z-index: 4; height: 100dvh; }
+.slide-view-expanded { overflow: hidden; }
+.slide-panel:is(:fullscreen,.is-expanded) .slide-tools { flex: none; }
+.slide-panel:is(:fullscreen,.is-expanded) .slides-viewport { flex: 1; min-height: 0; max-height: none; }
+.slide-panel:is(:fullscreen,.is-expanded) .lecture-transcript { max-height: 25dvh; overflow: auto; }
+@media (min-width: 901px) {
+  .lecture-layout .lecture-library { position: sticky; top: 80px; }
+  .lecture-library #lecture-list { max-height: 67dvh; overflow: auto; }
+}
+@media (max-width: 900px) {
+  .lecture-thumbnails { max-height: 245px; grid-template-columns: repeat(auto-fill,minmax(125px,1fr)); }
+  .slides-viewport { height: min(60dvh,56vw); }
+}
+@media (max-width: 740px) {
+  .slides-viewport { height: min(56vw,53dvh); min-height: 155px; }
+  .slide-tools #slide-fullscreen { margin: 0; }
+  .site-tabs:has(a:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .site-tabs:has(a:nth-child(4)) a { white-space: normal; text-align: center; line-height: 1.15; }
+}
+
+/* Marks and frequency charts */
+.weight-charts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  padding-block: 4px 6px;
+}
+.weight-chart {
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface-low);
+}
+.weight-chart-heading { padding: 5px 7px 2px; }
+.weight-chart-heading h3 { margin: 0; color: var(--ink); font-size: .98rem; }
+.weight-chart-heading p { margin: 3px 0 5px; }
+.weight-chart ul { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; }
+.weight-chart-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  align-items: center;
+  gap: 1px 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.weight-chart-row:hover { background: var(--surface-high); }
+.weight-chart-row:focus-visible { outline-offset: -2px; }
+.weight-chart-row strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+.weight-topic { font-size: .84rem; }
+.weight-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 7px;
+  border-radius: var(--pill);
+  background: var(--surface-high);
+}
+.weight-track span { display: block; width: var(--weight-share); height: 100%; border-radius: inherit; background: var(--primary); }
+.weight-questions .weight-track { height: 3px; margin-right: 5px; }
+.weight-questions .weight-track span { position: relative; background: var(--on-success); }
+.weight-questions .weight-track span::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  transform: translate(50%,-50%);
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: var(--on-success);
+  content: "";
+}
+@media (max-width: 680px) {
+  .weight-charts { grid-template-columns: minmax(0,1fr); }
 }

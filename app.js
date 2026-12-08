@@ -174,11 +174,37 @@ function showFilters() {
 
 function showWeights() {
   const totals = new Map();
-  for (const q of paperRows()) totals.set(q.topics[0],(totals.get(q.topics[0]) || 0) + q.marks);
-  const buttons = [...totals].sort((a,b) => b[1]-a[1]).map(([topic,mark]) =>
-    `<button type="button" class="secondary" data-topic="${escapeHtml(topic)}">${escapeHtml(topic)} · ${mark} marks</button>`
-  );
-  byId('weights').innerHTML = `<p>Totals use the primary topic and include optional questions. Choose a topic to filter.</p><div class="weight-buttons">${buttons.join('')}</div>`;
+  for (const question of paperRows()) {
+    const topic = question.topics[0];
+    const scores = totals.get(topic) || {marks:0,questions:0};
+    scores.marks += question.marks;
+    scores.questions++;
+    totals.set(topic,scores);
+  }
+
+  const ranked = [...totals].sort(([left,a],[right,b])=>b.marks-a.marks || left.localeCompare(right));
+  const chart = (metric, title, description, unit)=>{
+    const max = Math.max(1,...ranked.map(([,scores])=>scores[metric]));
+    const rows = ranked.map(([topic,scores])=>{
+      const value = scores[metric];
+      const amount = unit === 'question' && value === 1 ? 'question' : unit === 'question' ? 'questions' : unit;
+      return `<li><button type="button" data-topic="${escapeHtml(topic)}" class="weight-chart-row"
+        aria-label="${escapeHtml(topic)}, ${value} ${amount}. Filter by this topic."
+        style="--weight-share:${100*value/max}%">
+        <span class="weight-topic">${escapeHtml(topic)}</span><strong>${value}</strong>
+        <span class="weight-track" aria-hidden="true"><span></span></span>
+      </button></li>`;
+    }).join('');
+    return `<section class="weight-chart weight-${metric}" aria-labelledby="weight-${metric}-title">
+      <div class="weight-chart-heading"><h3 id="weight-${metric}-title">${title}</h3><p>${description}</p></div>
+      <ul>${rows}</ul>
+    </section>`;
+  };
+  byId('weights').innerHTML = `<p>Current paper selection · Each question counts toward its primary topic. Optional questions are included. Select a row to filter.</p>
+    <div class="weight-charts">
+      ${chart('marks','Marks by topic','Where the most marks are available','marks')}
+      ${chart('questions','Questions by topic','How often each topic appears','question')}
+    </div>`;
 }
 
 function showRows() {
