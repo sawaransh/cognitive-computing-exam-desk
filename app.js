@@ -2,18 +2,26 @@ const byId = id => document.getElementById(id);
 const pageParams = new URLSearchParams(location.search);
 const openSaved = pageParams.get('view') === 'saved';
 const isCao = document.body.dataset.finderSubject === 'ucs510';
-const state = { paper:papers[0].id, topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
+const state = { topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const {saved:savedKey,done:doneKey,remarks:remarksKey,ermSaved:ermSavedKey,ermDone:ermDoneKey} = studyDataKeys;
 const paperKey = isCao ? 'cao-exam-desk.paper.v1' : 'cognitive-exam-desk.paper.v1';
 
-try {
-  const previousPaper = localStorage.getItem(paperKey);
-  if (previousPaper === 'all' || papers.some(paper => paper.id === previousPaper)) state.paper = previousPaper;
-} catch {
-  // The default paper remains available when browser storage is blocked.
-}
+const selectionKey = paperKey.replace('.paper.v1','.papers.v2');
+const paperIds = papers.map(p => p.id);
+let selectedPapers = new Set([paperIds[0]]);
+let savedScope = new Set(paperIds);
+const currentSelection = () => state.savedOnly ? savedScope : selectedPapers;
 
+try {
+  const stored = JSON.parse(localStorage.getItem(selectionKey));
+  if (Array.isArray(stored)) selectedPapers = new Set(stored.filter(id => paperIds.includes(id)));
+  else {
+    const previous = localStorage.getItem(paperKey);
+    if (previous === 'all') selectedPapers = new Set(paperIds);
+    else if (paperIds.includes(previous)) selectedPapers = new Set([previous]);
+  }
+} catch {}
 
 function refreshFlags(key, flags) {
   try {
@@ -99,8 +107,8 @@ const pageLabel = q => q.page === q.lastPage ? `p. ${q.page}` : `pp. ${q.page}�
 const questionLabel = q => `Q${q.number}`;
 const normalize = value => String(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const joinedHyphens = value => value.replace(/(?<=[a-z0-9])[-–](?=[a-z0-9])/gi,'');
-const activePaper = () => papers.find(paper => paper.id === state.paper);
-const paperRows = () => questions.filter(q => state.paper === 'all' || q.paper.id === state.paper);
+const activePaper = () => currentSelection().size === 1 ? papers.find(p => currentSelection().has(p.id)) : null;
+const paperRows = () => questions.filter(q => currentSelection().has(q.paper.id));
 const filters = ['search','topic','completion'];
 const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
 const lectureViewerPath = window.examAssets
@@ -142,23 +150,28 @@ function setDone(id, checked) {
 
 function showPaper() {
   const paper = activePaper();
-  try { localStorage.setItem(paperKey, state.paper); } catch {}
-  byId('paper-title').textContent = paper?.name || 'All question papers';
-  byId('paper-code').textContent = paper?.code || (isCao ? 'UCS510' : 'UCS420 + UCS712');
-  byId('paper-date').textContent = paper?.date || '2024–2026';
-  byId('paper-rule').textContent = paper?.rule || `Browse the ${papers.length} papers in your study priority order.`;
+  const selection = currentSelection();
+  const chosen = papers.filter(p => selection.has(p.id));
+  const all = chosen.length === papers.length;
+  byId('paper-title').textContent = paper?.name || (all ? 'All question papers' : chosen.length ? 'Selected question papers' : 'Choose your papers');
+  byId('paper-code').textContent = [...new Set(chosen.map(p=>p.code))].join(' + ');
+  byId('paper-date').textContent = paper?.date || `${chosen.length} of ${papers.length} papers`;
+  byId('paper-rule').textContent = paper?.rule || (chosen.length ? chosen.map(p=>p.name).join(' · ') : 'Check a paper in the sidebar to see its questions.');
   byId('preview').hidden = !paper;
-  const totals = papers.map(item=>item.max);
-  byId('max-marks').textContent = paper ? paper.max + ' marks' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
+  const totals = chosen.map(p=>p.max);
+  byId('max-marks').textContent = !totals.length ? '—' : paper ? paper.max+' marks' :
+    Math.min(...totals) === Math.max(...totals) ? totals[0]+' per paper' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
   byId('explorer-help').textContent = 'Open a question for the original page, worked solution and linked lecture slides.';
   showProgress();
-  byId('paper-picker').value = state.paper;
-  byId('papers').querySelectorAll('button').forEach(button => {
-    if (button.dataset.paper === state.paper) button.setAttribute('aria-current','true');
-    else button.removeAttribute('aria-current');
-  });
+  byId('paper-selection-toggle').textContent = `Choose papers · ${chosen.length} of ${papers.length}`;
+  for (const input of byId('papers').querySelectorAll('input')) {
+    const master = input.value === 'all';
+    input.checked = master ? all : selection.has(input.value);
+    input.indeterminate = master && chosen.length > 0 && !all;
+  }
+  if (state.topic && !paperRows().some(q=>q.topics.includes(state.topic))) state.topic = '';
   showFilters();
   showWeights();
   showRows();
@@ -266,7 +279,7 @@ function showRows() {
   byId('mode').textContent = state.savedOnly ? 'Saved questions only' : '';
   byId('rows').innerHTML = matched.length ? matched.map(q => {
     const label = questionLabel(q);
-    const location = state.paper === 'all' ? q.paper.code+' · '+q.paper.name+' · '+pageLabel(q) : pageLabel(q);
+    const location = currentSelection().size > 1 ? q.paper.code+' · '+q.paper.name+' · '+pageLabel(q) : pageLabel(q);
     const fullLabel = escapeHtml(label+', '+q.paper.code+' '+q.paper.name);
     return `<tr role="row" data-id="${q.id}" class="${done.has(q.id) ? 'is-done' : ''}">
       <td role="cell" class="q-cell"><button type="button" class="question" aria-label="Preview ${fullLabel}">${label}</button><span class="page-label">${escapeHtml(location)}</span></td>
@@ -402,23 +415,45 @@ function showPage(page, align=false) {
 }
 
 byId('papers').innerHTML = papers.map((p,i) =>
-  (p.group && p.group !== papers[i-1]?.group ? `<h3 class="paper-group">${escapeHtml(p.group)}</h3>` : '') + `<button type="button" class="paper-tab" data-paper="${p.id}"><span class="tab-top"><strong>${p.code}</strong><small>${p.priority}</small></span><span class="tab-name">${p.name}</span></button>`
-).join('') + '<button type="button" class="paper-tab all-paper" data-paper="all"><span class="tab-name">All papers</span></button>';
-byId('paper-picker').innerHTML = option('all','All papers') + papers.map(p=>option(p.id,`${p.code} · ${p.name}`)).join('');
+  (p.group && p.group !== papers[i-1]?.group ? `<h3 class="paper-group">${escapeHtml(p.group)}</h3>` : '') +
+  `<div class="paper-choice"><label class="paper-check"><input type="checkbox" value="${p.id}" aria-label="Include ${escapeHtml(p.code+' '+p.name)}"></label>
+    <button type="button" class="paper-tab" data-paper="${p.id}" aria-label="Show only ${escapeHtml(p.code+' '+p.name)}" title="Show only this paper">
+      <span class="tab-top"><strong>${escapeHtml(p.code)}</strong><small>${escapeHtml(p.priority)}</small></span><span class="tab-name">${escapeHtml(p.name)}</span></button></div>`
+).join('') + '<label class="all-paper paper-choice"><span class="paper-check"><input type="checkbox" value="all"></span><span class="tab-name">All papers</span></label>';
 
-function selectPaper(id) {
-  const savedOnly = state.savedOnly;
-  clearFilters();
-  state.savedOnly = savedOnly;
-  state.paper = id;
+function changeSelection(ids) {
+  const url = new URL(location.href);
+  if (url.searchParams.has('question')) {
+    url.searchParams.delete('question');
+    history.replaceState(null,'',url);
+  }
+  if (state.savedOnly) savedScope = ids;
+  else {
+    selectedPapers = ids;
+    try {localStorage.setItem(selectionKey,JSON.stringify([...ids]));} catch {}
+  }
   showPaper();
 }
 
+byId('papers').addEventListener('change', event => {
+  const input = event.target;
+  if (!input.matches('input[type=checkbox]')) return;
+  const next = new Set(currentSelection());
+  if (input.value === 'all') changeSelection(new Set(input.checked ? paperIds : []));
+  else {
+    if (input.checked) next.add(input.value);
+    else next.delete(input.value);
+    changeSelection(next);
+  }
+});
 byId('papers').addEventListener('click', event => {
   const button = event.target.closest('button[data-paper]');
-  if (button) selectPaper(button.dataset.paper);
+  if (button) changeSelection(new Set([button.dataset.paper]));
 });
-byId('paper-picker').addEventListener('change',event=>selectPaper(event.target.value));
+byId('paper-selection-toggle').addEventListener('click',event=>{
+  const button = event.currentTarget;
+  button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded') !== 'true'));
+});
 byId('mobile-sort').addEventListener('change',event=>{
   const [sort,direction] = event.target.value.split(':');
   state.sort = sort;
@@ -434,7 +469,7 @@ byId('review').addEventListener('click', () => {
   }
   clearFilters();
   state.savedOnly = turnOn;
-  if (turnOn) state.paper = 'all';
+  if (turnOn) savedScope = new Set(paperIds);
   showPaper();
 });
 for (const id of filters) byId(id).addEventListener(id === 'search' ? 'input' : 'change', () => {
@@ -532,9 +567,9 @@ window.addEventListener('storage', event => {
     showQuestionRemark();
   }
 });
-if (openSaved) Object.assign(state,{savedOnly:true,paper:'all'});
+if (openSaved) state.savedOnly = true;
 const linkedQuestion = questions.find(question => question.id === pageParams.get('question'));
-if (linkedQuestion) state.paper = linkedQuestion.paper.id;
+if (linkedQuestion && !currentSelection().has(linkedQuestion.paper.id)) currentSelection().add(linkedQuestion.paper.id);
 showPaper();
 if (linkedQuestion) openViewer(linkedQuestion.paper,linkedQuestion);
 recoverBackup().catch(()=>{ /* A blocked or expired backup should leave regular navigation available. */ });
