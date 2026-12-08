@@ -7,7 +7,7 @@
 <meta name="description" content="Search, filter and preview Cognitive Computing past-paper questions.">
 <title>Cognitive Computing Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=subject-home">
+<link rel="stylesheet" href="style.css?v=progress-filters">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="data.js?v=aux-mobile"></script>
@@ -16,7 +16,7 @@
 <script defer src="study-backup.js?v=portable-backup"></script>
 <script defer src="lecture-catalog.js"></script>
 <script defer src="lecture-links.js?v=slide-links"></script>
-<script defer src="app.js?v=exam-desk-url"></script>
+<script defer src="app.js?v=progress-filters"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 </head>
 <body>
@@ -59,7 +59,6 @@
       <div class="filters">
         <label class="search"><span>Search questions</span><input type="search" id="search" placeholder="e.g. TF-IDF, AC-3, Q2A"></label>
         <label><span>Topic</span><select id="topic"></select></label>
-        <label><span>Marks</span><select id="marks"></select></label>
         <label><span>Progress</span><select id="completion"><option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option></select></label>
         <button id="reset" class="secondary reset" type="button">Reset</button>
       </div>

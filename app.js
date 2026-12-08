@@ -1,5 +1,5 @@
 const byId = id => document.getElementById(id);
-const state = { paper:'est', topic:'', marks:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
+const state = { paper:'est', topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const {saved:savedKey,done:doneKey,remarks:remarksKey} = studyDataKeys;
 const paperKey = 'cognitive-exam-desk.paper.v1';
@@ -97,7 +97,7 @@ const normalize = value => String(value).toLowerCase().normalize('NFD').replace(
 const joinedHyphens = value => value.replace(/(?<=[a-z0-9])[-–](?=[a-z0-9])/gi,'');
 const activePaper = () => papers.find(paper => paper.id === state.paper);
 const paperRows = () => questions.filter(q => state.paper === 'all' || q.paper.id === state.paper);
-const filters = ['search','topic','marks','completion'];
+const filters = ['search','topic','completion'];
 const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
 const lectureViewerPath = window.examAssets
   ? 'https://sawaransh.github.io/exam-desk/lectures.html'
@@ -163,12 +163,9 @@ function showPaper() {
 function showFilters() {
   const rows = paperRows();
   const topics = [...new Set(rows.flatMap(q => q.topics))].sort();
-  const marks = [...new Set(rows.map(q => q.marks))].sort((a,b) => a-b);
   byId('topic').innerHTML = option('','All topics') + topics.map(topic => option(topic,topic)).join('');
-  byId('marks').innerHTML = option('','Any marks') + marks.map(mark => option(mark,mark + ' marks')).join('');
   byId('search').value = state.query;
   byId('topic').value = state.topic;
-  byId('marks').value = state.marks;
   byId('completion').value = state.completion;
 }
 
@@ -216,7 +213,6 @@ function showRows() {
     const content = normalize(source + ' ' + joinedHyphens(source));
     return (!state.savedOnly || saved.has(q.id))
       && (!state.topic || q.topics.includes(state.topic))
-      && (!state.marks || q.marks === Number(state.marks))
       && (!state.completion || done.has(q.id) === (state.completion === 'done'))
       && terms.every(term => term.length < 3 ? content.split(' ').includes(term) : content.includes(term));
   });
@@ -255,7 +251,7 @@ function showRows() {
 }
 
 function clearFilters() {
-  Object.assign(state,{query:'',topic:'',marks:'',completion:'',savedOnly:false,sort:'number',direction:1});
+  Object.assign(state,{query:'',topic:'',completion:'',savedOnly:false,sort:'number',direction:1});
 }
 
 function filterTopic(topic) {
