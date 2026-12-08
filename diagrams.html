@@ -7,16 +7,16 @@
 <meta name="description" content="Browse key diagrams, flowcharts, and worked tables from the Cognitive Computing lectures.">
 <title>Diagram index · Cognitive Computing Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=subject-home">
+<link rel="stylesheet" href="style.css?v=drive-status">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="study-backup.js?v=drive-sync"></script>
+<script defer src="study-backup.js?v=drive-status"></script>
 <script defer src="lecture-catalog.js"></script>
 <script defer src="diagram-catalog.js?v=common-sense"></script>
-<script defer src="diagram-library.js?v=drive-sync"></script>
+<script defer src="diagram-library.js?v=drive-status"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js"></script>
+<script defer src="drive-sync.js?v=drive-status"></script>
 </head>
 <body>
 <a class="skip" href="#diagram-heading">Skip to diagram index</a>
@@ -25,7 +25,13 @@
   <strong class="site-name">Exam Desk</strong>
   <nav class="subject-switch" aria-label="Subjects"><a href="diagrams.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing" aria-current="true">UCS 420</a><a href="erm-diagrams.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI">UCS 421</a></nav>
   <nav class="site-tabs" aria-label="Study sections"><a href="exam-papers.html">Exam papers</a><a href="lectures.html">Lectures</a><a href="diagrams.html" aria-current="page">Diagram Index</a><a href="syllabus.html">Syllabus</a></nav>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+  <div class="header-tools">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+    <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
+      <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
+    </a>
+    <span class="sr" id="drive-announcement" role="status"></span>
+  </div>
 
 </div></header>
 <main class="diagram-library">

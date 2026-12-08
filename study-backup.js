@@ -175,8 +175,8 @@ const studyProgress = (() => {
     await studyBackup.save(snapshotLocal(fallback));
   }
 
-  function changed() {
-    window.dispatchEvent(new Event('exam-desk-progress'));
+  function changed(saved = true) {
+    window.dispatchEvent(new CustomEvent('exam-desk-progress',{detail:{saved}}));
   }
 
   return {restore,save,snapshotLocal,changed};

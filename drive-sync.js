@@ -1,6 +1,20 @@
 (() => {
   const clientId = typeof examDeskDriveClientId === 'string' ? examDeskDriveClientId : '';
   const status = document.getElementById('drive-status');
+  const indicator = document.querySelector('.drive-indicator');
+  const announcement = document.getElementById('drive-announcement');
+  const indicatorStates = {
+    local:['☁','Local','Drive backup is off. Progress stays in this browser.'],
+    reconnect:['!','Reconnect','Reconnect Google Drive to resume automatic backup.'],
+    blocked:['!','Blocked','Browser storage is blocked. Changes may not be saved.'],
+    pending:['…','Queued','Changes are waiting for Drive backup.'],
+    ready:['☁','Ready','Drive is connected. There is no progress to back up yet.'],
+    syncing:['↑','Saving','Uploading study progress to Google Drive.'],
+    synced:['✓','Saved','Current study progress is saved to Google Drive.'],
+    offline:['–','Offline','Offline. Drive backup will resume when you are back online.'],
+    retry:['↻','Retry','Drive backup failed. Exam Desk will retry automatically.'],
+    paused:['Ⅱ','Paused','Drive backup is paused while you preview a restore.']
+  };
   const connect = document.getElementById('drive-connect');
   const disconnect = document.getElementById('drive-disconnect');
   const restore = document.getElementById('drive-restore');
@@ -9,6 +23,7 @@
   const apply = document.getElementById('drive-apply');
   const credentialKey = 'exam-desk.drive.session.v1';
   const sentKey = 'exam-desk.drive.sent.v1';
+  const sentAtKey = 'exam-desk.drive.sent-at.v1';
   const deviceKey = 'exam-desk.drive.device.v1';
   const api = 'https://www.googleapis.com/drive/v3';
   const uploadApi = 'https://www.googleapis.com/upload/drive/v3/files';
@@ -30,6 +45,24 @@
   let saving = false;
   let restoring = false;
   let shown;
+  let storageFailed = false;
+
+  function backupStatus(state) {
+    if (!indicator) return;
+    if (storageFailed) state = 'blocked';
+    const [symbol,label,description] = indicatorStates[state];
+    let detail = description;
+    if (state === 'synced') {
+      const last = Number(sessionStorage.getItem(sentAtKey));
+      if (last) detail += ' Last backup ' + new Date(last).toLocaleString() + '.';
+    }
+    indicator.querySelector('.drive-indicator-icon').textContent = symbol;
+    indicator.querySelector('.drive-indicator-label').textContent = label;
+    indicator.dataset.state = state;
+    indicator.title = detail;
+    indicator.setAttribute('aria-label',detail);
+    if (announcement.textContent !== description) announcement.textContent = description;
+  }
 
   function message(text) {
     if (status) status.textContent = text;
@@ -50,6 +83,7 @@
     credentials = JSON.parse(sessionStorage.getItem(credentialKey) || 'null');
   } catch {
     if (connect) connect.disabled = true;
+    backupStatus('blocked');
     message('Drive backup needs browser storage. Your browser is blocking access.');
     return;
   }
@@ -64,14 +98,16 @@
     disconnect.hidden = !credentials;
   }
 
-  function loseConnection(text) {
+  function loseConnection(text, state = 'reconnect') {
     credentials = null;
     sessionStorage.removeItem(credentialKey);
     sessionStorage.removeItem(sentKey);
+    sessionStorage.removeItem(sentAtKey);
     clearTimeout(timer);
     clearTimeout(expiryTimer);
     closePreview();
     controls();
+    backupStatus(state);
     message(text);
   }
 
@@ -138,7 +174,17 @@
 
   function schedule(delay = 1500) {
     clearTimeout(timer);
-    if (connected() && navigator.onLine && !restoring) timer = setTimeout(sync,delay);
+    if (!connected()) {
+      if (credentials) backupStatus('reconnect');
+      return;
+    }
+    if (restoring) return;
+    if (!navigator.onLine) {
+      backupStatus('offline');
+      return;
+    }
+    if (delay < 30000) backupStatus('pending');
+    timer = setTimeout(sync,delay);
   }
 
   async function sync() {
@@ -153,22 +199,39 @@
         if (restoring || !connected() || !navigator.onLine) return;
         const active = credentials;
         const snapshot = studyProgress.snapshotLocal();
-        if (!fields.some(field=>field in snapshot)) return;
+        if (!fields.some(field=>field in snapshot)) {
+          backupStatus('ready');
+          return;
+        }
         const content = JSON.stringify(snapshot);
         const signature = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(content)))).join('.');
-        if (sessionStorage.getItem(sentKey) === signature) return;
+        if (sessionStorage.getItem(sentKey) === signature) {
+          finished = content !== JSON.stringify(studyProgress.snapshotLocal());
+          if (finished || restoring || !navigator.onLine) return;
+          backupStatus('synced');
+          message('Progress backed up to Drive.');
+          return;
+        }
+        backupStatus('syncing');
         message('Backing up progress to Drive…');
         await storeSnapshot(snapshot,content);
         if (credentials !== active) return;
         sessionStorage.setItem(sentKey,signature);
-        message('Progress backed up to Drive.');
+        sessionStorage.setItem(sentAtKey,String(Date.now()));
         finished = content !== JSON.stringify(studyProgress.snapshotLocal());
+        if (!restoring && navigator.onLine && !finished) {
+          backupStatus('synced');
+          message('Progress backed up to Drive.');
+        }
       };
       // Keep writes serialized across tabs for the same browser device.
       if (navigator.locks) await navigator.locks.request('exam-desk-drive-'+device,run);
       else await run();
     } catch {
-      if (connected()) message('Drive backup is paused. Your changes are saved locally. Exam Desk will retry.');
+      if (connected() && !restoring) {
+        backupStatus(navigator.onLine ? 'retry' : 'offline');
+        message('Drive backup is paused. Your changes are saved locally. Exam Desk will retry.');
+      }
       retry = 30000;
       finished = true;
     } finally {
@@ -236,6 +299,7 @@
           credentials = {token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-15000};
           sessionStorage.setItem(credentialKey,JSON.stringify(credentials));
           sessionStorage.removeItem(sentKey);
+          sessionStorage.removeItem(sentAtKey);
           controls();
           watchExpiry();
           message('Drive connected. Backups run automatically while connected.');
@@ -248,9 +312,10 @@
     script.onerror = ()=>message('Google sign-in could not load. Your progress stays on this device.');
     document.head.append(script);
     connect.addEventListener('click',()=>tokenClient.requestAccessToken({prompt:'select_account'}));
-    disconnect.addEventListener('click',()=>loseConnection('Drive disconnected. Progress is saved locally.'));
+    disconnect.addEventListener('click',()=>loseConnection('Drive disconnected. Progress is saved locally.','local'));
     restore.addEventListener('click',async ()=>{
       restoring = true;
+      backupStatus('paused');
       restore.disabled = true;
       clearTimeout(timer);
       try {
@@ -275,6 +340,7 @@
         if (connected()) message('Could not list Drive backups. Your local progress was not changed.');
       } finally {
         controls();
+        if (!restoring) schedule();
       }
     });
     picker.addEventListener('change',readPreview);
@@ -294,20 +360,29 @@
         message('Backup restored to this browser.');
         schedule();
       } catch {
+        studyProgress.changed(false);
         message('Browser storage blocked part of the restore. Review your progress before retrying.');
       }
     });
   }
 
-  window.addEventListener('exam-desk-progress',()=>schedule());
+  window.addEventListener('exam-desk-progress',event=>{
+    storageFailed = event?.detail?.saved === false;
+    if (storageFailed) backupStatus('blocked');
+    else if (!connected() && !credentials) backupStatus('local');
+    schedule();
+  });
   window.addEventListener('storage',event=>{
     if (Object.values(studyDataKeys).includes(event.key)) schedule();
   });
   window.addEventListener('online',()=>{ controls(); schedule(0); });
   window.addEventListener('offline',()=>{
     controls();
-    if (connected()) message('Offline. Progress saves locally and will back up when the connection returns.');
+    if (connected()) {
+      backupStatus('offline');
+      message('Offline. Progress saves locally and will back up when the connection returns.');
+    }
   });
   watchExpiry();
-  schedule();
+  schedule(0);
 })();

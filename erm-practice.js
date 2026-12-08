@@ -51,6 +51,7 @@
         editor.saved = input.value;
         status.textContent = 'Answer saved on this device.';
       } catch {
+        studyProgress.changed(false);
         status.textContent = 'Could not save the answer. Check that browser storage is enabled.';
       }
     });
