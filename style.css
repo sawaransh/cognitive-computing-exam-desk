@@ -1301,6 +1301,7 @@ body:has(.diagram-library) { overflow-anchor: none; }
   min-height: 210px;
 }
 .slides-viewport img { max-height: 100%; }
+.slide-panel.is-portrait .slides-viewport { height: min(72dvh, 133vw); }
 .slides-viewport img.is-zoomed { flex: none; }
 .slide-panel:is(:fullscreen,.is-expanded) {
   display: flex;

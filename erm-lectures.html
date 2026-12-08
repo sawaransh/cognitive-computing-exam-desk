@@ -7,11 +7,11 @@
 <meta name="description" content="Browse and read the Ethics and Risk Mitigation in AI lecture slides.">
 <title>Lectures · Ethics and Risk Mitigation in AI Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=header-alignment">
+<link rel="stylesheet" href="style.css?v=erm-materials">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="erm-lecture-catalog.js"></script>
-<script defer src="lecture-viewer.js?v=original-slides"></script>
+<script defer src="erm-lecture-catalog.js?v=erm-materials"></script>
+<script defer src="lecture-viewer.js?v=erm-materials"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="study-backup.js?v=erm-progress"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
@@ -40,13 +40,13 @@
       <button class="secondary" id="browse-slides" type="button" aria-pressed="false" aria-controls="lecture-thumbnails">Slides</button>
     </div>
     <div id="lecture-decks">
-      <label for="lecture-search" class="sr">Find a unit</label>
-      <input type="search" id="lecture-search" placeholder="Find a unit">
+      <label for="lecture-search" class="sr">Find units or study material</label>
+      <input type="search" id="lecture-search" placeholder="Find units or study material">
       <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
-        <option value="" disabled>Choose a matching unit</option>
+        <option value="" disabled>Choose a matching deck</option>
       </select>
       <nav id="lecture-list" aria-labelledby="library-title"></nav>
-      <p id="no-lectures" hidden>No units match your search.</p>
+      <p id="no-lectures" hidden>No decks match your search.</p>
     </div>
     <nav id="lecture-thumbnails" class="lecture-thumbnails" aria-label="Slides in the current deck" hidden></nav>
   </aside>
@@ -79,7 +79,7 @@
       </details>
     </section>
     <p id="lecture-source" class="footnote"></p>
-    <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener">Open original slide (PDF) <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
   </section>
 </main>
 </body></html>

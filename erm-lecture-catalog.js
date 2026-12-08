@@ -33,5 +33,20 @@ const lectureCatalog = [
     "title": "Explainable AI · Attribution Methods",
     "filename": "AI_ETHICS_UNIT4.2.pdf",
     "count": 78
+  },
+  {
+    "id": "erm-material",
+    "title": "UCS 421 Study Material",
+    "filename": "UCS421_MATERIAL.pdf",
+    "count": 8,
+    "section": "Study material",
+    "portrait": true
+  },
+  {
+    "id": "erm-visual-trees",
+    "title": "AI Ethics Visual Revision Trees",
+    "filename": "AI_Ethics_Visual_Revision_Trees.pdf",
+    "count": 28,
+    "section": "Visual revision"
   }
 ];
