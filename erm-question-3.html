@@ -7,11 +7,11 @@
 <meta name="description" content="Practice the ERM case on Municipal flood response and sensor bias and save your answer on this device.">
 <title>Question 3 · UCS 421 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=drive-status">
+<link rel="stylesheet" href="style.css?v=exam-navigation">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="study-backup.js?v=drive-status"></script>
-<script defer src="erm-practice.js?v=drive-status"></script>
+<script defer src="erm-practice.js?v=exam-navigation"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=drive-status"></script>
 </head>
@@ -19,9 +19,9 @@
 <a class="skip" href="#erm-main">Skip to question</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
-  <strong class="site-name">Exam Desk</strong>
-  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
-  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html" aria-current="page">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
+  <a class="site-name" href="./">Exam Desk</a>
+  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm-question-1.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm-question-1.html" aria-current="page">Exam Papers</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
   <div class="header-tools">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
     <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
@@ -32,17 +32,29 @@
 
 </div></header>
 <main class="layout erm-layout erm-question-page">
-  <aside class="sidebar">
-    <h2 id="erm-question-list">Sample questions</h2>
-    <nav aria-labelledby="erm-question-list">
-      <a class="paper-tab" href="erm-question-1.html"><strong>Question 1</strong><span>Smart city surveillance</span></a>
-      <a class="paper-tab" href="erm-question-2.html"><strong>Question 2</strong><span>AI-assisted cancer diagnosis</span></a>
-      <a class="paper-tab" href="erm-question-3.html" aria-current="page"><strong>Question 3</strong><span>Municipal flood response and sensor bias</span></a>
-      <a class="paper-tab" href="erm-question-4.html"><strong>Question 4</strong><span>Hospital discharge planning and model explanations</span></a>
-      <a class="paper-tab" href="erm-question-5.html"><strong>Question 5</strong><span>Measuring stereotype bias in a campus assistant</span></a>
-      <a class="paper-tab" href="erm-question-6.html"><strong>Question 6</strong><span>Governing data from wellness wearables</span></a>
-      <a class="paper-tab" href="erm-question-7.html"><strong>Question 7</strong><span>Working out SHAP and LIME for a building alert</span></a>
-    </nav>
+  <aside class="sidebar" aria-label="Question selector">
+    <h2 class="erm-sidebar-title">Exam Papers</h2>
+    <details class="erm-question-menu" open>
+      <summary>Exam Papers <span>· Question 3</span></summary>
+      <nav aria-label="ERM questions">
+        <section class="erm-sidebar-group" aria-labelledby="erm-group-1">
+          <h3 id="erm-group-1">Instructor Samples</h3>
+          <a class="paper-tab" href="erm-question-1.html"><span class="erm-sidebar-row"><strong>Question 1</strong><span class="erm-source-tag">LMS</span></span><span>Smart city surveillance</span></a>
+          <a class="paper-tab" href="erm-question-2.html"><span class="erm-sidebar-row"><strong>Question 2</strong><span class="erm-source-tag">LMS</span></span><span>AI-assisted cancer diagnosis</span></a>
+        </section>
+        <section class="erm-sidebar-group" aria-labelledby="erm-group-2">
+          <h3 id="erm-group-2">New Case Practice</h3>
+          <a class="paper-tab" href="erm-question-3.html" aria-current="page"><span class="erm-sidebar-row"><strong>Question 3</strong><span class="erm-source-tag">AI Practice</span></span><span>Municipal flood response and sensor bias</span></a>
+          <a class="paper-tab" href="erm-question-4.html"><span class="erm-sidebar-row"><strong>Question 4</strong><span class="erm-source-tag">AI Practice</span></span><span>Hospital discharge planning and model explanations</span></a>
+        </section>
+        <section class="erm-sidebar-group" aria-labelledby="erm-group-3">
+          <h3 id="erm-group-3">Syllabus Gaps</h3>
+          <a class="paper-tab" href="erm-question-5.html"><span class="erm-sidebar-row"><strong>Question 5</strong><span class="erm-source-tag">AI Practice</span></span><span>Measuring stereotype bias in a campus assistant</span></a>
+          <a class="paper-tab" href="erm-question-6.html"><span class="erm-sidebar-row"><strong>Question 6</strong><span class="erm-source-tag">AI Practice</span></span><span>Governing data from wellness wearables</span></a>
+          <a class="paper-tab" href="erm-question-7.html"><span class="erm-sidebar-row"><strong>Question 7</strong><span class="erm-source-tag">AI Practice</span></span><span>Working out SHAP and LIME for a building alert</span></a>
+        </section>
+      </nav>
+    </details>
   </aside>
   <section id="erm-main" tabindex="-1" aria-labelledby="practice-title">
     <header class="hero erm-hero"><div class="hero-content">
@@ -50,7 +62,7 @@
       <h1 id="practice-title">Municipal flood response and sensor bias</h1>
     </div></header>
     <nav class="erm-actions erm-question-nav" aria-label="Question navigation">
-      <a class="secondary" href="erm.html">All questions</a><a class="secondary" href="erm-question-2.html">Previous question</a><a class="secondary" href="erm-question-4.html">Next question</a>
+      <a class="secondary" href="erm-question-2.html">Previous question</a><a class="secondary" href="erm-question-4.html">Next question</a>
     </nav>
     <article class="erm-question panel" id="question-3" aria-labelledby="question-3-title">
       <h2 id="question-3-title">Question 3 · Municipal flood response and sensor bias</h2>

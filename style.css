@@ -110,7 +110,9 @@ button:disabled { cursor: default; opacity: .46; }
   margin: 0 auto;
   padding: 0 32px;
 }
-.top strong { font-size: 1.05rem; font-weight: 690; white-space: nowrap; }
+.top strong, .site-name { font-size: 1.05rem; font-weight: 690; white-space: nowrap; }
+.site-name { color: var(--ink); text-decoration: none; }
+.site-name:hover { color: var(--primary); }
 .logo-link {
   display: grid;
   flex: none;
@@ -498,6 +500,7 @@ dialog::backdrop { background: var(--overlay); }
   border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--surface-low);
+  overflow: clip;
 }
 .worked { border-color: var(--study-outline); background: var(--study-surface); }
 .worked summary, .question-remarks summary, .lecture-transcript summary {
@@ -509,7 +512,8 @@ dialog::backdrop { background: var(--overlay); }
   font-weight: 700;
 }
 .worked > summary, .question-remarks > summary { padding: 8px 12px; }
-.worked > summary:hover, .question-remarks > summary:hover { border-radius: inherit; background: var(--surface-high); }
+.worked > summary:hover, .question-remarks > summary:hover { background: var(--surface-high); }
+.worked > summary:focus-visible, .question-remarks > summary:focus-visible { outline-offset: -3px; border-radius: inherit; }
 .worked .hide-solution, .worked[open] .reveal { display: none; }
 .worked[open] .hide-solution { display: inline; }
 .solution-body { padding: 0 12px 10px; overflow: auto; overflow-wrap: anywhere; }
@@ -1239,8 +1243,6 @@ body:has(.diagram-library) { overflow-anchor: none; }
   .top-inner:has(.review) .review { padding-inline: 5px; font-size: .78rem; }
   .top-inner:has(.review) .review span { margin-left: 2px; min-width: 0; }
   .erm-syllabus { padding: 12px 10px 26px; }
-  .erm-layout .sidebar nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .erm-layout .sidebar .paper-tab { padding: 6px 8px; font-size: .8rem; }
   .erm-answer textarea { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1394,6 +1396,14 @@ body:has(.diagram-library) { overflow-anchor: none; }
 
 /* Subject picker */
 .home-top .top-inner { display: flex; }
+.home-top .logo-link {
+  display: flex;
+  width: auto;
+  gap: 10px;
+  padding-inline: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
 .home-top .header-tools { margin-left: auto; }
 .home-main { width: min(100%,1152px); margin-inline: auto; padding: clamp(28px,7vw,88px) 24px 44px; }
 .home-main h1 {
@@ -1461,18 +1471,36 @@ body:has(.diagram-library) { overflow-anchor: none; }
   }
 }
 
-/* ERM practice index and individual question routes */
-.erm-practice-home { padding-top: 24px; }
-.home-main .erm-hero h1 { margin: 7px 0 4px; }
-.erm-question-group { margin: 22px 0; }
-.erm-question-group h2 { margin: 0 0 9px; font-size: 1.22rem; }
-.erm-question-group .home-subject { min-height: 146px; padding: 15px 15px 48px; }
-.erm-question-group .home-subject h3 { margin: 10px 0 4px; font-size: 1.05rem; line-height: 1.25; }
-.erm-question-group .home-subject p { font-size: .88rem; }
+/* ERM question navigation */
 .erm-question-nav { margin-bottom: 12px; }
 .erm-coverage li + li { margin-top: 8px; }
+.erm-sidebar-group h3 {
+  margin: 5px 12px 4px;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.erm-sidebar-group + .erm-sidebar-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.erm-question-menu > summary { display: none; }
+.erm-sidebar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.erm-source-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 690;
+  white-space: nowrap;
+}
 @media (max-width: 900px) {
-  .erm-question-page > .sidebar { display: none; }
+  .erm-question-page .erm-sidebar-title { display: none; }
+  .erm-question-menu > summary { display: list-item; padding: 8px; cursor: pointer; font-weight: 700; }
+  .erm-question-menu > summary span { color: var(--muted); font-weight: 500; }
+  .erm-question-menu[open] nav { margin-top: 8px; }
 }
 
 .header-tools { display: flex; flex: none; align-items: center; gap: 5px; }

@@ -1,4 +1,10 @@
 (() => {
+  const questionMenu = document.querySelector('.erm-question-menu');
+  const compactLayout = matchMedia('(max-width: 900px)');
+  const setQuestionMenu = () => { questionMenu.open = !compactLayout.matches; };
+  setQuestionMenu();
+  compactLayout.addEventListener('change', setQuestionMenu);
+
   const key = studyDataKeys.ermAnswers;
   const editors = [...document.querySelectorAll('[data-erm-answer]')].map(form=>({
     form,

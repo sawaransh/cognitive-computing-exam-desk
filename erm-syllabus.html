@@ -7,7 +7,7 @@
 <meta name="description" content="Review the first four ERM units in the instructor’s exam scope and open the official syllabus PDF.">
 <title>Syllabus · UCS 421 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=drive-status">
+<link rel="stylesheet" href="style.css?v=exam-navigation">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 
@@ -19,9 +19,9 @@
 <a class="skip" href="#erm-main">Skip to syllabus</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
-  <strong class="site-name">Exam Desk</strong>
+  <a class="site-name" href="./">Exam Desk</a>
   <nav class="subject-switch" aria-label="Subjects"><a href="syllabus.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm-syllabus.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
-  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html" aria-current="page">Syllabus</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="erm-question-1.html">Exam Papers</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html" aria-current="page">Syllabus</a></nav>
   <div class="header-tools">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
     <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
@@ -48,6 +48,22 @@
         <li><h3>Data Privacy &amp; Governance</h3><p>Responsible data handling in engineering and IoT systems, privacy by design, and the DPDP Act and GDPR as taught in the course.</p><a href="erm-lectures.html?deck=erm-u3&amp;slide=1">View slides</a></li>
         <li><h3>Explainable AI (XAI)</h3><p>Interpretability, explanations for black-box models, and methods such as SHAP and LIME.</p><a href="erm-lectures.html?deck=erm-u4-1&amp;slide=1">Part 1 slides</a> <a href="erm-lectures.html?deck=erm-u4-2&amp;slide=1">Part 2 slides</a></li>
     </ol>
+  </section>
+  <section class="panel erm-question" id="coverage" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">What do the original samples cover?</h2>
+    <p><strong>The originals touch all four units, but they cover only part of the study material.</strong> This mapping follows what the prompts ask you to do. Techniques mentioned in a worked answer are useful supporting material and do not count as separate tasks tested by the prompt.</p>
+    <ul class="erm-coverage">
+      <li><strong><a href="erm-question-1.html">Question 1 · Smart city surveillance</a>.</strong> Parts (a) and (b) directly test Unit 1’s fairness, accountability, transparency, privacy, and the difference between ethics and compliance. Part (c) applies Unit 2 bias diagnosis and mitigation to uneven facial recognition errors and Unit 3 privacy by design to continuous tracking. Part (a) also raises the need for an explanation, a motivation revisited in Unit 4.</li>
+      <li><strong><a href="erm-question-2.html">Question 2 · AI-assisted cancer diagnosis</a>.</strong> Part (a) directly tests Unit 4’s explainability and interpretability distinction. Part (b) tests the use of feature contributions to spot unreliable reasoning. Part (c) tests safety, transparency, accountability, and human oversight, reinforcing Unit 1. It does not require calculating attribution scores or fitting a LIME surrogate.</li>
+    </ul>
+    <h3>What to study beyond the originals</h3>
+    <ul class="erm-coverage">
+      <li><strong>Unit 1.</strong> Review the transfer of ethical principles to other stakeholders and decisions, including how to assign responsibility across teams. Questions 3 and 4 give you another case in each format.</li>
+      <li><strong>Unit 2.</strong> The originals do not ask you to design a bias benchmark, measure a disparity, or evaluate a debiasing method. Question 5 practices all three. Also review the slides’ examples of bias in different model and data types.</li>
+      <li><strong>Unit 3.</strong> General privacy concerns are covered. Data lifecycle, governance roles, DPDP and GDPR concepts, rights, and access or retention controls in a concrete pipeline get deeper practice in Question 6. Review the remaining privacy attack examples and architecture trade-offs separately.</li>
+      <li><strong>Unit 4.</strong> The originals emphasize why explanations matter. Question 7 adds a worked SHAP calculation and the LIME fitting process. Still review the XAI taxonomy and the saliency methods and sanity checks in the slides.</li>
+    </ul>
+    <div class="erm-actions"><a class="secondary" href="erm-lectures.html">Browse lecture slides</a></div>
   </section>
 </main>
 </body>

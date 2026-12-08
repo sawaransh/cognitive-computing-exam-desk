@@ -1,70 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f8fd">
-<meta name="description" content="Explore seven ERM practice questions and see what the original samples cover.">
-<title>Sample questions · UCS 421 · Exam Desk</title>
-<script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=drive-status">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
-<link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="study-backup.js?v=drive-status"></script>
-<script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js?v=drive-status"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Papers · UCS 421 · Exam Desk</title>
+  <link rel="canonical" href="erm-question-1.html">
+  <script>
+    const oldQuestion = location.hash.match(/^#question-([1-7])$/);
+    const destination = location.hash === '#coverage'
+      ? 'erm-syllabus.html#coverage'
+      : 'erm-question-' + (oldQuestion?.[1] || '1') + '.html';
+    location.replace(destination);
+  </script>
 </head>
 <body>
-<a class="skip" href="#erm-main">Skip to sample questions</a>
-<header class="top"><div class="top-inner">
-  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
-  <strong class="site-name">Exam Desk</strong>
-  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI" aria-current="true">UCS 421</a></nav>
-  <nav class="site-tabs" aria-label="Study sections"><a href="erm.html" aria-current="page">Sample questions</a><a href="erm-lectures.html">Lectures</a><a href="erm-diagrams.html">Diagram Index</a><a href="erm-syllabus.html">Syllabus</a></nav>
-  <div class="header-tools">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
-    <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
-      <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
-    </a>
-    <span class="sr" id="drive-announcement" role="status"></span>
-  </div>
-
-</div></header>
-<main class="home-main erm-practice-home" id="erm-main" tabindex="-1" aria-labelledby="erm-title">
-  <header class="hero erm-hero"><div class="hero-content">
-    <div class="hero-meta"><span>UCS 421</span></div>
-    <h1 id="erm-title">ERM sample questions</h1>
-    <p>Exam scope per instructor: Units 1–4 only.</p>
-  </div><a class="secondary" href="#coverage">Syllabus coverage</a></header>
-  <section class="erm-question-group" aria-labelledby="group-1"><h2 id="group-1">Instructor samples</h2><ul class="home-subjects">
-      <li id="question-1"><a class="home-subject" href="erm-question-1.html"><span class="home-code">Question 1</span><h3>Smart city surveillance</h3><p>Units 1–3 · Ethical principles, unequal errors, and privacy risks</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-      <li id="question-2"><a class="home-subject" href="erm-question-2.html"><span class="home-code">Question 2</span><h3>AI-assisted cancer diagnosis</h3><p>Units 1 and 4 · Explainability, attribution, and clinical oversight</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-    </ul></section>
-  <section class="erm-question-group" aria-labelledby="group-3"><h2 id="group-3">New case practice</h2><ul class="home-subjects">
-      <li id="question-3"><a class="home-subject" href="erm-question-3.html"><span class="home-code">Question 3</span><h3>Municipal flood response and sensor bias</h3><p>Units 1–3 · Fairness, accountability, and privacy by design</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-      <li id="question-4"><a class="home-subject" href="erm-question-4.html"><span class="home-code">Question 4</span><h3>Hospital discharge planning and model explanations</h3><p>Units 1 and 4 · Explainability and human oversight</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-    </ul></section>
-  <section class="erm-question-group" aria-labelledby="group-5"><h2 id="group-5">Practice for syllabus gaps</h2><ul class="home-subjects">
-      <li id="question-5"><a class="home-subject" href="erm-question-5.html"><span class="home-code">Question 5</span><h3>Measuring stereotype bias in a campus assistant</h3><p>Unit 2 · Benchmark design and debiasing evaluation</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-      <li id="question-6"><a class="home-subject" href="erm-question-6.html"><span class="home-code">Question 6</span><h3>Governing data from wellness wearables</h3><p>Unit 3 · DPDP and GDPR concepts, rights, and data governance</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-      <li id="question-7"><a class="home-subject" href="erm-question-7.html"><span class="home-code">Question 7</span><h3>Working out SHAP and LIME for a building alert</h3><p>Unit 4 · Numerical feature attribution and local surrogates</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-    </ul></section>
-  <section class="panel erm-question" id="coverage" aria-labelledby="coverage-title">
-    <h2 id="coverage-title">What do the original samples cover?</h2>
-    <p><strong>The originals touch all four units, but they cover only part of the study material.</strong> This mapping follows what the prompts ask you to do. Techniques mentioned in a worked answer are useful supporting material and do not count as separate tasks tested by the prompt.</p>
-    <ul class="erm-coverage">
-      <li><strong>Question 1 · Smart city surveillance.</strong> Parts (a) and (b) directly test Unit 1’s fairness, accountability, transparency, privacy, and the difference between ethics and compliance. Part (c) applies Unit 2 bias diagnosis and mitigation to uneven facial recognition errors and Unit 3 privacy by design to continuous tracking. Part (a) also raises the need for an explanation, a motivation revisited in Unit 4.</li>
-      <li><strong>Question 2 · AI-assisted cancer diagnosis.</strong> Part (a) directly tests Unit 4’s explainability and interpretability distinction. Part (b) tests the use of feature contributions to spot unreliable reasoning. Part (c) tests safety, transparency, accountability, and human oversight, reinforcing Unit 1. It does not require calculating attribution scores or fitting a LIME surrogate.</li>
-    </ul>
-    <h3>What to study beyond the originals</h3>
-    <ul class="erm-coverage">
-      <li><strong>Unit 1.</strong> Review the transfer of ethical principles to other stakeholders and decisions, including how to assign responsibility across teams. Questions 3 and 4 give you another case in each format.</li>
-      <li><strong>Unit 2.</strong> The originals do not ask you to design a bias benchmark, measure a disparity, or evaluate a debiasing method. Question 5 practices all three. Also review the slides’ examples of bias in different model and data types.</li>
-      <li><strong>Unit 3.</strong> General privacy concerns are covered. Data lifecycle, governance roles, DPDP and GDPR concepts, rights, and access or retention controls in a concrete pipeline get deeper practice in Question 6. Review the remaining privacy attack examples and architecture trade-offs separately.</li>
-      <li><strong>Unit 4.</strong> The originals emphasize why explanations matter. Question 7 adds a worked SHAP calculation and the LIME fitting process. Still review the XAI taxonomy and the saliency methods and sanity checks in the slides.</li>
-    </ul>
-    <div class="erm-actions"><a class="secondary" href="erm-syllabus.html">Review the syllabus</a><a class="secondary" href="erm-lectures.html">Browse lecture slides</a></div>
-  </section>
-</main>
+  <a href="erm-question-1.html">Open UCS 421 Exam Papers</a>
 </body>
 </html>
