@@ -1,10 +1,11 @@
 const byId = id => document.getElementById(id);
 const pageParams = new URLSearchParams(location.search);
 const openSaved = pageParams.get('view') === 'saved';
-const state = { paper:'est', topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
+const isCao = document.body.dataset.finderSubject === 'ucs510';
+const state = { paper:papers[0].id, topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const {saved:savedKey,done:doneKey,remarks:remarksKey,ermSaved:ermSavedKey,ermDone:ermDoneKey} = studyDataKeys;
-const paperKey = 'cognitive-exam-desk.paper.v1';
+const paperKey = isCao ? 'cao-exam-desk.paper.v1' : 'cognitive-exam-desk.paper.v1';
 
 try {
   const previousPaper = localStorage.getItem(paperKey);
@@ -104,7 +105,7 @@ const filters = ['search','topic','completion'];
 const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
 const lectureViewerPath = window.examAssets
   ? 'https://sawaransh.github.io/exam-desk/lectures.html'
-  : 'lectures.html';
+  : isCao ? 'cao-lectures.html' : 'lectures.html';
 
 function showProgress() {
   const rows = paperRows();
@@ -143,7 +144,7 @@ function showPaper() {
   const paper = activePaper();
   try { localStorage.setItem(paperKey, state.paper); } catch {}
   byId('paper-title').textContent = paper?.name || 'All question papers';
-  byId('paper-code').textContent = paper?.code || 'UCS420 + UCS712';
+  byId('paper-code').textContent = paper?.code || (isCao ? 'UCS510' : 'UCS420 + UCS712');
   byId('paper-date').textContent = paper?.date || '2024–2026';
   byId('paper-rule').textContent = paper?.rule || `Browse the ${papers.length} papers in your study priority order.`;
   byId('preview').hidden = !paper;
@@ -211,7 +212,7 @@ function showRows() {
   const scoped = paperRows();
   const terms = normalize(joinedHyphens(state.query)).split(' ').filter(Boolean);
   const matched = scoped.filter(q => {
-    const aliases = [[N,'NLP'],[C,'CSP'],[M,'ML']].filter(([topic]) => q.topics.includes(topic)).map(([,alias]) => alias);
+    const aliases = isCao ? [] : [[N,'NLP'],[C,'CSP'],[M,'ML']].filter(([topic]) => q.topics.includes(topic)).map(([,alias]) => alias);
     const source = [questionLabel(q),'Q '+q.number,q.paper.code,q.paper.name,...q.topics,...aliases,q.subtopic,q.prompt,q.data,...q.refs].join(' ');
     const content = normalize(source + ' ' + joinedHyphens(source));
     return (!state.savedOnly || saved.has(q.id))
@@ -241,7 +242,24 @@ function showRows() {
     row.querySelector('.erm-saved-done').hidden = !ermDone.has(id);
     if (!row.hidden) savedErmCount += 1;
   }
-  byId('erm-saved').hidden = !state.savedOnly || !savedErmCount;
+  const otherIds = [...saved].filter(id => isCao !== id.startsWith('cao-'));
+  let crossList = byId('other-subject-saved');
+  if (!crossList) {
+    crossList = document.createElement('ul');
+    crossList.id = 'other-subject-saved';
+    byId('erm-saved').append(crossList);
+  }
+  crossList.replaceChildren();
+  if (state.savedOnly) for (const id of otherIds) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = (isCao ? 'exam-papers.html' : 'cao-exam-papers.html')+'?'+new URLSearchParams({question:id});
+    link.textContent = (isCao ? 'Cognitive Computing' : 'UCS510')+' · '+id;
+    item.append(link);
+    crossList.append(item);
+  }
+  byId('erm-saved-title').textContent = 'Saved in other subjects';
+  byId('erm-saved').hidden = !state.savedOnly || !(savedErmCount || otherIds.length);
   byId('saved-count').textContent = saved.size + savedErmCount;
   byId('review').setAttribute('aria-pressed',state.savedOnly);
   byId('results').textContent = `${matched.length} of ${scoped.length} entries · ${total(matched)} listed marks`;
@@ -309,8 +327,8 @@ function renderLectureLinks(question) {
     const deck = lectureDecks.get(id);
     const address = lectureViewerPath + '?' + new URLSearchParams({deck:id,slide});
     return `<li><a href="${escapeHtml(address)}" target="_blank" rel="noopener">
-      <strong>${escapeHtml(label)}</strong>
-      <span>Lecture ${escapeHtml(deck.number)} · Slide ${slide}</span>
+      <strong>${escapeHtml(isCao ? deck.title : label)}</strong>
+      <span>${isCao ? 'Unit' : 'Lecture'} ${escapeHtml(deck.number)} · Slide ${slide}</span>
       <span class="sr">(opens in a new tab)</span>
     </a></li>`;
   });
@@ -363,7 +381,7 @@ function chooseQuestion(question) {
 function alignScan() {
   const img = byId('scan');
   if (!viewer.scrollPending || !img.complete || !img.clientHeight) return;
-  const fraction = starts[viewer.paper.id]?.[viewer.question?.number] || 0;
+  const fraction = viewer.question?.scanStart ?? starts[viewer.paper.id]?.[viewer.question?.number] ?? 0;
   byId('scan-scroll').scrollTo({top:Math.max(0,img.clientHeight * fraction - 28),left:0});
   viewer.scrollPending = false;
 }
@@ -383,8 +401,8 @@ function showPage(page, align=false) {
   if (img.complete) requestAnimationFrame(alignScan);
 }
 
-byId('papers').innerHTML = papers.map(p =>
-  `<button type="button" class="paper-tab" data-paper="${p.id}"><span class="tab-top"><strong>${p.code}</strong><small>${p.priority}</small></span><span class="tab-name">${p.name}</span></button>`
+byId('papers').innerHTML = papers.map((p,i) =>
+  (p.group && p.group !== papers[i-1]?.group ? `<h3 class="paper-group">${escapeHtml(p.group)}</h3>` : '') + `<button type="button" class="paper-tab" data-paper="${p.id}"><span class="tab-top"><strong>${p.code}</strong><small>${p.priority}</small></span><span class="tab-name">${p.name}</span></button>`
 ).join('') + '<button type="button" class="paper-tab all-paper" data-paper="all"><span class="tab-name">All papers</span></button>';
 byId('paper-picker').innerHTML = option('all','All papers') + papers.map(p=>option(p.id,`${p.code} · ${p.name}`)).join('');
 

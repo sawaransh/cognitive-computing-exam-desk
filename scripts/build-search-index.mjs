@@ -43,12 +43,13 @@ for (const course of courses) {
       index.push(['diagrams',title,`${type} · Slide ${slide}`,slideUrl(course.viewer,deck,slide),collapse(context)]);
     }
   }
-  if (course.code === 'ucs420') {
-    const solutions = fromScript('solutions.js','solutions');
-    for (const question of fromScript('data.js','questions')) {
+  if (course.code === 'ucs420' || course.code === 'ucs510') {
+    const cao = course.code === 'ucs510';
+    const solutions = fromScript(cao ? 'cao-papers.js' : 'solutions.js','solutions');
+    for (const question of fromScript(cao ? 'cao-papers.js' : 'data.js','questions')) {
       index.push(['questions',question.subtopic,
         `${question.paper.code} · ${question.paper.name} · Q${question.number}`,
-        'exam-papers.html?' + new URLSearchParams({question:question.id}),
+        (cao ? 'cao-exam-papers.html?' : 'exam-papers.html?') + new URLSearchParams({question:question.id}),
         collapse([question.prompt,question.data,...question.topics,plain(solutions[question.id] || '')].join(' '))]);
     }
   }

@@ -1641,3 +1641,9 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
   .subject-prefix { display: none; }
   .subject-switch a { min-width: 34px; }
 }
+
+.paper-group { margin:1rem .5rem .3rem; padding-top:.75rem; border-top:1px solid var(--outline, #abb3c5); font-size:.85rem; }
+.paper-group:first-child {margin-top:0; border:0; padding-top:0}
+.cao-slide {margin:1rem 0}
+.cao-slide img {display:block; width:100%; height:auto; border-radius:.6rem}
+.cao-wiring {overflow:auto; padding:.75rem; font-size:.8rem}
