@@ -1,5 +1,6 @@
 const studyBackup = (() => {
   const cookie = 'cced_progress_v1';
+  const backupLifetimeSeconds = 31536000;
   const offlineKey = 'cognitive-exam-desk.backup.v1';
   const database = 'cognitive-exam-desk.backup';
   const storeName = 'local';
@@ -90,16 +91,23 @@ const studyBackup = (() => {
       // Keep large snapshots on this device when the encrypted payload outgrows one cookie.
       const value = packed.length > 3500 ? 'local' : packed;
       if (value === 'local') await keep('large-backup',packed,false);
+      // The encrypted snapshot stays available if the GitHub Pages path changes.
+      await keep('portable-backup',{packed,expires:Date.now()+backupLifetimeSeconds*1000},false);
       const path = new URL('.',location.href).pathname;
       const secure = location.protocol === 'https:' ? '; Secure' : '';
-      document.cookie = `${cookie}=${value}; Path=${path}; Max-Age=31536000; SameSite=Strict${secure}`;
+      document.cookie = `${cookie}=${value}; Path=${path}; Max-Age=${backupLifetimeSeconds}; SameSite=Strict${secure}`;
       if (readCookie() !== value) throw new Error('The browser did not accept the backup cookie');
     },
     async load() {
       if (location.protocol === 'file:') return JSON.parse(localStorage.getItem(offlineKey) || 'null');
       const pointer = readCookie();
-      if (!pointer) return null;
-      const packed = pointer === 'local' ? await read('large-backup') : pointer;
+      let packed;
+      if (pointer) packed = pointer === 'local' ? await read('large-backup') : pointer;
+      else {
+        const portable = await read('portable-backup');
+        if (portable?.expires > Date.now()) packed = portable.packed;
+      }
+      if (!packed) return null;
       const key = await read('key');
       if (!key || !packed) return null;
       const [type,nonce,ciphertext] = packed.split('.');

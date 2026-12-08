@@ -218,7 +218,8 @@ function showSlide(slide, updateAddress=true) {
   byId('slide-next').disabled = slide === deck.count;
   jump.max = deck.count;
   jump.value = slide;
-  if (sourcePdf) sourcePdf.href = `erm-assets/${encodeURIComponent(deck.filename)}#page=${slide}`;
+  const pdf = isErm ? `erm-assets/${encodeURIComponent(deck.filename)}` : `lecture-pdfs/${deck.id}.pdf`;
+  sourcePdf.href = `${pdf}#page=${slide}`;
   loadImage();
   if (!thumbnails.hidden) {
     showThumbnails();

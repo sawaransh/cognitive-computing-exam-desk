@@ -100,7 +100,7 @@ const paperRows = () => questions.filter(q => state.paper === 'all' || q.paper.i
 const filters = ['search','topic','marks','completion'];
 const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
 const lectureViewerPath = window.examAssets
-  ? 'https://sawaransh.github.io/cognitive-computing-exam-desk/lectures.html'
+  ? 'https://sawaransh.github.io/exam-desk/lectures.html'
   : 'lectures.html';
 
 function showProgress() {
