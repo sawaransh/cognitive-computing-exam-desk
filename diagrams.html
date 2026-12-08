@@ -10,11 +10,13 @@
 <link rel="stylesheet" href="style.css?v=subject-home">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="study-backup.js?v=portable-backup"></script>
+<script defer src="study-backup.js?v=drive-sync"></script>
 <script defer src="lecture-catalog.js"></script>
 <script defer src="diagram-catalog.js?v=common-sense"></script>
-<script defer src="diagram-library.js?v=study-viewer"></script>
+<script defer src="diagram-library.js?v=drive-sync"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
+<script defer src="drive-config.js"></script>
+<script defer src="drive-sync.js"></script>
 </head>
 <body>
 <a class="skip" href="#diagram-heading">Skip to diagram index</a>
@@ -37,6 +39,7 @@
       <p class="backup-status" id="diagram-backup-status" role="status"></p>
     </div>
   </header>
+  <p><a class="secondary" href="drive-backup.html">Google Drive backup</a></p>
   <section aria-label="Browse lecture diagrams">
     <div class="diagram-filters">
       <label>Search diagrams <input type="search" id="diagram-search" placeholder="Try AC-3, TF-IDF, or CNN"></label>

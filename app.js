@@ -113,7 +113,7 @@ function storeFlag(key, flags, id, checked) {
   refreshFlags(key,flags);
   if (checked) flags.add(id);
   else flags.delete(id);
-  try { localStorage.setItem(key,JSON.stringify([...flags])); } catch {}
+  try { localStorage.setItem(key,JSON.stringify([...flags])); studyProgress.changed(); } catch {}
 }
 
 function showDone() {
@@ -460,7 +460,7 @@ byId('transcript').addEventListener('input',event=>{
   refreshRemarks();
   if (text.trim()) remarks.set(id,text);
   else remarks.delete(id);
-  try { localStorage.setItem(remarksKey,JSON.stringify(Object.fromEntries(remarks))); } catch {}
+  try { localStorage.setItem(remarksKey,JSON.stringify(Object.fromEntries(remarks))); studyProgress.changed(); } catch {}
 });
 document.addEventListener('click',event=>{
   if (event.target.closest('[data-save-backup]')) saveBackup();

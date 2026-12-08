@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Drive backup · Exam Desk</title>
+<link rel="icon" href="icons/exam-desk-favicon.png">
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=drive-sync">
+<script defer src="study-backup.js?v=drive-sync"></script>
+<script defer src="drive-config.js"></script>
+<script defer src="drive-sync.js"></script>
+</head>
+<body>
+<header class="top home-top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
+  <strong>Exam Desk</strong>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span class="theme-symbol" aria-hidden="true"></span></button>
+</div></header>
+<main class="erm-syllabus" aria-labelledby="drive-title">
+  <header class="hero erm-hero"><div class="hero-content">
+    <h1 id="drive-title">Google Drive backup</h1>
+    <p>Back up this browser’s saved questions, checks, remarks, diagram stars, and ERM answers to the Google account you connect. Slides and papers stay on Exam Desk.</p>
+  </div></header>
+  <section class="panel erm-question" aria-labelledby="drive-controls-title">
+    <h2 id="drive-controls-title">Backup and restore</h2>
+    <p>Changes save on this device first. While connected, Exam Desk also backs them up to Drive automatically. Connect again if access expires.</p>
+    <div class="erm-actions">
+      <button class="secondary backup-button" id="drive-connect" type="button">Connect Google Drive</button>
+      <button class="secondary" id="drive-restore" type="button" disabled>Restore from Drive</button>
+      <button class="secondary" id="drive-disconnect" type="button" hidden>Disconnect</button>
+    </div>
+    <p class="backup-status" id="drive-status" role="status">Checking Drive backup availability…</p>
+    <div id="drive-preview" class="worked solution-body" hidden>
+      <h2>Restore preview</h2>
+      <label for="drive-file">Choose a Drive backup</label>
+      <select id="drive-file"></select>
+      <p>Restoring replaces the listed categories on this browser. Categories absent from the backup keep their local values.</p>
+      <ul id="drive-preview-counts"></ul>
+      <div class="erm-actions">
+        <button class="secondary backup-button" id="drive-apply" type="button" disabled>Apply backup</button>
+        <button class="secondary" id="drive-cancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

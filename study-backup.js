@@ -159,8 +159,7 @@ const studyProgress = (() => {
     return recovery;
   }
 
-  async function save(fallback = {}) {
-    await restore().catch(()=>{});
+  function snapshotLocal(fallback = {}) {
     const snapshot = {version:1};
     for (const [field,key] of fields) {
       let value;
@@ -168,8 +167,17 @@ const studyProgress = (() => {
       const data = valid(field,value) ? value : fallback[field];
       if (valid(field,data)) snapshot[field] = data;
     }
-    await studyBackup.save(snapshot);
+    return snapshot;
   }
 
-  return {restore,save};
+  async function save(fallback = {}) {
+    await restore().catch(()=>{});
+    await studyBackup.save(snapshotLocal(fallback));
+  }
+
+  function changed() {
+    window.dispatchEvent(new Event('exam-desk-progress'));
+  }
+
+  return {restore,save,snapshotLocal,changed};
 })();

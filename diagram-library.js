@@ -164,6 +164,7 @@
     else stars.add(id);
     try {
       localStorage.setItem(starKey,JSON.stringify([...stars]));
+      studyProgress.changed();
     } catch {
       backupStatus.textContent = 'Browser storage is unavailable. Stars are available until you leave this page.';
     }

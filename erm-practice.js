@@ -47,6 +47,7 @@
         const answers = readAnswers();
         answers[id] = input.value;
         localStorage.setItem(key,JSON.stringify(answers));
+        studyProgress.changed();
         editor.saved = input.value;
         status.textContent = 'Answer saved on this device.';
       } catch {
