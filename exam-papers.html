@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Search, filter and preview Cognitive Computing past-paper questions.">
+<title>Cognitive Computing Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=subject-home">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="data.js?v=aux-mobile"></script>
+<script defer src="solutions.js?v=aux-mobile"></script>
+<script defer src="traces.js?v=aux-mobile"></script>
+<script defer src="study-backup.js?v=study-viewer"></script>
+<script defer src="lecture-catalog.js"></script>
+<script defer src="lecture-links.js?v=slide-links"></script>
+<script defer src="app.js?v=study-viewer"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to questions</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""></a>
+  <strong class="site-name">Exam Desk</strong>
+  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing" aria-current="true">UCS 420</a><a href="erm.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI">UCS 421</a></nav>
+  <button id="review" class="review" type="button" aria-pressed="false">☆ Saved <span id="saved-count">0</span></button>
+  <nav class="site-tabs" aria-label="Study sections"><a href="exam-papers.html" aria-current="page">Exam papers</a><a href="lectures.html">Lectures</a><a href="diagrams.html">Diagram Index</a><a href="syllabus.html">Syllabus</a></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+</div></header>
+<main class="layout">
+  <aside class="sidebar paper-picker" aria-label="Paper selector">
+    <h2 id="paper-picker-title">Question papers</h2>
+    <select id="paper-picker" class="mobile-only" aria-labelledby="paper-picker-title"></select>
+    <nav id="papers" aria-label="Available papers"></nav>
+  </aside>
+  <section id="workspace" tabindex="-1" aria-labelledby="paper-title">
+    <header class="hero">
+      <div class="hero-content"><div class="hero-meta"><span id="paper-code"></span><span id="paper-date"></span></div><h1 id="paper-title"></h1><p id="paper-rule"></p></div>
+      <button class="preview-button" id="preview" type="button">▤ &nbsp; Preview paper</button>
+    </header>
+    <dl class="stats">
+      <div><dt>Exam maximum</dt><dd id="max-marks"></dd></div>
+      <div><dt>Indexed entries</dt><dd id="entries"></dd></div>
+      <div><dt>Marks across all listed entries</dt><dd id="listed-marks"></dd></div>
+      <div class="progress-stat"><dt>Practice progress</dt><dd id="progress" aria-live="polite"></dd></div>
+    </dl>
+    <section class="panel" aria-labelledby="table-title">
+      <div class="panel-title">
+        <div><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div>
+        <div class="panel-actions">
+          <button id="weights-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="weights">Topic weightage</button>
+          <button id="save-backup" type="button" class="secondary backup-button" data-save-backup>Save data locally</button>
+        </div>
+      </div>
+      <p class="backup-status page-backup-status" role="status" data-backup-status></p>
+      <div id="weights" class="weights" hidden></div>
+      <div class="filters">
+        <label class="search"><span>Search questions</span><input type="search" id="search" placeholder="e.g. TF-IDF, AC-3, Q2A"></label>
+        <label><span>Topic</span><select id="topic"></select></label>
+        <label><span>Marks</span><select id="marks"></select></label>
+        <label><span>Progress</span><select id="completion"><option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option></select></label>
+        <button id="reset" class="secondary reset" type="button">Reset</button>
+      </div>
+      <label class="mobile-sort mobile-only" for="mobile-sort">Sort questions
+        <select id="mobile-sort">
+          <option value="number:1">Paper order</option>
+          <option value="number:-1">Reverse question order</option>
+          <option value="marks:-1">Marks, highest first</option>
+          <option value="marks:1">Marks, lowest first</option>
+          <option value="topics:1">Topic, A to Z</option>
+          <option value="topics:-1">Topic, Z to A</option>
+          <option value="subtopic:1">Subtopic, A to Z</option>
+          <option value="subtopic:-1">Subtopic, Z to A</option>
+        </select>
+      </label>
+      <div class="results-line"><span id="results" role="status" aria-live="polite"></span><span id="mode"></span></div>
+      <div class="table-scroll" role="region" aria-label="Question table" tabindex="0">
+        <table class="question-table" role="table">
+          <thead><tr><th scope="col" data-key="number"><button type="button">Question <span aria-hidden="true"></span></button></th><th scope="col" data-key="topics"><button type="button">Topic <span aria-hidden="true"></span></button></th><th scope="col" data-key="subtopic"><button type="button">Subtopic &amp; question <span aria-hidden="true"></span></button></th><th scope="col" data-key="marks"><button type="button">Marks <span aria-hidden="true"></span></button></th><th scope="col" class="done-heading">Done</th><th scope="col"><span class="sr">Save</span></th></tr></thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="site-notes">
+      <p class="footnote">Your progress and bookmarks are saved in this browser.</p>
+      <p class="footnote">Weightage uses the printed marks and each paper’s exam maximum. Some subparts share a printed mark allocation.</p>
+    </footer>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <header class="viewer-head">
+    <div class="viewer-head-line"><div><h2 id="viewer-title"></h2><p id="viewer-meta"></p></div><button class="secondary" id="close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <nav class="viewer-switch mobile-only" aria-label="Paper viewer sections">
+      <button type="button" class="secondary" id="pane-question" aria-controls="viewer-text" aria-pressed="true">Question and answer</button>
+      <button type="button" class="secondary" id="pane-scan" aria-controls="viewer-scan" aria-pressed="false">Original paper</button>
+    </nav>
+  </header>
+  <div class="viewer-body" id="viewer-body">
+    <section class="viewer-text" id="viewer-text" aria-label="Readable question details">
+      <label for="jump">Jump to question</label><select id="jump"></select>
+      <div id="transcript"></div>
+    </section>
+    <section class="viewer-scan" id="viewer-scan" aria-label="Original paper scan">
+      <div class="viewer-tools">
+        <button id="prev" class="secondary" type="button">Previous</button><span id="page-status" role="status"></span><button id="next" class="secondary" type="button">Next</button>
+        <label class="zoom">Zoom <select id="zoom"><option value="100">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+        <a id="pdf" class="secondary" download>PDF</a>
+      </div>
+      <div class="scan-scroll" id="scan-scroll" tabindex="0" role="region" aria-label="Scrollable paper page"><img id="scan" alt=""></div>
+    </section>
+  </div>
+</dialog>
+</body></html>
