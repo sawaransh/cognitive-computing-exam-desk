@@ -805,9 +805,7 @@ summary::marker { color: var(--primary); }
   .top-inner { grid-template-columns: auto minmax(0,1fr) auto auto; row-gap: 2px; }
   .theme-toggle { grid-area: 1 / 3; width: 44px; height: 44px; }
   .top-inner:not(:has(.review)) .theme-toggle { grid-area: 1 / 4; }
-  .top-inner:has(.review) .review { grid-area: 1 / 1; padding-inline: 8px; }
-  .top-inner:has(.review) .logo { grid-area: 1 / 2; }
-  .top-inner:has(.review) .subject-switch { grid-area: 1 / 3; }
+  .top-inner:has(.review) .review { grid-area: 1 / 3; padding-inline: 8px; }
   .top-inner:has(.review) .theme-toggle { grid-area: 1 / 4; }
   .site-tabs { grid-area: 2 / 1 / 3 / -1; }
 }
@@ -1223,10 +1221,15 @@ body:has(.diagram-library) { overflow-anchor: none; }
 .erm-units a + a { margin-left: 10px; }
 @media (max-width: 930px) {
   .top-inner > .site-name { display: none; }
+  .top-inner { column-gap: 8px; }
+  .site-tabs a { padding-inline: 7px; }
 }
 @media (max-width: 740px) {
   .subject-switch { grid-area: 1 / 2; }
-  .subject-switch a { min-height: 36px; padding-inline: 6px; }
+  .subject-switch a { min-height: 36px; padding-inline: 4px; font-size: .75rem; }
+  .top-inner:has(.review) { column-gap: 5px; }
+  .top-inner:has(.review) .review { padding-inline: 5px; font-size: .78rem; }
+  .top-inner:has(.review) .review span { margin-left: 2px; min-width: 0; }
   .erm-syllabus { padding: 12px 10px 26px; }
   .erm-layout .sidebar nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .erm-layout .sidebar .paper-tab { padding: 6px 8px; font-size: .8rem; }
@@ -1296,7 +1299,9 @@ body:has(.diagram-library) { overflow-anchor: none; }
   background: var(--surface);
   color: var(--ink);
 }
-.slide-panel.is-expanded { position: fixed; inset: 0; z-index: 4; height: 100dvh; }
+/* The expanded panel works even when an embedded browser blocks native fullscreen. */
+.slide-panel.is-expanded { position: fixed; inset: 0; z-index: 4; height: 100dvh; margin: 0; }
+.slide-panel.is-expanded .slides-viewport { padding-block: 8px; }
 .slide-view-expanded { overflow: hidden; }
 .slide-panel:is(:fullscreen,.is-expanded) .slide-tools { flex: none; }
 .slide-panel:is(:fullscreen,.is-expanded) .slides-viewport { flex: 1; min-height: 0; max-height: none; }

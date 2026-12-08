@@ -23,6 +23,8 @@ let thumbnailDeck;
 let activeThumbnail;
 let preloaded;
 let expanded = false;
+let previousScroll = 0;
+let nativeFullscreenStarted = false;
 let visits = {last:null, slides:{}};
 
 try {
@@ -145,6 +147,8 @@ function syncFullscreen() {
 }
 
 function setExpanded(value) {
+  if (expanded === value) return;
+  if (value) previousScroll = window.scrollY;
   expanded = value;
   panel.classList.toggle('is-expanded',value);
   document.body.classList.toggle('slide-view-expanded',value);
@@ -152,22 +156,35 @@ function setExpanded(value) {
     element.inert = value;
   }
   syncFullscreen();
+  if (!value) window.scrollTo({top:previousScroll,behavior:'instant'});
   fullscreen.focus({preventScroll:true});
 }
 
-async function toggleFullscreen() {
-  if (expanded) {
-    setExpanded(false);
-    return;
-  }
+function onFullscreenChange() {
   if (document.fullscreenElement === panel) {
-    await document.exitFullscreen();
+    nativeFullscreenStarted = true;
+    if (!expanded) document.exitFullscreen().catch(()=>{});
+  } else if (nativeFullscreenStarted) {
+    nativeFullscreenStarted = false;
+    setExpanded(false);
+    syncFullscreen();
+  }
+}
+
+function exitSlideFullscreen() {
+  setExpanded(false);
+  if (document.fullscreenElement === panel) document.exitFullscreen().catch(()=>{});
+}
+
+function toggleFullscreen() {
+  if (inFullscreen()) {
+    exitSlideFullscreen();
     return;
   }
-  try {
-    await panel.requestFullscreen();
-  } catch {
-    setExpanded(true);
+  // Expand synchronously so embedded apps and restricted browsers always show the result.
+  setExpanded(true);
+  if (document.fullscreenEnabled && panel.requestFullscreen) {
+    panel.requestFullscreen().catch(()=>{});
   }
 }
 
@@ -293,9 +310,9 @@ byId('lecture-search').addEventListener('input',event=>{
 browseDecks.addEventListener('click',()=>setSlideSidebar(false));
 browseSlides.addEventListener('click',()=>setSlideSidebar(true));
 fullscreen.addEventListener('click',toggleFullscreen);
-document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('fullscreenchange',onFullscreenChange);
 document.addEventListener('keydown',event=>{
-  if (event.key === 'Escape' && expanded) setExpanded(false);
+  if (event.key === 'Escape' && expanded && document.fullscreenElement !== panel && !event.defaultPrevented) exitSlideFullscreen();
   if (!inFullscreen() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target.closest('input, select, [role="combobox"], [role="listbox"]')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
