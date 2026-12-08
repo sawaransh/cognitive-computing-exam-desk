@@ -367,7 +367,12 @@ function chooseQuestion(question) {
       <button type="button" class="secondary backup-button" data-save-backup ${savingBackup ? 'disabled' : ''}>Save data locally</button>
       <p class="backup-status" role="status" data-backup-status></p>
     </details>
-    ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">Worked answer prepared for practice</p>
+    ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">${question.modelPage ? `<a href="model-solutions/dec${question.paper.id.slice(-2)}.pdf#page=${question.modelPage}" target="_blank" rel="noopener">Model solution PDF · ${question.modelPage === question.modelEnd ? 'page '+question.modelPage : 'pages '+question.modelPage+'–'+question.modelEnd} ↗</a>` : 'Worked answer prepared for practice'}</p>
+      <nav class="answer-nav" aria-label="Solution sections">
+        ${traceFactory ? '<button class="secondary" data-reader-target=".trace">Step-through simulation ↓</button>' : ''}
+        <button class="secondary" data-reader-target="#reader-references">Lecture references ↓</button>
+      </nav>
+      <article class="exam-answer">${solution}</article>
       ${traceFactory ? `<section class="trace" aria-label="Algorithm simulation">
         <div class="trace-heading"><h4>Step-through simulation</h4><span class="trace-title"></span></div>
         <label hidden>Algorithm or run <select class="trace-mode"></select></label>
@@ -375,11 +380,26 @@ function chooseQuestion(question) {
         <div class="trace-controls"><button type="button" class="secondary trace-prev">Previous step</button><button type="button" class="secondary trace-next">Next step</button><span class="trace-count" role="status"></span></div>
         <div class="trace-content" aria-live="polite"></div>
       </section>` : ''}
-      ${solution}</div></details>` : ''}
-    ${renderLectureLinks(question)}
+      <button class="secondary" data-reader-collapse>Hide solution</button></div></details>` : ''}
+    <div id="reader-references">${renderLectureLinks(question)}</div>
     ${question.data ? `<p class="given">${escapeHtml(question.data)}</p>` : ''}
   ` : `<h3>Paper overview</h3><p>${escapeHtml(viewer.paper.rule)}</p><p>Select a question for a readable prompt, any transcribed data and lecture references.</p>`;
   showQuestionRemark();
+  const transcript = byId('transcript');
+  const jumpTo = element => {
+    element.tabIndex = -1;
+    element.focus({preventScroll:true});
+    element.scrollIntoView({block:'start'});
+  };
+  transcript.querySelectorAll('[data-reader-target]').forEach(button => {
+    button.onclick = () => jumpTo(transcript.querySelector(button.dataset.readerTarget));
+  });
+  const collapse = transcript.querySelector('[data-reader-collapse]');
+  if (collapse) collapse.onclick = () => {
+    const details = collapse.closest('details');
+    details.open = false;
+    details.querySelector('summary').focus();
+  };
   if (traceFactory) {
     const details = document.querySelector('#transcript .worked');
     details.addEventListener('toggle', () => {

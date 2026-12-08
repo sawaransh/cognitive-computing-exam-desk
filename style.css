@@ -1675,3 +1675,21 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
   #paper-selection-toggle[aria-expanded=false] + #papers {display:none}
   #paper-selection-toggle[aria-expanded=true] + #papers {margin-top:.5rem}
 }
+
+/* Expand the answer across the paper viewer and keep the scan one tab away. */
+#viewer:has(.worked[open]) .viewer-body { display: block; }
+#viewer:has(.worked[open]) .viewer-text { max-height: none; overflow: visible; }
+#viewer:has(.worked[open]) .viewer-switch { display: flex; gap: .5rem; margin-top: .5rem; }
+#viewer:has(.worked[open]) .viewer-switch [aria-pressed=true] { background: var(--primary-container); color: var(--on-primary-container); }
+#viewer:has(.worked[open]) [data-pane=question] .viewer-scan,
+#viewer:has(.worked[open]) [data-pane=scan] .viewer-text { display: none; }
+#viewer .worked[open] .solution-body { padding: clamp(12px, 3vw, 32px); overflow: visible; }
+#viewer .exam-answer p, #viewer .exam-answer li { max-width: 82ch; font-size: 1rem; line-height: 1.65; }
+#viewer .exam-answer table { width: 100%; font-size: .93rem; }
+#viewer .exam-answer td, #viewer .exam-answer th { padding: .55rem .65rem; }
+.answer-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 1rem; }
+.model-figure { margin: 1rem 0; }
+.model-figure img { display: block; max-width: 100%; height: auto; background: white; border-radius: 8px; }
+.model-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .85rem; }
+.model-note { padding: .8rem 1rem; background: var(--surface-high); border-radius: 10px; }
+#viewer .trace, #reader-references { scroll-margin-top: 8rem; }

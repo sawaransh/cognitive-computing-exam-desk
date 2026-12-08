@@ -105,7 +105,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.23
+    "scanStart": 0.23,
+    "modelPage": 1,
+    "modelEnd": 2
   },
   {
     "number": "1(a)B",
@@ -151,7 +153,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.36
+    "scanStart": 0.36,
+    "modelPage": 2,
+    "modelEnd": 3
   },
   {
     "number": "1(b)A",
@@ -209,7 +213,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.47
+    "scanStart": 0.47,
+    "modelPage": 4,
+    "modelEnd": 5
   },
   {
     "number": "1(b)B",
@@ -235,9 +241,11 @@ const caoEntries = [
         80
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Feature</th><th>RISC</th><th>CISC</th></tr></thead><tbody><tr><td>Instruction set</td><td>Small, simple operations</td><td>Larger set, including compound operations</td></tr><tr><td>Encoding and decoding</td><td>Typically fixed-width, easier to decode</td><td>Often variable-length, more complex decoding</td></tr><tr><td>Memory operands</td><td>Load/store move data, arithmetic uses registers</td><td>Arithmetic instructions can also access memory</td></tr><tr><td>Execution</td><td>Regular stages facilitate pipelining</td><td>Complex instructions may take multiple cycles</td></tr></tbody></table></div><p>For example, RISC-V uses a load followed by a register add to add a memory operand. An x86 ADD can name a memory operand directly.</p>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Feature</th><th>RISC</th><th>CISC</th></tr></thead><tbody><tr><td>Instruction set</td><td>Small, simple operations</td><td>Larger set, including compound operations</td></tr><tr><td>Encoding and decoding</td><td>Typically fixed-width, easier to decode</td><td>Often variable-length, more complex decoding</td></tr><tr><td>Memory operands</td><td>Load/store move data, arithmetic uses registers</td><td>Arithmetic instructions can also access memory</td></tr><tr><td>Execution</td><td>Regular stages facilitate pipelining</td><td>Complex instructions may take multiple cycles</td></tr></tbody></table></div><p>For example, RISC-V uses a load followed by a register add to add a memory operand. An x86 ADD can name a memory operand directly.</p><p><strong>Instruction example.</strong> A load/store machine uses <code>LW R1, 0(R2)</code> followed by <code>ADD R3, R1, R4</code>. A CISC instruction such as <code>ADD EAX, [RBX]</code> can read memory and add in one instruction.</p>",
     "runs": [],
-    "scanStart": 0.56
+    "scanStart": 0.56,
+    "modelPage": 5,
+    "modelEnd": 6
   },
   {
     "number": "2(a)A",
@@ -255,10 +263,27 @@ const caoEntries = [
         18
       ]
     ],
-    "answer": "<ol><li><strong>Weight hits.</strong> 0.95 × 1 = 0.95 cycles.</li><li><strong>Weight misses.</strong> 0.05 × 105 = 5.25 cycles. The stated miss latency already includes the lookup.</li><li><strong>Average.</strong> 0.95 + 5.25 = 6.20 cycles per data access.</li></ol>",
+    "answer": "<p><strong>Model answer: 6.25 cycles per access.</strong> The key uses AMAT = hit time + miss rate × additional miss penalty.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Quantity</th><th scope=\"col\">Working</th></tr></thead><tbody><tr><td>Hit time</td><td>Each lookup costs 1 cycle.</td></tr><tr><td>Miss rate</td><td>1 − 0.95 = 0.05.</td></tr><tr><td>Model AMAT</td><td>1 + 0.05 × 105 = 6.25 cycles per access.</td></tr></tbody></table></div><p class=\"model-note\"><strong>Reading the key.</strong> The question describes 105 cycles as the total latency on a miss. Under that wording, weighting the two complete paths gives 0.95 × 1 + 0.05 × 105 = 6.20 cycles. The key uses 105 as an additional penalty in part A and as the total miss latency in part B.</p>",
     "runs": [
       [
-        "Worked calculation",
+        "Model calculation",
+        [
+          [
+            "Hit time",
+            "Each lookup costs 1 cycle."
+          ],
+          [
+            "Miss rate",
+            "1 − 0.95 = 0.05."
+          ],
+          [
+            "Model AMAT",
+            "1 + 0.05 × 105 = 6.25 cycles per access."
+          ]
+        ]
+      ],
+      [
+        "Total-latency interpretation",
         [
           [
             "Weight hits",
@@ -275,7 +300,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.63
+    "scanStart": 0.63,
+    "modelPage": 6,
+    "modelEnd": 7
   },
   {
     "number": "2(a)B",
@@ -317,7 +344,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.72
+    "scanStart": 0.72,
+    "modelPage": 7,
+    "modelEnd": 7
   },
   {
     "number": "2(b)A",
@@ -359,7 +388,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.06
+    "scanStart": 0.06,
+    "modelPage": 8,
+    "modelEnd": 8
   },
   {
     "number": "2(b)B",
@@ -401,7 +432,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.15
+    "scanStart": 0.15,
+    "modelPage": 8,
+    "modelEnd": 9
   },
   {
     "number": "3(a)A",
@@ -427,7 +460,7 @@ const caoEntries = [
         16
       ]
     ],
-    "answer": "<p>The CPU programs the controller with the starting memory address (AR), transfer length in words (word-count register) and direction in the control register, then issues GO. A ready peripheral requests service. The controller asserts BR/HOLD. After completing its current bus cycle the CPU grants BG/HLDA and releases its address, data and control bus drivers. DMA now drives the address and read/write controls.</p><p>For memory → device, put AR on the address bus, assert memory read, latch the word in the data buffer, and assert I/O write when the device is ready. Disassemble the word if the port is narrower. For device → memory, use I/O read and memory write. After each transfer advance AR by one word and decrement the count. At zero release BR, return bus ownership to the CPU and signal completion by interrupt. A narrow count register requires successive blocks.</p><p>Using the lecture convention, 70 MiB = 73,400,320 bytes. With w bytes per transfer initialize the total word count to 73,400,320/w for an integral number of words, dividing into controller-sized blocks as needed.</p><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/15.webp\" alt=\"DMA output of a 70 MB file — original lecture illustration, slide 15\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\" target=\"_blank\" rel=\"noopener\">Open slide 15</a></figcaption></figure><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/14.webp\" alt=\"DMA output of a 70 MB file — original lecture illustration, slide 14\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\" target=\"_blank\" rel=\"noopener\">Open slide 14</a></figcaption></figure>",
+    "answer": "<p><strong>Direct memory access (DMA)</strong> moves the block between memory and the peripheral. The CPU sets up the transfer and receives its completion interrupt.</p><figure class=\"model-figure\"><a href=\"model-solutions/dma-bus.webp\" target=\"_blank\" rel=\"noopener\"><img src=\"model-solutions/dma-bus.webp\" alt=\"CPU bus handoff and DMA controller signal paths\" loading=\"lazy\"></a><figcaption>CPU bus handoff and DMA controller signal paths · Open full size</figcaption></figure><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Signal</th><th scope=\"col\">Direction</th><th scope=\"col\">Purpose</th></tr></thead><tbody><tr><td>DRQ / DACK</td><td>Device → DMA / DMA → device</td><td>Request service / acknowledge the device.</td></tr><tr><td>BR / BG</td><td>DMA → CPU / CPU → DMA</td><td>Request / grant bus ownership (HOLD / HLDA).</td></tr><tr><td>MEMR / MEMW</td><td>DMA → memory</td><td>Read / write the addressed memory location.</td></tr><tr><td>IOR / IOW</td><td>DMA → device</td><td>Read / write the peripheral port.</td></tr><tr><td>INT</td><td>DMA → CPU</td><td>Report completion.</td></tr></tbody></table></div><p>The CPU programs the controller with the starting memory address (AR), transfer length in words (word-count register) and direction in the control register, then issues GO. A ready peripheral requests service. The controller asserts BR/HOLD. After completing its current bus cycle the CPU grants BG/HLDA and releases its address, data and control bus drivers. DMA now drives the address and read/write controls.</p><p>For memory → device, put AR on the address bus, assert memory read, latch the word in the data buffer, and assert I/O write when the device is ready. Disassemble the word if the port is narrower. For device → memory, use I/O read and memory write. After each transfer advance AR by one word and decrement the count. At zero release BR, return bus ownership to the CPU and signal completion by interrupt. A narrow count register requires successive blocks.</p><p>Using the lecture convention, 70 MiB = 73,400,320 bytes. With w bytes per transfer initialize the total word count to 73,400,320/w for an integral number of words, dividing into controller-sized blocks as needed.</p><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/15.webp\" alt=\"DMA output of a 70 MB file — original lecture illustration, slide 15\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\" target=\"_blank\" rel=\"noopener\">Open slide 15</a></figcaption></figure><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/14.webp\" alt=\"DMA output of a 70 MB file — original lecture illustration, slide 14\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\" target=\"_blank\" rel=\"noopener\">Open slide 14</a></figcaption></figure>",
     "runs": [
       [
         "One DMA block",
@@ -459,7 +492,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.27
+    "scanStart": 0.27,
+    "modelPage": 9,
+    "modelEnd": 11
   },
   {
     "number": "3(a)B",
@@ -481,9 +516,11 @@ const caoEntries = [
         18
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Mode</th><th>Bus ownership and CPU wait</th><th>Timing and use</th></tr></thead><tbody><tr><td>Burst / block</td><td>Retains the bus for a block. CPU memory requests wait for the burst and long bursts can starve the CPU.</td><td>Contiguous transfers give high device throughput; bound burst length if CPU deadlines matter.</td></tr><tr><td>Cycle stealing</td><td>Grants one transfer at a time and returns the bus between grants.</td><td>Adds short delays to CPU accesses; suits a periodic stream with interleaved CPU work, provided the device rate fits available cycles.</td></tr></tbody></table></div>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Bus use</th><th scope=\"col\">CPU starvation</th><th scope=\"col\">CPU memory latency</th><th scope=\"col\">Real-time suitability in the key</th></tr></thead><tbody><tr><td>Burst</td><td>Keep the bus for the block.</td><td>Very high</td><td>High</td><td>Poor</td></tr><tr><td>Cycle stealing</td><td>Transfer one unit, then return the bus.</td><td>Low</td><td>Moderate</td><td>Good</td></tr><tr><td>Demand</td><td>Continue while DRQ is high. Release when it falls and resume on a new request.</td><td>Medium–high</td><td>Medium–high</td><td>Moderate</td></tr><tr><td>Transparent</td><td>Wait for bus cycles the CPU does not use.</td><td>None</td><td>Very low</td><td>Excellent for CPU response; peripheral timing depends on idle cycles.</td></tr></tbody></table></div>",
     "runs": [],
-    "scanStart": 0.36
+    "scanStart": 0.36,
+    "modelPage": 11,
+    "modelEnd": 11
   },
   {
     "number": "3(b)A",
@@ -505,9 +542,11 @@ const caoEntries = [
         12
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Aspect</th><th>Programmed I/O</th><th>Interrupt-driven I/O</th></tr></thead><tbody><tr><td>Readiness</td><td>CPU repeatedly reads a status flag</td><td>Device raises an interrupt request</td></tr><tr><td>CPU while waiting</td><td>Busy-waits in polling loop</td><td>Runs other instructions</td></tr><tr><td>Control flow</td><td>Normal polling loop branches when ready</td><td>CPU saves return state and enters a service routine</td></tr><tr><td>Transfer</td><td>Polling code moves each data item</td><td>Interrupt service routine moves each data item</td></tr><tr><td>Overhead</td><td>A status test on every poll</td><td>Interrupt entry, service and return per event</td></tr><tr><td>Suitable use</td><td>Simple, predictable or immediately ready device</td><td>Sporadic events such as keyboard input</td></tr></tbody></table></div>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Aspect</th><th scope=\"col\">Programmed I/O</th><th scope=\"col\">Interrupt-driven I/O</th></tr></thead><tbody><tr><td>Readiness</td><td>CPU repeatedly polls the status register.</td><td>The device signals readiness.</td></tr><tr><td>While waiting</td><td>CPU spends cycles in the polling loop.</td><td>CPU can execute other work.</td></tr><tr><td>Hardware</td><td>A status register suffices for polling.</td><td>Requires an interrupt request and handling hardware.</td></tr><tr><td>Complexity and cost</td><td>Simpler control and generally lower cost.</td><td>Additional hardware and service routines add complexity.</td></tr><tr><td>Priority</td><td>Software determines polling order.</td><td>Interrupt priorities can select between pending requests.</td></tr><tr><td>Locating the handler</td><td>Polling code branches to the transfer routine.</td><td>A vectored implementation uses an interrupt vector table.</td></tr></tbody></table></div>",
     "runs": [],
-    "scanStart": 0.46
+    "scanStart": 0.46,
+    "modelPage": 11,
+    "modelEnd": 12
   },
   {
     "number": "3(b)B",
@@ -549,7 +588,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.49
+    "scanStart": 0.49,
+    "modelPage": 12,
+    "modelEnd": 12
   },
   {
     "number": "4(a)A",
@@ -607,7 +648,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.56
+    "scanStart": 0.56,
+    "modelPage": 13,
+    "modelEnd": 13
   },
   {
     "number": "4(a)B",
@@ -629,7 +672,7 @@ const caoEntries = [
         86
       ]
     ],
-    "answer": "<p>Order the five minterm variables as T0,T1,T2,T3,T4 with T0 most significant. Active cases have indices 16,8,4,2,1 and idle has index 0. Multi-active patterns are outside the specification.</p><ol><li><strong>M2.</strong> High on T4 and idle: Σm(1,0) = T4 ∨ idle on valid inputs.</li><li><strong>M1.</strong> High on T2 and T3: Σm(4,2) = T2 ∨ T3.</li><li><strong>M0.</strong> High on T1, T3 and idle: Σm(8,2,0) = T1 ∨ T3 ∨ idle.</li><li><strong>LD5.</strong> Σm(16,8,4,2,1) = T0 ∨ T1 ∨ T2 ∨ T3 ∨ T4. Generate idle = ¬LD5.</li></ol>",
+    "answer": "<p>Order the five minterm variables as T0,T1,T2,T3,T4 with T0 most significant. Active cases have indices 16,8,4,2,1 and idle has index 0. Multi-active patterns are outside the specification.</p><ol><li><strong>M2.</strong> High on T4 and idle: Σm(1,0) = T4 ∨ idle on valid inputs.</li><li><strong>M1.</strong> High on T2 and T3: Σm(4,2) = T2 ∨ T3.</li><li><strong>M0.</strong> High on T1, T3 and idle: Σm(8,2,0) = T1 ∨ T3 ∨ idle.</li><li><strong>LD5.</strong> Σm(16,8,4,2,1) = T0 ∨ T1 ∨ T2 ∨ T3 ∨ T4. Generate idle = ¬LD5.</li></ol><p class=\"model-note\"><strong>Reading the key.</strong> The printed M0 = T1 + T3 gives 0 in the idle row. Including idle in M0 reproduces the key’s select code 101. LD5 is low during idle, so R5 holds its value.</p>",
     "runs": [
       [
         "Worked calculation",
@@ -653,7 +696,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.75
+    "scanStart": 0.75,
+    "modelPage": 13,
+    "modelEnd": 13
   },
   {
     "number": "4(b)",
@@ -675,9 +720,11 @@ const caoEntries = [
         5
       ]
     ],
-    "answer": "<p>Wire the following 16-bit paths. The upper four rows of MUX-A use S1S0 = 00,01,10,11 to select R0,R1,R2,R3 respectively. The select encoder implements the equations in Q4(a).</p><pre class=\"cao-wiring\">R0 ────────────────────── I0 ┐\nR1 ────────────────────── I1 │\nR2,R3 → adder[15:0] ───── I2 │\nR4,R1 → bitwise AND ───── I3 ├─ 6:1 MUX → D[15:0] of R5\nR0…R3 → 4:1 MUX(S1,S0) ── I4 │       ↑ M2 M1 M0\nzero / idle ───────────── I5 ┘       │\nT0…T4 → select encoder ──────────────┘\nT0…T4 → OR → LD5                    clock → R5</pre><p>On the active clock edge R5 captures the selected word only if LD5 = 1. An idle cycle selects I5 and holds R5. Drop the carry-out from the 16-bit sum.</p><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-register-transfer&amp;slide=87\"><img loading=\"lazy\" src=\"lectures/cao-register-transfer/87.webp\" alt=\"Complete R5 datapath — original lecture illustration, slide 87\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-register-transfer&amp;slide=87\" target=\"_blank\" rel=\"noopener\">Open slide 87</a></figcaption></figure>",
+    "answer": "<p>Wire the following 16-bit paths. The upper four rows of MUX-A use S1S0 = 00,01,10,11 to select R0,R1,R2,R3 respectively. The select encoder implements the equations in Q4(a).</p><figure class=\"model-figure\"><a href=\"model-solutions/register-path.svg\" target=\"_blank\" rel=\"noopener\"><img src=\"model-solutions/register-path.svg\" alt=\"Six 16-bit input paths, the select encoder and the load enable for R5\" loading=\"lazy\"></a><figcaption>Six 16-bit input paths, the select encoder and the load enable for R5 · Open full size</figcaption></figure><p>On the active clock edge R5 captures the selected word only if LD5 = 1. An idle cycle selects I5 and holds R5. Drop the carry-out from the 16-bit sum.</p><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-register-transfer&amp;slide=87\"><img loading=\"lazy\" src=\"lectures/cao-register-transfer/87.webp\" alt=\"Complete R5 datapath — original lecture illustration, slide 87\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-register-transfer&amp;slide=87\" target=\"_blank\" rel=\"noopener\">Open slide 87</a></figcaption></figure>",
     "runs": [],
-    "scanStart": 0.79
+    "scanStart": 0.79,
+    "modelPage": 13,
+    "modelEnd": 14
   },
   {
     "number": "1A",
@@ -688,7 +735,7 @@ const caoEntries = [
       "Addressing modes"
     ],
     "subtopic": "Effective addresses and accumulator loads",
-    "prompt": "A two-word load starts at 345, its address field is 350, R1 = 538, BR = 250, and data memory follows M[x] = x + 401. Find EA and AC in immediate, register-indirect, auto-decrement, indirect-relative and base-register modes.",
+    "prompt": "A two-word load starts at 345, its address field is 350, R1 = 538, BR = 250, and data memory follows M[x] = x + 401. Find the effective address and accumulator value for each mode. The model key lists immediate, register indirect, auto-decrement, indirect, relative and base-register addressing.",
     "links": [
       [
         "cao-addressing",
@@ -711,35 +758,41 @@ const caoEntries = [
         20
       ]
     ],
-    "answer": "<p>After fetching both words PC = 347. Treat addresses as word addresses and each mode as an independent experiment. For indirect relative, first form the PC-relative pointer address, then dereference it. Immediate uses the instruction literal itself.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Mode</th><th>Effective address / operation</th><th>AC after load</th></tr></thead><tbody><tr><td>Immediate</td><td>Literal in instruction</td><td>350</td></tr><tr><td>Register indirect</td><td>538</td><td>939</td></tr><tr><td>Auto-decrement</td><td>R1 ← 538 − 1 = 537</td><td>938</td></tr><tr><td>Indirect relative</td><td>M[347 + 350] = 1098</td><td>M[1098] = 1499</td></tr><tr><td>Base register</td><td>250 + 350 = 600</td><td>1001</td></tr></tbody></table></div>",
+    "answer": "<p>The two-word instruction occupies 345 and 346, so the next PC is 347. Each row starts with the given registers. For the data addresses in the question, M[x] = x + 401.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Address calculation</th><th scope=\"col\">AC after load</th></tr></thead><tbody><tr><td>Immediate</td><td>346 contains the literal</td><td>350</td></tr><tr><td>Register indirect</td><td>R1 = 538</td><td>M[538] = 939</td></tr><tr><td>Auto-decrement</td><td>R1 − 1 = 537</td><td>M[537] = 938</td></tr><tr><td>Indirect</td><td>M[350] = 751</td><td>M[751] = 1152</td></tr><tr><td>Relative</td><td>347 + 350 = 697</td><td>M[697] = 1098</td></tr><tr><td>Base register</td><td>250 + 350 = 600</td><td>M[600] = 1001</td></tr></tbody></table></div><p class=\"model-note\"><strong>Reading the key.</strong> The paper prints “indirect relative”. The six-row marking table treats indirect and relative as separate modes. The immediate value is embedded in the instruction at 346.</p>",
     "runs": [
       [
         "Address calculations",
         [
           [
             "Immediate",
-            "Effective address / operation = Literal in instruction · AC after load = 350"
+            "346 contains the literal. AC ← 350."
           ],
           [
             "Register indirect",
-            "Effective address / operation = 538 · AC after load = 939"
+            "R1 = 538. AC ← M[538] = 939."
           ],
           [
             "Auto-decrement",
-            "Effective address / operation = R1 ← 538 − 1 = 537 · AC after load = 938"
+            "R1 − 1 = 537. AC ← M[537] = 938."
           ],
           [
-            "Indirect relative",
-            "Effective address / operation = M[347 + 350] = 1098 · AC after load = M[1098] = 1499"
+            "Indirect",
+            "M[350] = 751. AC ← M[751] = 1152."
+          ],
+          [
+            "Relative",
+            "347 + 350 = 697. AC ← M[697] = 1098."
           ],
           [
             "Base register",
-            "Effective address / operation = 250 + 350 = 600 · AC after load = 1001"
+            "250 + 350 = 600. AC ← M[600] = 1001."
           ]
         ]
       ]
     ],
-    "scanStart": 0.28
+    "scanStart": 0.28,
+    "modelPage": 1,
+    "modelEnd": 2
   },
   {
     "number": "1B",
@@ -761,9 +814,11 @@ const caoEntries = [
         7
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Feature</th><th>RISC</th><th>CISC</th></tr></thead><tbody><tr><td>Instruction set</td><td>Small, simple operations</td><td>Larger set, including compound operations</td></tr><tr><td>Encoding and decoding</td><td>Typically fixed-width, easier to decode</td><td>Often variable-length, more complex decoding</td></tr><tr><td>Memory operands</td><td>Load/store move data, arithmetic uses registers</td><td>Arithmetic instructions can also access memory</td></tr><tr><td>Execution</td><td>Regular stages facilitate pipelining</td><td>Complex instructions may take multiple cycles</td></tr></tbody></table></div><p>For example, RISC-V uses a load followed by a register add to add a memory operand. An x86 ADD can name a memory operand directly.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Aspect</th><th>Memory-mapped</th><th>Isolated / I/O-mapped</th></tr></thead><tbody><tr><td>Address space</td><td>Device registers share memory address space</td><td>Separate I/O address space</td></tr><tr><td>Instructions</td><td>Ordinary memory access instructions</td><td>Special I/O instructions such as IN/OUT</td></tr><tr><td>Control signals</td><td>Memory read/write</td><td>Distinct I/O read/write controls</td></tr><tr><td>Address capacity</td><td>Device addresses occupy part of the memory map</td><td>Same numeric port and memory address may coexist</td></tr></tbody></table></div>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Feature</th><th>RISC</th><th>CISC</th></tr></thead><tbody><tr><td>Instruction set</td><td>Small, simple operations</td><td>Larger set, including compound operations</td></tr><tr><td>Encoding and decoding</td><td>Typically fixed-width, easier to decode</td><td>Often variable-length, more complex decoding</td></tr><tr><td>Memory operands</td><td>Load/store move data, arithmetic uses registers</td><td>Arithmetic instructions can also access memory</td></tr><tr><td>Execution</td><td>Regular stages facilitate pipelining</td><td>Complex instructions may take multiple cycles</td></tr></tbody></table></div><p>For example, RISC-V uses a load followed by a register add to add a memory operand. An x86 ADD can name a memory operand directly.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Aspect</th><th>Memory-mapped</th><th>Isolated / I/O-mapped</th></tr></thead><tbody><tr><td>Address space</td><td>Device registers share memory address space</td><td>Separate I/O address space</td></tr><tr><td>Instructions</td><td>Ordinary memory access instructions</td><td>Special I/O instructions such as IN/OUT</td></tr><tr><td>Control signals</td><td>Memory read/write</td><td>Distinct I/O read/write controls</td></tr><tr><td>Address capacity</td><td>Device addresses occupy part of the memory map</td><td>Same numeric port and memory address may coexist</td></tr></tbody></table></div><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Other textbook contrasts</th><th scope=\"col\">Typical RISC design</th><th scope=\"col\">Typical CISC design</th></tr></thead><tbody><tr><td>Fetch and operands</td><td>Regular instruction length and operand count.</td><td>Fetch length and operand count can vary.</td></tr><tr><td>Control and compilation</td><td>Often hardwired control; compiler combines simpler operations.</td><td>Often microprogrammed control; single instructions can perform more work.</td></tr><tr><td>Program length and pipelining</td><td>May require more instructions; regular stages ease pipelining.</td><td>May require fewer instructions; variable execution times complicate pipelining.</td></tr></tbody></table></div><figure class=\"model-figure\"><a href=\"model-solutions/io-buses.webp\" target=\"_blank\" rel=\"noopener\"><img src=\"model-solutions/io-buses.webp\" alt=\"Isolated I/O and memory-mapped I/O bus arrangements\" loading=\"lazy\"></a><figcaption>Isolated I/O and memory-mapped I/O bus arrangements · Open full size</figcaption></figure>",
     "runs": [],
-    "scanStart": 0.58
+    "scanStart": 0.58,
+    "modelPage": 2,
+    "modelEnd": 3
   },
   {
     "number": "2A",
@@ -789,7 +844,7 @@ const caoEntries = [
         42
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Quantity</th><th>Working and result</th></tr></thead><tbody><tr><td>Sequential baseline</td><td>150 + 100 + 160 + 180 + 80 = 670 ps/item. 500 items take 335,000 ps.</td></tr><tr><td>Clock period</td><td>Stage plus its latch: 155,110,169,183,88 ps. Slowest = 183 ps.</td></tr><tr><td>Time and speedup</td><td>504 × 183 = 92,232 ps. 335,000/92,232 = 3.63×. Limiting speedup = 670/183 = 3.66×.</td></tr><tr><td>Throughput</td><td>Steady state: 1/(183 ps) = 5.46 billion items/s. Batch average: 500/(92,232 ps) = 5.42 billion/s.</td></tr><tr><td>Split stage</td><td>Assume the added latch is 3 ps, as for the original stage. The 113 and 73 ps stages are both below 169 ps. New period = 169 ps.</td></tr><tr><td>New speedup</td><td>505 × 169 = 85,345 ps. Speedup over sequential = 3.93× (limit 3.96×); over the original 500-item pipeline = 1.08×.</td></tr></tbody></table></div>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Quantity</th><th>Working and result</th></tr></thead><tbody><tr><td>Sequential baseline</td><td>150 + 100 + 160 + 180 + 80 = 670 ps/item. 500 items take 335,000 ps.</td></tr><tr><td>Clock period</td><td>Stage plus its latch: 155,110,169,183,88 ps. Slowest = 183 ps.</td></tr><tr><td>Time and speedup</td><td>504 × 183 = 92,232 ps. 335,000/92,232 = 3.63×. Limiting speedup = 670/183 = 3.66×.</td></tr><tr><td>Throughput</td><td>Steady state: 1/(183 ps) = 5.46 billion items/s. Batch average: 500/(92,232 ps) = 5.42 billion/s.</td></tr><tr><td>Split stage</td><td>Assume the added latch is 3 ps, as for the original stage. The 113 and 73 ps stages are both below 169 ps. New period = 169 ps.</td></tr><tr><td>New speedup</td><td>505 × 169 = 85,345 ps. Speedup over sequential = 3.93× (limit 3.96×); over the original 500-item pipeline = 1.08×.</td></tr></tbody></table></div><p class=\"model-note\"><strong>Reading the key.</strong> The handwritten result gives about 3.92× after splitting. Using the displayed times, 335,000 ÷ 85,345 rounds to 3.93×.</p>",
     "runs": [
       [
         "Timing calculation",
@@ -821,7 +876,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.65
+    "scanStart": 0.65,
+    "modelPage": 3,
+    "modelEnd": 4
   },
   {
     "number": "2B",
@@ -845,7 +902,9 @@ const caoEntries = [
     ],
     "answer": "<p>8,192 = 2¹³, so a word address needs 13 bits. Use the basic computer’s one-word instruction and 8-bit character ports.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Register</th><th>Bits</th><th>Function</th></tr></thead><tbody><tr><td>PC</td><td>13</td><td>Address of the next instruction; advanced during fetch.</td></tr><tr><td>AR</td><td>13</td><td>Address presented to memory for a read/write.</td></tr><tr><td>DR</td><td>32</td><td>Holds a word read from or to be written to memory.</td></tr><tr><td>TR</td><td>32</td><td>Temporary storage during a sequence of microoperations.</td></tr><tr><td>IR</td><td>32</td><td>Holds the fetched instruction for decoding.</td></tr><tr><td>AC</td><td>32</td><td>Working operand and result for ALU operations.</td></tr><tr><td>INPR</td><td>8</td><td>Receives one character from the input device.</td></tr><tr><td>OUTR</td><td>8</td><td>Holds a character destined for the output device.</td></tr></tbody></table></div><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-basic-organization&amp;slide=14\"><img loading=\"lazy\" src=\"lectures/cao-basic-organization/14.webp\" alt=\"Widths and functions of eight registers — original lecture illustration, slide 14\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-basic-organization&amp;slide=14\" target=\"_blank\" rel=\"noopener\">Open slide 14</a></figcaption></figure>",
     "runs": [],
-    "scanStart": 0.83
+    "scanStart": 0.83,
+    "modelPage": 5,
+    "modelEnd": 5
   },
   {
     "number": "3A",
@@ -867,7 +926,7 @@ const caoEntries = [
         43
       ]
     ],
-    "answer": "<p>Assume one non-overlapping PO unit, in-order issue and no same-cycle WB→OF register read. Repeated stage labels mark held instructions. MUL and DIV can read their inputs independently, but DIV waits for PO. ADD needs both products/results and SUB needs ADD.</p><h4>Without forwarding · 17 cycles</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Instruction</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th></tr></thead><tbody><tr><td>MUL</td><td>IF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>DIV</td><td>–</td><td>IF</td><td>OF</td><td>OF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>ADD</td><td>–</td><td>–</td><td>IF</td><td>IF</td><td>IF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SUB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>OF</td><td>OF</td><td>OF</td><td>PO</td><td>WB</td></tr></tbody></table></div><p>DIV writes in cycle 11; ADD can complete OF in 12. ADD writes in 14; SUB can complete OF in 15. If the register file permits read in the same cycle as WB, the count becomes 15.</p><h4>With forwarding · 13 cycles</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Instruction</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th></tr></thead><tbody><tr><td>MUL</td><td>IF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>DIV</td><td>–</td><td>IF</td><td>OF</td><td>OF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td></tr><tr><td>ADD</td><td>–</td><td>–</td><td>IF</td><td>IF</td><td>IF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>OF</td><td>PO</td><td>WB</td><td>–</td></tr><tr><td>SUB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>IF</td><td>OF</td><td>PO</td><td>WB</td></tr></tbody></table></div><p>DIV finishes PO in 10 and its result reaches ADD in OF before EX in 11. ADD then feeds SUB for EX in 12. SUB writes back in 13.</p>",
+    "answer": "<p><strong>15 cycles without forwarding; 13 cycles with PO → OF forwarding.</strong> IF fetches and decodes, OF reads operands, PO performs the operation, and WB writes the result. The shared PO unit executes MUL for three cycles and DIV for five. A dot marks a held instruction.</p><h4>Without forwarding · 15 cycles</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Instruction</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th><th scope=\"col\">12</th><th scope=\"col\">13</th><th scope=\"col\">14</th><th scope=\"col\">15</th></tr></thead><tbody><tr><td>MUL</td><td>IF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>DIV</td><td>–</td><td>IF</td><td>OF</td><td>·</td><td>·</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>ADD</td><td>–</td><td>–</td><td>IF</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>OF</td><td>PO</td><td>WB</td><td>–</td><td>–</td></tr><tr><td>SUB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>IF</td><td>·</td><td>OF</td><td>PO</td><td>WB</td></tr></tbody></table></div><p>ADD reads the DIV result when DIV writes back in cycle 11. SUB likewise reads the ADD result in cycle 13, then writes back in cycle 15. This schedule permits a write and subsequent register read in the same cycle.</p><h4>With forwarding · 13 cycles</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Instruction</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th><th scope=\"col\">12</th><th scope=\"col\">13</th></tr></thead><tbody><tr><td>MUL</td><td>IF</td><td>OF</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>DIV</td><td>–</td><td>IF</td><td>OF</td><td>·</td><td>·</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>PO</td><td>WB</td><td>–</td><td>–</td></tr><tr><td>ADD</td><td>–</td><td>–</td><td>IF</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>OF</td><td>PO</td><td>WB</td><td>–</td></tr><tr><td>SUB</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>IF</td><td>OF</td><td>PO</td><td>WB</td></tr></tbody></table></div><p>DIV finishes PO in cycle 10. ADD receives its operands in OF in that cycle and computes in 11. SUB receives the ADD result in 11 and writes back in 13.</p>",
     "runs": [
       [
         "Without forwarding",
@@ -886,31 +945,31 @@ const caoEntries = [
           ],
           [
             "Cycle 4",
-            "MUL: PO, DIV: OF, ADD: IF"
+            "MUL: PO, DIV: waiting, ADD: waiting"
           ],
           [
             "Cycle 5",
-            "MUL: PO, DIV: OF, ADD: IF"
+            "MUL: PO, DIV: waiting, ADD: waiting"
           ],
           [
             "Cycle 6",
-            "MUL: WB, DIV: PO, ADD: OF, SUB: IF"
+            "MUL: WB, DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 7",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 8",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 9",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 10",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 11",
@@ -918,26 +977,18 @@ const caoEntries = [
           ],
           [
             "Cycle 12",
-            "ADD: OF, SUB: IF"
+            "ADD: PO, SUB: waiting"
           ],
           [
             "Cycle 13",
-            "ADD: PO, SUB: OF"
-          ],
-          [
-            "Cycle 14",
             "ADD: WB, SUB: OF"
           ],
           [
-            "Cycle 15",
-            "SUB: OF"
-          ],
-          [
-            "Cycle 16",
+            "Cycle 14",
             "SUB: PO"
           ],
           [
-            "Cycle 17",
+            "Cycle 15",
             "SUB: WB"
           ]
         ]
@@ -959,27 +1010,27 @@ const caoEntries = [
           ],
           [
             "Cycle 4",
-            "MUL: PO, DIV: OF, ADD: IF"
+            "MUL: PO, DIV: waiting, ADD: waiting"
           ],
           [
             "Cycle 5",
-            "MUL: PO, DIV: OF, ADD: IF"
+            "MUL: PO, DIV: waiting, ADD: waiting"
           ],
           [
             "Cycle 6",
-            "MUL: WB, DIV: PO, ADD: OF, SUB: IF"
+            "MUL: WB, DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 7",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 8",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 9",
-            "DIV: PO, ADD: OF, SUB: IF"
+            "DIV: PO, ADD: waiting"
           ],
           [
             "Cycle 10",
@@ -1000,7 +1051,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.06
+    "scanStart": 0.06,
+    "modelPage": 5,
+    "modelEnd": 6
   },
   {
     "number": "3B",
@@ -1034,9 +1087,11 @@ const caoEntries = [
         38
       ]
     ],
-    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Hazard</th><th>Why it occurs and example</th><th>Remedy</th></tr></thead><tbody><tr><td>Structural</td><td>Two stages need the same hardware, e.g. instruction fetch and a load share one memory port.</td><td>Serialize conflicting accesses or give them separate ports/resources.</td></tr><tr><td>Data</td><td>ADD writes R1 and the next SUB reads it (RAW). Writing before an older instruction has read its operand (WAR), or reversing two writes to the same register (WAW), also matters in machines that reorder operations.</td><td>Forward available results; interlock and stall until a missing value is ready. Schedule independent work in the gap. Preserve read/write order for name dependencies.</td></tr><tr><td>Control</td><td>A branch changes the next PC while younger instructions have already been fetched.</td><td>Stall until resolved or predict and flush the wrong path. Earlier resolution reduces the penalty.</td></tr></tbody></table></div><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-pipelining&amp;slide=33\"><img loading=\"lazy\" src=\"lectures/cao-pipelining/33.webp\" alt=\"Pipeline hazards and prevention — original lecture illustration, slide 33\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-pipelining&amp;slide=33\" target=\"_blank\" rel=\"noopener\">Open slide 33</a></figcaption></figure>",
+    "answer": "<div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Hazard</th><th>Why it occurs and example</th><th>Remedy</th></tr></thead><tbody><tr><td>Structural</td><td>Two stages need the same hardware, e.g. instruction fetch and a load share one memory port.</td><td>Serialize conflicting accesses or give them separate ports/resources.</td></tr><tr><td>Data</td><td>ADD writes R1 and the next SUB reads it (RAW). Writing before an older instruction has read its operand (WAR), or reversing two writes to the same register (WAW), also matters in machines that reorder operations.</td><td>Forward available results; interlock and stall until a missing value is ready. Schedule independent work in the gap. Preserve read/write order for name dependencies.</td></tr><tr><td>Control</td><td>A branch changes the next PC while younger instructions have already been fetched.</td><td>Stall until resolved or predict and flush the wrong path. Earlier resolution reduces the penalty.</td></tr></tbody></table></div><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-pipelining&amp;slide=33\"><img loading=\"lazy\" src=\"lectures/cao-pipelining/33.webp\" alt=\"Pipeline hazards and prevention — original lecture illustration, slide 33\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-pipelining&amp;slide=33\" target=\"_blank\" rel=\"noopener\">Open slide 33</a></figcaption></figure><h4>How to recognize the three data dependencies</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Type</th><th scope=\"col\">Instruction order</th><th scope=\"col\">What must be preserved</th></tr></thead><tbody><tr><td>RAW</td><td>ADD R1,R2,R3 then SUB R4,R1,R5</td><td>SUB needs the new R1. Forward it or insert a bubble.</td></tr><tr><td>WAR</td><td>ADD R3,R1,R2 then SUB R1,R4,R5</td><td>ADD must read the old R1 before SUB overwrites it.</td></tr><tr><td>WAW</td><td>ADD R1,R2,R3 then SUB R1,R4,R5</td><td>The younger SUB must leave its value in R1.</td></tr></tbody></table></div><p>For a branch, a static predictor follows a fixed rule. A dynamic predictor uses past outcomes, and a branch target buffer caches target addresses. A wrong prediction requires flushing younger instructions. On an architecture with a branch delay slot, the compiler can fill it with an independent instruction or a NOP.</p>",
     "runs": [],
-    "scanStart": 0.33
+    "scanStart": 0.33,
+    "modelPage": 6,
+    "modelEnd": 9
   },
   {
     "number": "4A",
@@ -1078,7 +1133,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.41
+    "scanStart": 0.41,
+    "modelPage": 9,
+    "modelEnd": 9
   },
   {
     "number": "4B.i",
@@ -1120,7 +1177,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.54
+    "scanStart": 0.54,
+    "modelPage": 9,
+    "modelEnd": 10
   },
   {
     "number": "4B.ii",
@@ -1162,7 +1221,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.64
+    "scanStart": 0.64,
+    "modelPage": 10,
+    "modelEnd": 10
   },
   {
     "number": "5A",
@@ -1192,7 +1253,7 @@ const caoEntries = [
         18
       ]
     ],
-    "answer": "<p>The CPU programs the controller with the starting memory address (AR), transfer length in words (word-count register) and direction in the control register, then issues GO. A ready peripheral requests service. The controller asserts BR/HOLD. After completing its current bus cycle the CPU grants BG/HLDA and releases its address, data and control bus drivers. DMA now drives the address and read/write controls.</p><p>For memory → device, put AR on the address bus, assert memory read, latch the word in the data buffer, and assert I/O write when the device is ready. Disassemble the word if the port is narrower. For device → memory, use I/O read and memory write. After each transfer advance AR by one word and decrement the count. At zero release BR, return bus ownership to the CPU and signal completion by interrupt. A narrow count register requires successive blocks.</p><p>50 × 2²⁰ = 52,428,800 bytes. With w-byte transfers the total count is 52,428,800/w. The block size per command depends on the count-register width.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th>Mode</th><th>Bus ownership and CPU wait</th><th>Timing and use</th></tr></thead><tbody><tr><td>Burst / block</td><td>Retains the bus for a block. CPU memory requests wait for the burst and long bursts can starve the CPU.</td><td>Contiguous transfers give high device throughput; bound burst length if CPU deadlines matter.</td></tr><tr><td>Cycle stealing</td><td>Grants one transfer at a time and returns the bus between grants.</td><td>Adds short delays to CPU accesses; suits a periodic stream with interleaved CPU work, provided the device rate fits available cycles.</td></tr></tbody></table></div><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/15.webp\" alt=\"DMA transfer of a 50 MB file — original lecture illustration, slide 15\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\" target=\"_blank\" rel=\"noopener\">Open slide 15</a></figcaption></figure><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/14.webp\" alt=\"DMA transfer of a 50 MB file — original lecture illustration, slide 14\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\" target=\"_blank\" rel=\"noopener\">Open slide 14</a></figcaption></figure>",
+    "answer": "<figure class=\"model-figure\"><a href=\"model-solutions/dma-registers.webp\" target=\"_blank\" rel=\"noopener\"><img src=\"model-solutions/dma-registers.webp\" alt=\"DMA controller buffers, internal bus, registers and handshake pins\" loading=\"lazy\"></a><figcaption>DMA controller buffers, internal bus, registers and handshake pins · Open full size</figcaption></figure><p>With BG = 0 the CPU programs the controller. DS selects the chip, RS selects a register, and RD/WR control the read or write. With BG = 1 the DMA controller becomes bus master. Its address buffer drives the address bus and its data buffer connects the internal and external buses.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Signal</th><th scope=\"col\">Direction</th><th scope=\"col\">Purpose</th></tr></thead><tbody><tr><td>DRQ / DACK</td><td>Device → DMA / DMA → device</td><td>Request service / acknowledge the device.</td></tr><tr><td>BR / BG</td><td>DMA → CPU / CPU → DMA</td><td>Request / grant bus ownership (HOLD / HLDA).</td></tr><tr><td>MEMR / MEMW</td><td>DMA → memory</td><td>Read / write the addressed memory location.</td></tr><tr><td>IOR / IOW</td><td>DMA → device</td><td>Read / write the peripheral port.</td></tr><tr><td>INT</td><td>DMA → CPU</td><td>Report completion.</td></tr></tbody></table></div><p>The CPU programs the controller with the starting memory address (AR), transfer length in words (word-count register) and direction in the control register, then issues GO. A ready peripheral requests service. The controller asserts BR/HOLD. After completing its current bus cycle the CPU grants BG/HLDA and releases its address, data and control bus drivers. DMA now drives the address and read/write controls.</p><p>For memory → device, put AR on the address bus, assert memory read, latch the word in the data buffer, and assert I/O write when the device is ready. Disassemble the word if the port is narrower. For device → memory, use I/O read and memory write. After each transfer advance AR by one word and decrement the count. At zero release BR, return bus ownership to the CPU and signal completion by interrupt. A narrow count register requires successive blocks.</p><p>50 × 2²⁰ = 52,428,800 bytes. With w-byte transfers the total count is 52,428,800/w. The block size per command depends on the count-register width.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Bus use</th><th scope=\"col\">CPU starvation</th><th scope=\"col\">CPU memory latency</th><th scope=\"col\">Real-time suitability in the key</th></tr></thead><tbody><tr><td>Burst</td><td>Keep the bus for the block.</td><td>Very high</td><td>High</td><td>Poor</td></tr><tr><td>Cycle stealing</td><td>Transfer one unit, then return the bus.</td><td>Low</td><td>Moderate</td><td>Good</td></tr><tr><td>Demand</td><td>Continue while DRQ is high. Release when it falls and resume on a new request.</td><td>Medium–high</td><td>Medium–high</td><td>Moderate</td></tr><tr><td>Transparent</td><td>Wait for bus cycles the CPU does not use.</td><td>None</td><td>Very low</td><td>Excellent for CPU response; peripheral timing depends on idle cycles.</td></tr></tbody></table></div><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/15.webp\" alt=\"DMA transfer of a 50 MB file — original lecture illustration, slide 15\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=15\" target=\"_blank\" rel=\"noopener\">Open slide 15</a></figcaption></figure><figure class=\"cao-slide\"><a target=\"_blank\" rel=\"noopener\" href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\"><img loading=\"lazy\" src=\"lectures/cao-io-dma/14.webp\" alt=\"DMA transfer of a 50 MB file — original lecture illustration, slide 14\"></a><figcaption>Original lecture illustration · <a href=\"cao-lectures.html?deck=cao-io-dma&amp;slide=14\" target=\"_blank\" rel=\"noopener\">Open slide 14</a></figcaption></figure>",
     "runs": [
       [
         "One DMA block",
@@ -1224,7 +1285,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.74
+    "scanStart": 0.74,
+    "modelPage": 10,
+    "modelEnd": 11
   },
   {
     "number": "5B",
@@ -1266,7 +1329,9 @@ const caoEntries = [
         ]
       ]
     ],
-    "scanStart": 0.84
+    "scanStart": 0.84,
+    "modelPage": 12,
+    "modelEnd": 12
   },
   {
     "number": "1A",
