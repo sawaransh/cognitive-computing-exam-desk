@@ -45,7 +45,8 @@
 
   function loadIndex(code) {
     if (!indexes.has(code)) {
-      const pending = fetch(`search-index/${code}.json?v=ds-c2c-solutions`).then(response=>{
+      const version = code === 'uml501' ? 'uml501-cleanup' : 'ds-c2c-solutions';
+      const pending = fetch(`search-index/${code}.json?v=${version}`).then(response=>{
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json();
       }).then(entries=>entries.map(([type,title,meta,href,body])=>({

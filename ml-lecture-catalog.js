@@ -124,8 +124,8 @@ const lectureCatalog = [
   {
     "id": "ml-04-06",
     "number": "06",
-    "title": "Naive Bayes Classification",
-    "filename": "06 - Naive Bayes Classification.pdf",
+    "title": "Naïve Bayes Classification",
+    "filename": "06 - Naïve Bayes Classification.pdf",
     "count": 21,
     "group": "04 - Classification",
     "pageMode": true
@@ -201,8 +201,8 @@ const lectureCatalog = [
   {
     "id": "ml-06-01",
     "number": "01",
-    "title": "Association Rules - Support, Confidence, Lift and Naive Search",
-    "filename": "01 - Association Rules - Support, Confidence, Lift and Naive Search.pdf",
+    "title": "Association Rule Mining - Support, Confidence, Lift and Naïve Algorithm",
+    "filename": "01 - Association Rule Mining - Support, Confidence, Lift and Naïve Algorithm.pdf",
     "count": 25,
     "group": "06 - Association Rule Learning",
     "pageMode": true
