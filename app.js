@@ -1,11 +1,24 @@
 const byId = id => document.getElementById(id);
 const pageParams = new URLSearchParams(location.search);
 const openSaved = pageParams.get('view') === 'saved';
-const isCao = document.body.dataset.finderSubject === 'ucs510';
+const course = document.body.dataset.finderSubject || 'ucs420';
+const isCao = course === 'ucs510';
+const courseRoutes = {
+  ucs420:{papers:'exam-papers.html',lectures:'lectures.html',label:'Cognitive Computing'},
+  ucs510:{papers:'cao-exam-papers.html',lectures:'cao-lectures.html',label:'UCS 510'},
+  ucs548:{papers:'ds-exam-papers.html',lectures:'ds-lectures.html',label:'UCS 548',storage:'ds'},
+  utd004:{papers:'c2c-exam-papers.html',lectures:'c2c-lectures.html',label:'UTD 004',storage:'c2c'}
+};
+function questionCourse(id) {
+  if (id.startsWith('cao-')) return 'ucs510';
+  if (id.startsWith('ds-')) return 'ucs548';
+  if (id.startsWith('c2c-')) return 'utd004';
+  return 'ucs420';
+}
 const state = { topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };
 const {saved:savedKey,done:doneKey,remarks:remarksKey,ermSaved:ermSavedKey,ermDone:ermDoneKey} = studyDataKeys;
-const paperKey = isCao ? 'cao-exam-desk.paper.v1' : 'cognitive-exam-desk.paper.v1';
+const paperKey = courseRoutes[course].storage ? courseRoutes[course].storage+'-exam-desk.paper.v1' : isCao ? 'cao-exam-desk.paper.v1' : 'cognitive-exam-desk.paper.v1';
 
 const selectionKey = paperKey.replace('.paper.v1','.papers.v2');
 const paperIds = papers.map(p => p.id);
@@ -113,7 +126,7 @@ const filters = ['search','topic','completion'];
 const lectureDecks = new Map(lectureCatalog.map(deck=>[deck.id,deck]));
 const lectureViewerPath = window.examAssets
   ? 'https://sawaransh.github.io/exam-desk/lectures.html'
-  : isCao ? 'cao-lectures.html' : 'lectures.html';
+  : courseRoutes[course].lectures;
 
 function showProgress() {
   const rows = paperRows();
@@ -163,7 +176,7 @@ function showPaper() {
     Math.min(...totals) === Math.max(...totals) ? totals[0]+' per paper' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
-  byId('explorer-help').textContent = 'Open a question for the original page, worked solution and linked lecture slides.';
+  byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question for the original page, worked solution and linked lecture slides.' : 'Open a question to see the prompt and original scan, including figures, tables and answer options.';
   showProgress();
   byId('paper-selection-toggle').textContent = `Choose papers · ${chosen.length} of ${papers.length}`;
   for (const input of byId('papers').querySelectorAll('input')) {
@@ -225,7 +238,7 @@ function showRows() {
   const scoped = paperRows();
   const terms = normalize(joinedHyphens(state.query)).split(' ').filter(Boolean);
   const matched = scoped.filter(q => {
-    const aliases = isCao ? [] : [[N,'NLP'],[C,'CSP'],[M,'ML']].filter(([topic]) => q.topics.includes(topic)).map(([,alias]) => alias);
+    const aliases = course !== 'ucs420' ? [] : [[N,'NLP'],[C,'CSP'],[M,'ML']].filter(([topic]) => q.topics.includes(topic)).map(([,alias]) => alias);
     const source = [questionLabel(q),'Q '+q.number,q.paper.code,q.paper.name,...q.topics,...aliases,q.subtopic,q.prompt,q.data,...q.refs].join(' ');
     const content = normalize(source + ' ' + joinedHyphens(source));
     return (!state.savedOnly || saved.has(q.id))
@@ -255,7 +268,7 @@ function showRows() {
     row.querySelector('.erm-saved-done').hidden = !ermDone.has(id);
     if (!row.hidden) savedErmCount += 1;
   }
-  const otherIds = [...saved].filter(id => isCao !== id.startsWith('cao-'));
+  const otherIds = [...saved].filter(id => questionCourse(id) !== course);
   let crossList = byId('other-subject-saved');
   if (!crossList) {
     crossList = document.createElement('ul');
@@ -266,8 +279,8 @@ function showRows() {
   if (state.savedOnly) for (const id of otherIds) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = (isCao ? 'exam-papers.html' : 'cao-exam-papers.html')+'?'+new URLSearchParams({question:id});
-    link.textContent = (isCao ? 'Cognitive Computing' : 'UCS510')+' · '+id;
+    link.href = courseRoutes[questionCourse(id)].papers+'?'+new URLSearchParams({question:id});
+    link.textContent = courseRoutes[questionCourse(id)].label+' · '+id;
     item.append(link);
     crossList.append(item);
   }
@@ -333,6 +346,7 @@ function openViewer(paper, question=null) {
 function renderLectureLinks(question) {
   const references = questionLectureSlides[question.id];
   if (!references?.length) {
+    if (!question.refs.length) return '';
     return `<h4>Lecture references</h4><ul>${question.refs.map(ref=>`<li>${escapeHtml(ref)}</li>`).join('')}</ul>`;
   }
   const items = references.map(reference=>{
@@ -360,6 +374,11 @@ function chooseQuestion(question) {
     <p><strong>${question.marks} marks · ${percent(question.marks,question.paper.max)} of exam · ${pageLabel(question)}</strong></p>
     <label class="viewer-done"><input type="checkbox" class="done-box" id="viewer-done" ${done.has(question.id) ? 'checked' : ''}> Mark as done</label>
     <p>${escapeHtml(question.prompt)}</p>
+    ${question.contextPage || question.lastPage > question.page ? `<p class="answer-nav">
+      <button class="secondary mobile-only" type="button" data-paper-page="${question.page}">Question scan</button>
+      ${question.contextPage ? `<button class="secondary" type="button" data-paper-page="${question.contextPage}">See source material · page ${question.contextPage}</button>` : ''}
+      ${question.lastPage > question.page ? `<button class="secondary" type="button" data-paper-page="${question.lastPage}">Continue on page ${question.lastPage}</button>` : ''}
+    </p>` : ''}
     <details class="question-remarks"${remarks.has(question.id) ? ' open' : ''}>
       <summary>Your remarks</summary>
       <label for="question-remark" class="sr">Remarks for ${questionLabel(question)}</label>
@@ -386,6 +405,13 @@ function chooseQuestion(question) {
   ` : `<h3>Paper overview</h3><p>${escapeHtml(viewer.paper.rule)}</p><p>Select a question for a readable prompt, any transcribed data and lecture references.</p>`;
   showQuestionRemark();
   const transcript = byId('transcript');
+  transcript.querySelectorAll('[data-paper-page]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      showViewerPane('scan');
+      showPage(Number(button.dataset.paperPage));
+      byId('scan-scroll').focus({preventScroll:true});
+    });
+  });
   const jumpTo = element => {
     element.tabIndex = -1;
     element.focus({preventScroll:true});
