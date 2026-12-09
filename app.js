@@ -176,7 +176,7 @@ function showPaper() {
     Math.min(...totals) === Math.max(...totals) ? totals[0]+' per paper' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
-  byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question for the original page, worked solution and linked lecture slides.' : 'Open a question to see the prompt and original scan, including figures, tables and answer options.';
+  byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question to view the original scan, reveal the worked answer and see any related slides.' : 'Open a question to see the prompt and original scan, including figures, tables and answer options.';
   showProgress();
   byId('paper-selection-toggle').textContent = `Choose papers · ${chosen.length} of ${papers.length}`;
   for (const input of byId('papers').querySelectorAll('input')) {
@@ -360,7 +360,7 @@ function renderLectureLinks(question) {
     </a></li>`;
   });
   return `<section class="question-slide-links" aria-labelledby="question-slide-title">
-    <h4 id="question-slide-title">Lecture slides</h4><ul>${items.join('')}</ul>
+    <h4 id="question-slide-title">${course === 'utd004' ? 'Related lecture examples' : 'Lecture slides'}</h4><ul>${items.join('')}</ul>
   </section>`;
 }
 
@@ -389,7 +389,7 @@ function chooseQuestion(question) {
     ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">${question.modelPage ? `<a href="model-solutions/dec${question.paper.id.slice(-2)}.pdf#page=${question.modelPage}" target="_blank" rel="noopener">Model solution PDF · ${question.modelPage === question.modelEnd ? 'page '+question.modelPage : 'pages '+question.modelPage+'–'+question.modelEnd} ↗</a>` : 'Worked answer prepared for practice'}</p>
       <nav class="answer-nav" aria-label="Solution sections">
         ${traceFactory ? '<button class="secondary" data-reader-target=".trace">Step-through simulation ↓</button>' : ''}
-        <button class="secondary" data-reader-target="#reader-references">Lecture references ↓</button>
+        ${questionLectureSlides[question.id]?.length || question.refs.length ? '<button class="secondary" data-reader-target="#reader-references">Lecture references ↓</button>' : ''}
       </nav>
       <article class="exam-answer">${solution}</article>
       ${traceFactory ? `<section class="trace" aria-label="Algorithm simulation">

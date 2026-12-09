@@ -60,7 +60,7 @@ for (const course of courses) {
     const questions = runInNewContext(read(course.catalog) + '\n' + read(course.papers) + '\nquestions');
     for (const q of questions) index.push(['questions',q.subtopic,
       `${q.paper.code} · ${q.paper.name} · Q${q.number}`,
-      course.paperPage+'?'+new URLSearchParams({question:q.id}),collapse([q.prompt,...q.topics].join(' '))]);
+      course.paperPage+'?'+new URLSearchParams({question:q.id}),collapse([q.prompt,...q.topics,plain(q.answer || '')].join(' '))]);
   }
   if (course.code === 'ucs421') {
     for (let n=1; n<=7; n++) {

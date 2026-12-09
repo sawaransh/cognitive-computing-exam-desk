@@ -1706,3 +1706,15 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 .slide-tools [aria-controls="slides-viewport"][aria-pressed=true] { background:var(--primary-container); color:var(--on-primary-container); }
 .lecture-group.rmd-group { margin-block-start:1rem; padding-inline-start:.55rem; border-inline-start:3px solid var(--primary); }
 .rmd-source { margin-block:.8rem; }
+
+.exam-answer pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .85rem 1rem;
+  border: 1px solid var(--study-outline);
+  border-radius: 10px;
+  background: var(--surface-high);
+  color: var(--ink);
+  font-size: .86rem;
+  line-height: 1.55;
+}
