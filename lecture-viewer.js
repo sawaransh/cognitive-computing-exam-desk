@@ -79,8 +79,77 @@ function slideAsset(deck,slide) {
   return `${deck.id}/${slide}.webp`;
 }
 
+const scrollButton = document.createElement('button');
+scrollButton.type = 'button';
+scrollButton.className = 'secondary';
+scrollButton.textContent = 'Scroll slides';
+scrollButton.setAttribute('aria-controls','slides-viewport');
+byId('slide-fullscreen').before(scrollButton);
+const pages = document.createElement('div');
+pages.className = 'reader-pages';
+scroller.append(pages);
+let continuous = false;
+let renderedDeck;
+let scrollFrame;
+try { continuous = localStorage.getItem('exam-desk.continuous-slides') === 'true'; } catch {}
+
+function setReadingMode() {
+  panel.classList.toggle('continuous-reader',continuous);
+  scrollButton.setAttribute('aria-pressed',String(continuous));
+  pages.hidden = !continuous;
+  if (continuous && renderedDeck !== position.deck) {
+    renderedDeck = position.deck;
+    const fragment = document.createDocumentFragment();
+    for (let n=1; n<=renderedDeck.count; n++) {
+      const figure = document.createElement('figure');
+      const label = document.createElement('figcaption');
+      label.textContent = pageLabel(renderedDeck) + ' ' + n;
+      const img = document.createElement('img');
+      img.alt = label.textContent + ' · ' + renderedDeck.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const asset = slideAsset(renderedDeck,n);
+      img.srcset = 'slide-previews/screen/'+asset+' 840w, lectures/'+asset+' 1600w';
+      img.sizes = normalSizes;
+      img.src = 'lectures/'+asset;
+      figure.append(label,img);
+      fragment.append(figure);
+    }
+    pages.replaceChildren(fragment);
+  }
+}
+
+function scrollToPage() {
+  const figure = pages.children[position.slide-1];
+  if (figure) scroller.scrollTop = figure.offsetTop - pages.offsetTop;
+}
+
+scrollButton.addEventListener('click',()=>{
+  continuous = !continuous;
+  try { localStorage.setItem('exam-desk.continuous-slides',String(continuous)); } catch {}
+  setReadingMode();
+  showSlide(position.slide);
+});
+
+scroller.addEventListener('scroll',()=>{
+  if (!continuous || scrollFrame) return;
+  scrollFrame = requestAnimationFrame(()=>{
+    scrollFrame = 0;
+    if (!continuous || !pages.children.length) return;
+    const threshold = scroller.scrollTop + pages.offsetTop + Math.min(60,scroller.clientHeight/4);
+    let n = 1;
+    for (const item of pages.children) {
+      if (item.offsetTop > threshold) break;
+      n++;
+    }
+    const current = scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop < 2 ? pages.children.length : Math.max(1,n-1);
+    if (current !== position.slide) showSlide(current,true,true);
+  });
+});
+
 function showZoom() {
   const value = byId('slide-zoom').value;
+  pages.style.width = value === 'fit' ? '100%' : value+'%';
   image.style.width = value === 'fit' ? '' : value + '%';
   image.classList.toggle('is-zoomed',value !== 'fit');
   image.sizes = value === 'fit' && !inFullscreen() ? normalSizes : '1600px';
@@ -243,7 +312,7 @@ async function showText() {
   }
 }
 
-function showSlide(slide, updateAddress=true) {
+function showSlide(slide, updateAddress=true, fromScroll=false) {
   if (!validSlide(slide,position.deck)) return;
   position.slide = slide;
   const {deck} = position;
@@ -254,7 +323,10 @@ function showSlide(slide, updateAddress=true) {
   jump.value = slide;
   const pdf = isErm ? `erm-assets/${encodeURIComponent(deck.filename)}` : `lecture-pdfs/${deck.id}.pdf`;
   sourcePdf.href = `${pdf}#page=${slide}`;
-  loadImage();
+  if (continuous) {
+    byId('slide-error').hidden = true;
+    if (!fromScroll) scrollToPage();
+  } else loadImage();
   if (!thumbnails.hidden) {
     showThumbnails();
     markThumbnail();
@@ -267,7 +339,11 @@ function showSlide(slide, updateAddress=true) {
 function showDeck(deck, slide, fromClick=false) {
   position.deck = deck;
   const original = byId('lecture-original');
-  if (original) original.href = 'lecture-originals/' + deck.id + '.pptx';
+  if (original) {
+    original.hidden = !deck.filename.endsWith('.pptx');
+    if (!original.hidden) original.href = 'lecture-originals/' + deck.id + '.pptx';
+  }
+  setReadingMode();
   const resource = pageLabel(deck);
   const unit = resource.toLowerCase();
   panel.classList.toggle('is-portrait', Boolean(deck.portrait));
@@ -313,6 +389,7 @@ for (const deck of lectureCatalog) {
   if (deck.group && !deckGroups.has(deck.group)) {
     const section = document.createElement('section');
     section.className = 'lecture-group';
+    if (deck.group.startsWith('RMD Notes')) section.classList.add('rmd-group');
     const heading = document.createElement('h3');
     heading.textContent = deck.group;
     const options = document.createElement('optgroup');
@@ -410,4 +487,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!isCao && subject !== 'c2c' && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!isCao && subject !== 'c2c' && subject !== 'ds' && !matchMedia('(max-width: 900px)').matches);

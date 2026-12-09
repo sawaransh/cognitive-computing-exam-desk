@@ -17,10 +17,11 @@
   const backupStatus = byId('diagram-backup-status');
   const isErm = document.body.dataset.subject === 'erm';
   const isCao = document.body.dataset.subject === 'cao';
-  const starField = isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
+  const isC2c = document.body.dataset.subject === 'c2c';
+  const starField = isC2c ? 'c2cDiagramStars' : isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
   const starKey = studyDataKeys[starField];
-  const layoutKey = isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
-  const lecturePage = isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
+  const layoutKey = isC2c ? 'exam-desk.c2c-diagram-layout.v1' : isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
+  const lecturePage = isC2c ? 'c2c-lectures.html' : isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
   const deckLabel = isCao || isErm ? 'Unit' : 'Lecture';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
   const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
@@ -53,7 +54,7 @@
   }
 
   function slideLabel(diagram) {
-    return `${deckLabel} ${diagram.lecture.number}${isCao ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
+    return `${deckLabel} ${diagram.lecture.number}${isCao || isC2c ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
   }
 
   function prepareStar(star,diagram) {
@@ -126,7 +127,7 @@
       searchable.get(diagram.id).includes(query)
     );
     const pinned = visible.filter(diagram=>stars.has(diagram.id));
-    if (isCao) {
+    if (isCao || isC2c) {
       const allPins = diagrams.filter(d=>stars.has(d.id));
       byId('cao-pin-count').textContent = allPins.length;
       const pinList = byId('cao-pins').querySelector('ul');
@@ -144,7 +145,7 @@
         pinList.append(hint);
       }
     }
-    const ordered = isCao ? visible : pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
+    const ordered = isCao || isC2c ? visible : pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
     byId('diagram-count').textContent = `${visible.length} of ${diagrams.length} entries${pinned.length ? ` · ${pinned.length} starred` : ''}`;
     reset.hidden = !search.value && !lectureFilter.value && !typeFilter.value && !starredOnly;
     empty.hidden = visible.length > 0;
