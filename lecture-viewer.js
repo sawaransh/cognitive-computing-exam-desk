@@ -266,6 +266,8 @@ function showSlide(slide, updateAddress=true) {
 
 function showDeck(deck, slide, fromClick=false) {
   position.deck = deck;
+  const original = byId('lecture-original');
+  if (original) original.href = 'lecture-originals/' + deck.id + '.pptx';
   const resource = pageLabel(deck);
   const unit = resource.toLowerCase();
   panel.classList.toggle('is-portrait', Boolean(deck.portrait));
@@ -408,4 +410,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!isCao && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!isCao && subject !== 'c2c' && !matchMedia('(max-width: 900px)').matches);

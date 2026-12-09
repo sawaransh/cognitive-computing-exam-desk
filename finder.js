@@ -1,5 +1,5 @@
 (() => {
-  const subjects = {ucs420:'UCS 420',ucs421:'UCS 421',ucs510:'UCS 510'};
+  const subjects = {ucs420:'UCS 420',ucs421:'UCS 421',ucs510:'UCS 510',utd004:'UTD 004 · C2C'};
   const kinds = {slides:'Slides',questions:'Questions',diagrams:'Diagrams',syllabus:'Syllabus'};
   const indexes = new Map();
   const dialog = document.createElement('dialog');
@@ -14,7 +14,7 @@
       <label class="finder-query">Find a term or topic
         <input type="search" id="finder-query" placeholder="e.g. cache mapping, SHAP, or AC-3" autocomplete="off">
       </label>
-      <label>Subject <select id="finder-subject"><option value="">All subjects</option><option value="ucs420">UCS 420</option><option value="ucs421">UCS 421</option><option value="ucs510">UCS 510</option></select></label>
+      <label>Subject <select id="finder-subject"><option value="">All subjects</option><option value="ucs420">UCS 420</option><option value="ucs421">UCS 421</option><option value="ucs510">UCS 510</option><option value="utd004">UTD 004 · C2C</option></select></label>
       <label>Content <select id="finder-kind"><option value="">All content</option><option value="slides">Slides and pages</option><option value="questions">Questions</option><option value="diagrams">Diagrams</option><option value="syllabus">Syllabus</option></select></label>
     </div>
     <p class="finder-status" role="status"></p>
