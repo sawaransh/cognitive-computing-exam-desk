@@ -487,4 +487,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!isCao && subject !== 'c2c' && subject !== 'ds' && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!isCao && subject !== 'c2c' && subject !== 'ds' && subject !== 'ml' && !matchMedia('(max-width: 900px)').matches);
