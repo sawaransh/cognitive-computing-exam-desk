@@ -1944,3 +1944,16 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 @media (min-width: 741px) and (max-width: 1050px) {
   .top-inner:has(#review) .subject-prefix { display: none; }
 }
+
+.ml-solution-figure { margin: 1rem 0; }
+.ml-solution-figure svg {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-high);
+  color: var(--ink);
+}
+.ml-solution-figure figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
+.ml-boundary { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-dasharray: 5 3; }
