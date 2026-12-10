@@ -17,13 +17,14 @@
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=cao-diagrams"></script>
 <script defer src="finder.js?v=ds-c2c-papers"></script>
+<link rel="stylesheet" href="c2c-formulas.css">
 </head>
 <body class="lecture-page" data-finder-subject="utd004" data-subject="c2c">
 <a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
   <nav class="subject-switch" aria-label="Subjects"><a href="lectures.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing"><span class="subject-prefix">UCS </span>420</a><a href="erm-lectures.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI"><span class="subject-prefix">UCS </span>421</a><a href="cao-lectures.html" aria-label="UCS 510 · Computer Architecture and Organization" title="Computer Architecture and Organization"><span class="subject-prefix">UCS </span>510</a><a href="c2c-lectures.html" aria-label="UTD 004 · C2C" title="C2C" aria-current="true"><span class="subject-prefix">UTD </span>004</a><a href="ds-lectures.html" title="Data Science" aria-label="UCS 548 · Data Science"><span class="subject-prefix">UCS </span>548</a><a href="ml-lectures.html" title="Machine Learning" aria-label="UML 501 · Machine Learning"><span class="subject-prefix">UML </span>501</a></nav>
-  <nav class="site-tabs" aria-label="Study sections"><a href="c2c-exam-papers.html">Exam Papers</a><a href="c2c-lectures.html" aria-current="page">Lectures</a><a href="c2c-diagrams.html">Diagram Index</a><a href="c2c-syllabus.html">Syllabus</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
+  <nav class="site-tabs c2c-study-tabs" aria-label="Study sections"><a href="c2c-exam-papers.html">Exam Papers</a><a href="c2c-lectures.html" aria-current="page">Lectures</a><a href="c2c-diagrams.html">Diagram Index</a><a href="c2c-syllabus.html">Syllabus</a><a href="c2c-formulas.html">Formulas</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
   <div class="header-tools">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
     <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
@@ -421,6 +422,396 @@
       </table>
     </div>
     <p class="footnote">Beta leads on the current ratio, but Alpha leads on the quick ratio. Read the two ratios together to see the effect of Beta’s larger inventory.</p>
+  </details>
+  </div>
+</dialog>
+<dialog class="lecture-formulas" id="market-capitalisation-formulas" data-formula-deck="c2c-market-capitalisation" aria-labelledby="market-capitalisation-formulas-heading">
+  <header class="lecture-formula-heading">
+    <div><h2 id="market-capitalisation-formulas-heading">Market capitalisation formula sheet</h2><p>UTD 004 · Lecture 3</p></div>
+    <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+  </header>
+  <div class="lecture-formula-content">
+  <details class="lecture-formula-section" open>
+    <summary>Market value</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Market value table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Market capitalisation<span class="formula-explanation">Multiply the current share price (P) by the number of outstanding shares (N).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x000D7;</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">M=P\times N</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>200</mn><mo>&#x000D7;</mo><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">200\times5{,}000{,}000=1{,}000{,}000{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-market-capitalisation&amp;slide=2" aria-label="Market capitalisation, slide 2">Slide 2</a> <a href="c2c-lectures.html?deck=c2c-market-capitalisation&amp;slide=3" aria-label="Market capitalisation, slide 3">Slide 3</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Share price implied by market capitalisation<span class="formula-explanation">Rearrange the market-cap equation to find price per share.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P=\frac{M}{N}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">\frac{1{,}000{,}000{,}000}{5{,}000{,}000}=200</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-market-capitalisation&amp;slide=3" aria-label="Share price implied by market capitalisation, slide 3">Slide 3</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The slides describe enterprise value conceptually. Market capitalisation measures the market value of the outstanding equity.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Revenue and costs</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Revenue and costs table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Transactional revenue<span class="formula-explanation">Multiply the unit selling price by the quantity sold at that price.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x000D7;</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">R=P\times Q</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>250</mn><mo>&#x000D7;</mo><mn>400</mn><mo>&#x0003D;</mo><mn>100</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">250\times400=100{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-market-capitalisation&amp;slide=11" aria-label="Transactional revenue, slide 11">Slide 11</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Total cost<span class="formula-explanation">Add fixed costs (FC) to unit variable cost (v) times production (Q).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><mi>v</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\mathrm{TC}=\mathrm{FC}+vQ</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>20</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0002B;</mo><mn>80</mn><mo stretchy="false">&#x00028;</mo><mn>400</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>52</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">20{,}000+80(400)=52{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-market-capitalisation&amp;slide=12" aria-label="Total cost, slide 12">Slide 12</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">These examples apply the lecture’s revenue and cost concepts.</p>
+  </details>
+  </div>
+</dialog>
+<dialog class="lecture-formulas" id="gst-formulas" data-formula-deck="c2c-gst" aria-labelledby="gst-formulas-heading">
+  <header class="lecture-formula-heading">
+    <div><h2 id="gst-formulas-heading">GST formula sheet</h2><p>UTD 004 · Lecture 4</p></div>
+    <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+  </header>
+  <div class="lecture-formula-content">
+  <details class="lecture-formula-section" open>
+    <summary>Tax and invoice calculations</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Tax and invoice calculations table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">GST on a taxable amount<span class="formula-explanation">B is the price before tax and r is the GST percentage given in the question.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0003D;</mo><mi>B</mi><mo>&#x000D7;</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>100</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{GST}=B\times\frac{r}{100}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>50</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.18</mn><mo>&#x0003D;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">50{,}000\times0.18=9{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=5" aria-label="GST on a taxable amount, slide 5">Slide 5</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=6" aria-label="GST on a taxable amount, slide 6">Slide 6</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Intra-state CGST and SGST<span class="formula-explanation">Each component is half of the combined rate in the lecture examples. Compare the supplier’s location and the place of supply.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0003D;</mo><mi>B</mi><mo>&#x000D7;</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>200</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{CGST}=\mathrm{SGST}=B\times\frac{r}{200}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>50</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.09</mn><mo>&#x0003D;</mo><mn>4</mn><mrow><mo>&#x0002C;</mo></mrow><mn>500</mn><mtext>&#x000A0;each</mtext></mrow><annotation encoding="application/x-tex">50{,}000\times0.09=4{,}500\text{ each}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=5" aria-label="Intra-state CGST and SGST, slide 5">Slide 5</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=8" aria-label="Intra-state CGST and SGST, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Inter-state IGST<span class="formula-explanation">Apply the full rate as IGST in the lecture’s inter-state examples.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0003D;</mo><mi>B</mi><mo>&#x000D7;</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>100</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{IGST}=B\times\frac{r}{100}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>50</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.18</mn><mo>&#x0003D;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">50{,}000\times0.18=9{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=6" aria-label="Inter-state IGST, slide 6">Slide 6</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=8" aria-label="Inter-state IGST, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Invoice total<span class="formula-explanation">Add the full output tax to the taxable sale value.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mtext>Invoice&#x000A0;total</mtext><mo>&#x0003D;</mo><mi>B</mi><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></mrow><annotation encoding="application/x-tex">\text{Invoice total}=B+\mathrm{GST}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>50</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0002B;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0003D;</mo><mn>59</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">50{,}000+9{,}000=59{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=5" aria-label="Invoice total, slide 5">Slide 5</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=6" aria-label="Invoice total, slide 6">Slide 6</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Tax on an invoice with multiple rates<span class="formula-explanation">Calculate GST separately on each taxable line and add the results.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow><mrow><mn>100</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{GST}_{\mathrm{total}}=\sum_i B_i\frac{r_i}{100}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo stretchy="false">&#x00028;</mo><mn>0.28</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo stretchy="false">&#x00028;</mo><mn>0.05</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mrow><mo>&#x0002C;</mo></mrow><mn>234</mn></mrow><annotation encoding="application/x-tex">9{,}800(0.28)+9{,}800(0.05)=3{,}234</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=13" aria-label="Tax on an invoice with multiple rates, slide 13">Slide 13</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">All worked amounts in this section are in rupees. Use the rate given in the question.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Input tax credit</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Input tax credit table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">GST paid on purchases<span class="formula-explanation">Only eligible input GST can be claimed as input tax credit (ITC). In the TechNova example, assume full eligibility.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mtext>Input&#x000A0;GST</mtext><mo>&#x0003D;</mo><msub><mi>B</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mfrac><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow><mrow><mn>100</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Input GST}=B_{\mathrm{purchase}}\frac{r_{\mathrm{input}}}{100}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>100</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.18</mn><mo>&#x0003D;</mo><mn>18</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">100{,}000\times0.18=18{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=10" aria-label="GST paid on purchases, slide 10">Slide 10</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=17" aria-label="GST paid on purchases, slide 17">Slide 17</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">GST collected on sales<span class="formula-explanation">Apply the output rate to the taxable sale value.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mtext>Output&#x000A0;GST</mtext><mo>&#x0003D;</mo><msub><mi>B</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mfrac><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow><mrow><mn>100</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Output GST}=B_{\mathrm{sale}}\frac{r_{\mathrm{output}}}{100}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>150</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.18</mn><mo>&#x0003D;</mo><mn>27</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">150{,}000\times0.18=27{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=11" aria-label="GST collected on sales, slide 11">Slide 11</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=17" aria-label="GST collected on sales, slide 17">Slide 17</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Net GST payable<span class="formula-explanation">Subtract eligible credit used against output tax in the examples.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mtext>Net&#x000A0;GST&#x000A0;payable</mtext><mo>&#x0003D;</mo><mtext>Output&#x000A0;GST</mtext><mo>&#x02212;</mo><mtext>Eligible&#x000A0;ITC&#x000A0;applied</mtext></mrow><annotation encoding="application/x-tex">\text{Net GST payable}=\text{Output GST}-\text{Eligible ITC applied}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>27</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x02212;</mo><mn>18</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0003D;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">27{,}000-18{,}000=9{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-gst&amp;slide=12" aria-label="Net GST payable, slide 12">Slide 12</a> <a href="c2c-lectures.html?deck=c2c-gst&amp;slide=17" aria-label="Net GST payable, slide 17">Slide 17</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">TechNova’s customer invoice is ₹177,000, including the full ₹27,000 output GST.</p>
+  </details>
+  </div>
+</dialog>
+<dialog class="lecture-formulas" id="case-study-formulas" data-formula-deck="c2c-case-study" aria-labelledby="case-study-formulas-heading">
+  <header class="lecture-formula-heading">
+    <div><h2 id="case-study-formulas-heading">FluorCo formula sheet</h2><p>UTD 004 · Lecture 5</p></div>
+    <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+  </header>
+  <div class="lecture-formula-content">
+    <p><a class="secondary" href="resources/FluorCo_Formula_Sheet.pdf" target="_blank" rel="noopener">Open reference PDF <span aria-hidden="true">↗</span></a></p>
+  <details class="lecture-formula-section" open>
+    <summary>Production and capacity</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Production and capacity table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Capacity utilisation<span class="formula-explanation">Divide actual output by installed capacity (C).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mi>p</mi></msub></mrow><mrow><mi>C</mi></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CU}=\frac{Q_p}{C}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn></mrow><mrow><mn>20</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>64</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{12{,}800}{20{,}000}\times100\%=64\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Capacity utilisation, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Capacity utilisation, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Actual production<span class="formula-explanation">Use utilisation as a decimal multiplier.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mi>C</mi><mo>&#x000D7;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">U</mi></mrow></mrow><annotation encoding="application/x-tex">Q_p=C\times\mathrm{CU}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>20</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.45</mn><mo>&#x0003D;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">20{,}000\times0.45=9{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Actual production, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Actual production, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Idle capacity<span class="formula-explanation">The unused share of installed capacity.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x02212;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">U</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{IC}=100\%-\mathrm{CU}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>100</mn><mi>&#x00025;</mi><mo>&#x02212;</mo><mn>64</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>36</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">100\%-64\%=36\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Idle capacity, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Annual output at stated schedule<span class="formula-explanation">Multiply hourly output (r), daily hours (h) and working days (d).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>r</mi><mi>h</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">Q_{\mathrm{max}}=rhd</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>11.25</mn><mo>&#x000D7;</mo><mn>8</mn><mo>&#x000D7;</mo><mn>200</mn><mo>&#x0003D;</mo><mn>18</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">11.25\times8\times200=18{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Annual output at stated schedule, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Required operating days<span class="formula-explanation">Divide target output by daily production. Round up when scheduling whole days.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow><mrow><mi>r</mi><mi>h</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">d=\frac{Q_{\mathrm{target}}}{rh}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>20</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>11.25</mn><mo>&#x000D7;</mo><mn>8</mn></mrow></mfrac><mo>&#x02248;</mo><mn>222.22</mn><mtext>&#x000A0;days</mtext></mrow><annotation encoding="application/x-tex">\frac{20{,}000}{11.25\times8}\approx222.22\text{ days}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Required operating days, slide 4">Slide 4</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The stated schedule yields 18,000 tonnes. The case’s utilisation figures use the 20,000-tonne installed capacity.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Captive consumption</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Captive consumption table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Captive consumption ratio<span class="formula-explanation">Divide internally consumed output (Q_c) by total production (Q_p).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mi>c</mi></msub></mrow><mrow><msub><mi>Q</mi><mi>p</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CCR}=\frac{Q_c}{Q_p}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>4</mn><mrow><mo>&#x0002C;</mo></mrow><mn>480</mn></mrow><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>35</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{4{,}480}{12{,}800}\times100\%=35\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Captive consumption ratio, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Saleable production<span class="formula-explanation">Subtract internally consumed output.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mi>p</mi></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">Q_s=Q_p-Q_c</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo>&#x02212;</mo><mn>4</mn><mrow><mo>&#x0002C;</mo></mrow><mn>480</mn><mo>&#x0003D;</mo><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn></mrow><annotation encoding="application/x-tex">12{,}800-4{,}480=8{,}320</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Saleable production, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Saleable production, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Internal consumption<span class="formula-explanation">Multiply production by the captive share as a decimal.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mi>c</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mi>p</mi></msub><mo>&#x000D7;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></mrow><annotation encoding="application/x-tex">Q_c=Q_p\times\mathrm{CCR}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo>&#x000D7;</mo><mn>0.35</mn><mo>&#x0003D;</mo><mn>4</mn><mrow><mo>&#x0002C;</mo></mrow><mn>480</mn></mrow><annotation encoding="application/x-tex">12{,}800\times0.35=4{,}480</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Internal consumption, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Saleable output from ratio<span class="formula-explanation">Use the complement of the captive share as a decimal.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">Q_s=Q_p(1-\mathrm{CCR})</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0.35</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn></mrow><annotation encoding="application/x-tex">12{,}800(1-0.35)=8{,}320</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Saleable output from ratio, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Saleable output from ratio, slide 8">Slide 8</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Revenue and pricing</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Revenue and pricing table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sales revenue<span class="formula-explanation">Multiply price per tonne by tonnes sold. The worked price is illustrative.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>P</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">R=PQ</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>500</mn><mo>&#x000D7;</mo><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>4.16</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">500\times8{,}320=\$4.16\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Sales revenue, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Sales revenue, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Average selling price<span class="formula-explanation">Divide external revenue by external tonnes sold.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>Q</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{ASP}=\frac{R}{Q}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>3</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn></mrow></mfrac><mo>&#x02248;</mo><mi>&#x00024;</mi><mn>456.73</mn><mtext>&#x000A0;per&#x000A0;tonne</mtext></mrow><annotation encoding="application/x-tex">\frac{3{,}800{,}000}{8{,}320}\approx\$456.73\text{ per tonne}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Average selling price, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Average selling price, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Revenue estimation<span class="formula-explanation">Scale base-year revenue by the production ratio, assuming the same price and captive share and that all saleable output sells.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mi>b</mi></msub><mfrac><mrow><msub><mi>Q</mi><mi>t</mi></msub></mrow><mrow><msub><mi>Q</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_t=R_b\frac{Q_t}{Q_b}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>3.8</mn><mfrac><mrow><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn></mrow></mfrac><mo>&#x02248;</mo><mi>&#x00024;</mi><mn>2.67</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">3.8\frac{9{,}000}{12{,}800}\approx\$2.67\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Revenue estimation, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Overall revenue<span class="formula-explanation">Divide segment revenue by its share of company revenue.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>s</mi></msub></mrow><mrow><mi>s</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_T=\frac{R_s}{s}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>3.8</mn></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>11.4</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">\frac{3.8}{1/3}=\$11.4\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=3" aria-label="Overall revenue, slide 3">Slide 3</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Overall revenue, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Regional revenue<span class="formula-explanation">Apply the region’s share to the relevant total. Here $3.8 million is total HF revenue.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>R</mi><mi>r</mi></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mi>T</mi></msub><msub><mi>s</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">R_r=R_Ts_r</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>3.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.60</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>2.28</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">3.8(0.60)=\$2.28\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Regional revenue, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Normalised selling price<span class="formula-explanation">Divide revenue by the relative volume multiple. The result is expressed per benchmark volume, so it is useful for comparisons.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>P</mi><mi>N</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_N=\frac{R}{m}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>29</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>2.9</mn><mtext>&#x000A0;million&#x000A0;per&#x000A0;benchmark&#x000A0;volume</mtext></mrow><annotation encoding="application/x-tex">\frac{29}{10}=\$2.9\text{ million per benchmark volume}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Normalised selling price, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Normalised selling price, slide 8">Slide 8</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Tonnes are metric tonnes. Monetary examples are in US dollars. Use $29 million for EtchItOn as stated in the client email.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Growth and CAGR</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Growth and CAGR table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Percentage growth<span class="formula-explanation">Measure the full-period change relative to the start.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>g</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mi>f</mi></msub><mo>&#x02212;</mo><msub><mi>V</mi><mi>i</mi></msub></mrow><mrow><msub><mi>V</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">g=\frac{V_f-V_i}{V_i}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x02212;</mo><mn>7</mn><mrow><mo>&#x0002C;</mo></mrow><mn>400</mn></mrow><mrow><mn>7</mn><mrow><mo>&#x0002C;</mo></mrow><mn>400</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x02248;</mo><mn>21.62</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{9{,}000-7{,}400}{7{,}400}\times100\%\approx21.62\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Percentage growth, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Compound annual growth rate<span class="formula-explanation">Count annual intervals for n. FY20 to FY23 is three intervals.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>V</mi><mi>f</mi></msub></mrow><mrow><msub><mi>V</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CAGR}=\left[\left(\frac{V_f}{V_i}\right)^{1/n}-1\right]\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>7</mn><mrow><mo>&#x0002C;</mo></mrow><mn>400</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x02248;</mo><mn>6.74</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\left[\left(\frac{9{,}000}{7{,}400}\right)^{1/3}-1\right]\times100\%\approx6.74\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Compound annual growth rate, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Future value<span class="formula-explanation">Compound the starting amount at annual growth rate r in decimal form.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>V</mi><mi>f</mi></msub><mo>&#x0003D;</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">V_f=V_i(1+r)^n</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>11.4</mn><mo stretchy="false">&#x00028;</mo><mn>1.4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>1</mn></msup><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>15.96</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">11.4(1.4)^1=\$15.96\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Future value, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Initial value<span class="formula-explanation">Reverse the compounding process.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mi>f</mi></msub></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_i=\frac{V_f}{(1+r)^n}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>15.96</mn></mrow><mrow><mn>1.4</mn></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>11.4</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">\frac{15.96}{1.4}=\$11.4\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Initial value, slide 9">Slide 9</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Number of years<span class="formula-explanation">Find the number of compounding intervals at a constant nonzero rate.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><msub><mi>V</mi><mi>f</mi></msub><mo>&#x0002F;</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">n=\frac{\ln(V_f/V_i)}{\ln(1+r)}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>196</mn><mo>&#x0002F;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1.4</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0003D;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{\ln(196/100)}{\ln(1.4)}=2</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=9" aria-label="Number of years, slide 9">Slide 9</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The last three equations are supporting rearrangements of the case’s CAGR method.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Market and competitors</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Market and competitors table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Volume share<span class="formula-explanation">Compare company sales volume against the combined volume under analysis.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow><mi>Q</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mi>c</mi></msub></mrow><mrow><msub><mi>Q</mi><mi>T</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{MS}_Q=\frac{Q_c}{Q_T}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>10</mn><mo>&#x0002B;</mo><mn>6</mn><mo>&#x0002B;</mo><mn>3</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>5</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{1}{1+10+6+3}\times100\%=5\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Volume share, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=6" aria-label="Volume share, slide 6">Slide 6</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Revenue share<span class="formula-explanation">Compare company revenue against the combined revenue under analysis.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow><mi>R</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>c</mi></msub></mrow><mrow><msub><mi>R</mi><mi>T</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{MS}_R=\frac{R_c}{R_T}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>3.8</mn></mrow><mrow><mn>60.8</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>6.25</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{3.8}{60.8}\times100\%=6.25\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Revenue share, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Competitor volume<span class="formula-explanation">Apply the competitor’s volume multiple m to FluorCo’s benchmark volume.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Q</mi><mi>c</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mi>b</mi></msub><mi>m</mi></mrow><annotation encoding="application/x-tex">Q_c=Q_bm</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn><mo>&#x000D7;</mo><mn>10</mn><mo>&#x0003D;</mo><mn>83</mn><mrow><mo>&#x0002C;</mo></mrow><mn>200</mn></mrow><annotation encoding="application/x-tex">8{,}320\times10=83{,}200</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Competitor volume, slide 4">Slide 4</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Regional market size<span class="formula-explanation">Apply the regional share to the global market size.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>M</mi><mi>r</mi></msub><mo>&#x0003D;</mo><msub><mi>M</mi><mi>g</mi></msub><msub><mi>s</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">M_r=M_gs_r</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x000D7;</mo><mn>0.04</mn><mo>&#x0003D;</mo><mn>80</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000{,}000\times0.04=80{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=3" aria-label="Regional market size, slide 3">Slide 3</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Price premium<span class="formula-explanation">Divide the company’s price difference by the benchmark price, using the same units for both.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>P</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mi>b</mi></msub></mrow><mrow><msub><mi>P</mi><mi>b</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{PP}=\frac{P_c-P_b}{P_b}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>3.8</mn><mo>&#x02212;</mo><mn>2.9</mn></mrow><mrow><mn>2.9</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x02248;</mo><mn>31.03</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{3.8-2.9}{2.9}\times100\%\approx31.03\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Price premium, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Price premium, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">New customer share<span class="formula-explanation">Measure the share of the customer base that is new.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub></mrow><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{NCP}=\frac{N_{\mathrm{new}}}{N_{\mathrm{total}}}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>10</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>10</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{10}{100}\times100\%=10\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="New customer share, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=6" aria-label="New customer share, slide 6">Slide 6</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The 5% and 6.25% shares are within the four-company comparison. EtchItOn’s regional percentages in the email sum to 105%.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Raw materials and costs</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Raw materials and costs table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Equivalent cases<span class="formula-explanation">Divide tonnes by the output per case (120 tonnes in the case study).</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>N</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mi>q</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">N=\frac{Q}{q}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn></mrow><mrow><mn>120</mn></mrow></mfrac><mo>&#x02248;</mo><mn>69.33</mn></mrow><annotation encoding="application/x-tex">\frac{8{,}320}{120}\approx69.33</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=3" aria-label="Equivalent cases, slide 3">Slide 3</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Equivalent cases, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Raw material cost per case<span class="formula-explanation">Use the raw-material cost attributable to the same production included in the denominator.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">C_{\mathrm{case}}=\frac{C_{\mathrm{RM}}}{N}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>700</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn><mo>&#x0002F;</mo><mn>120</mn></mrow></mfrac><mo>&#x02248;</mo><mi>&#x00024;</mi><mn>38</mn><mrow><mo>&#x0002C;</mo></mrow><mn>942</mn></mrow><annotation encoding="application/x-tex">\frac{2{,}700{,}000}{8{,}320/120}\approx\$38{,}942</annotation></semantics></math></span><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>700</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn><mo>&#x0002F;</mo><mn>120</mn></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>25</mn><mrow><mo>&#x0002C;</mo></mrow><mn>312.50</mn></mrow><annotation encoding="application/x-tex">\frac{2{,}700{,}000}{12{,}800/120}=\$25{,}312.50</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=4" aria-label="Raw material cost per case, slide 4">Slide 4</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=8" aria-label="Raw material cost per case, slide 8">Slide 8</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Fixed cost per unit<span class="formula-explanation">Spread total fixed costs over units produced. The example assumes $1 million of fixed costs.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow><mi>u</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow></mrow><mrow><mi>Q</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{FC}_u=\frac{\mathrm{FC}}{Q}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>12</mn><mrow><mo>&#x0002C;</mo></mrow><mn>800</mn></mrow></mfrac><mo>&#x02248;</mo><mi>&#x00024;</mi><mn>78.13</mn></mrow><annotation encoding="application/x-tex">\frac{1{,}000{,}000}{12{,}800}\approx\$78.13</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Fixed cost per unit, slide 5">Slide 5</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=6" aria-label="Fixed cost per unit, slide 6">Slide 6</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Variable cost<span class="formula-explanation">Multiply unit variable cost by production. The example assumes $200 per tonne.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mi>v</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\mathrm{VC}=vQ</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>200</mn><mo>&#x000D7;</mo><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>1.664</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">200\times8{,}320=\$1.664\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Variable cost, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Total cost<span class="formula-explanation">Combine fixed and variable costs.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">C</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{TC}=\mathrm{FC}+\mathrm{VC}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>1.664</mn><mo>&#x0003D;</mo><mi>&#x00024;</mi><mn>2.664</mn><mtext>&#x000A0;million</mtext></mrow><annotation encoding="application/x-tex">1+1.664=\$2.664\text{ million}</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Total cost, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Average cost<span class="formula-explanation">Divide total cost by the corresponding production volume.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">C</mi></mrow></mrow><mrow><mi>Q</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{AC}=\frac{\mathrm{TC}}{Q}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>664</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><mrow><mn>8</mn><mrow><mo>&#x0002C;</mo></mrow><mn>320</mn></mrow></mfrac><mo>&#x02248;</mo><mi>&#x00024;</mi><mn>320.19</mn></mrow><annotation encoding="application/x-tex">\frac{2{,}664{,}000}{8{,}320}\approx\$320.19</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Average cost, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Cost increase<span class="formula-explanation">Apply the cost increase g as a decimal.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>C</mi><mi>f</mi></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">C_f=C_i(1+g)</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>300</mn><mo stretchy="false">&#x00028;</mo><mn>1.26</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>378</mn></mrow><annotation encoding="application/x-tex">300(1.26)=378</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=7" aria-label="Cost increase, slide 7">Slide 7</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The first cost-per-case result allocates all raw-material cost to external saleable output. The second spreads it over all production.</p>
+  </details>
+  <details class="lecture-formula-section">
+    <summary>Profitability</summary>
+    <div class="lecture-formula-scroll" role="region" aria-label="Profitability table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure and use</th><th scope="col">Formula</th><th scope="col">Worked example and slides</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Profit<span class="formula-explanation">Subtract total cost from total revenue.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003C0;</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">C</mi></mrow></mrow><annotation encoding="application/x-tex">\pi=\mathrm{TR}-\mathrm{TC}</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>500</mn><mo>&#x02212;</mo><mn>400</mn><mo>&#x0003D;</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">500-400=100</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Profit, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Expanded profit<span class="formula-explanation">Use when production equals sales and variable cost per unit stays constant.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>&#x003C0;</mi><mo>&#x0003D;</mo><mi>P</mi><mi>Q</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><mi>v</mi><mi>Q</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\pi=PQ-(\mathrm{FC}+vQ)</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>500</mn><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo stretchy="false">[</mo><mn>10</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn><mo>&#x0002B;</mo><mn>200</mn><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>20</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow><annotation encoding="application/x-tex">500(100)-[10{,}000+200(100)]=20{,}000</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Expanded profit, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Profit margin<span class="formula-explanation">Express profit as a percentage of total revenue.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\mathrm{PM}=\frac{\pi}{\mathrm{TR}}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>100</mn></mrow><mrow><mn>500</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>20</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{100}{500}\times100\%=20\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Profit margin, slide 5">Slide 5</a></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Profit decline<span class="formula-explanation">Measure the decrease relative to positive initial profit. The example is illustrative.</span></th>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C0;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003C0;</mi><mi>f</mi></msub></mrow><mrow><msub><mi>&#x003C0;</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">D=\frac{\pi_i-\pi_f}{\pi_i}\times100\%</annotation></semantics></math></span></td>
+            <td><span class="formula-math-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mrow><mn>100</mn><mo>&#x02212;</mo><mn>22</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>100</mn><mi>&#x00025;</mi><mo>&#x0003D;</mo><mn>78</mn><mi>&#x00025;</mi></mrow><annotation encoding="application/x-tex">\frac{100-22}{100}\times100\%=78\%</annotation></semantics></math></span><div class="formula-slide-links"><a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=5" aria-label="Profit decline, slide 5">Slide 5</a> <a href="c2c-lectures.html?deck=c2c-case-study&amp;slide=6" aria-label="Profit decline, slide 6">Slide 6</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The deck identifies possible drivers of declining profit. It does not give a full historical profit breakdown.</p>
   </details>
   </div>
 </dialog>

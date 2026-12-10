@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Recall the formula or work through the numbers. Check each answer and review the questions you miss.">
+<title>Formula practice · UTD 004 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=c2c-reference-formulas">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="dropdowns.js?v=charcoal"></script>
+<script defer src="study-backup.js?v=cao-diagrams"></script>
+<script defer src="drive-config.js?v=oauth-live"></script>
+<script defer src="drive-sync.js?v=cao-diagrams"></script>
+<script defer src="finder.js?v=ds-c2c-papers"></script>
+<link rel="stylesheet" href="c2c-formulas.css">
+<script defer src="c2c-quiz-bank.js"></script>
+<script defer src="c2c-quiz.js"></script>
+</head>
+<body class="c2c-formula-page" data-finder-subject="utd004">
+<a class="skip" href="#formula-main">Skip to content</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
+  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing"><span class="subject-prefix">UCS </span>420</a><a href="erm-question-1.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI"><span class="subject-prefix">UCS </span>421</a><a href="cao-exam-papers.html" aria-label="UCS 510 · Computer Architecture and Organization" title="Computer Architecture and Organization"><span class="subject-prefix">UCS </span>510</a><a href="c2c-formulas.html" aria-label="UTD 004 · C2C" title="C2C" aria-current="true"><span class="subject-prefix">UTD </span>004</a><a href="ds-exam-papers.html" title="Data Science" aria-label="UCS 548 · Data Science"><span class="subject-prefix">UCS </span>548</a><a href="ml-exam-papers.html" title="Machine Learning" aria-label="UML 501 · Machine Learning"><span class="subject-prefix">UML </span>501</a></nav>
+  <nav class="site-tabs c2c-study-tabs" aria-label="Study sections"><a href="c2c-exam-papers.html">Exam Papers</a><a href="c2c-lectures.html">Lectures</a><a href="c2c-diagrams.html">Diagram Index</a><a href="c2c-syllabus.html">Syllabus</a><a href="c2c-formulas.html" aria-current="true">Formulas</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
+  <div class="header-tools">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+    <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
+      <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
+    </a>
+    <span class="sr" id="drive-announcement" role="status"></span>
+  </div>
+
+</div></header>
+<main id="formula-main" class="c2c-formula-main" tabindex="-1">
+  <header class="hero c2c-formula-hero">
+    <div class="hero-content"><div class="hero-meta"><span>UTD 004</span></div><h1>Formula practice</h1><p>Recall the formula or work through the numbers. Check each answer and review the questions you miss.</p></div>
+    <a class="secondary" href="c2c-formulas.html">Formula library</a>
+  </header>
+  <section class="panel c2c-quiz-panel" aria-labelledby="quiz-setup-title" id="quiz-setup">
+    <h2 id="quiz-setup-title" tabindex="-1">Set up a round</h2>
+    <form id="quiz-settings" class="c2c-quiz-settings">
+      <label for="quiz-topic">Topic <select id="quiz-topic"><option value="all">All topics</option>
+          <option value="c2c-cash-flow">Cash flow</option>
+          <option value="c2c-financial-ratios">Financial ratios</option>
+          <option value="c2c-market-capitalisation">Market capitalisation</option>
+          <option value="c2c-gst">GST</option>
+          <option value="c2c-case-study">FluorCo case study</option></select></label>
+      <label for="quiz-mode">Question type
+        <select id="quiz-mode"><option value="all">Mixed</option><option value="recall">Formula recall</option><option value="calculation">Calculations</option></select>
+      </label>
+      <label for="quiz-length">Round size
+        <select id="quiz-length"><option value="10">10 questions</option><option value="5">5 questions</option><option value="all">Full question bank</option></select>
+      </label>
+      <p class="footnote" id="quiz-available" role="status"></p>
+      <button class="preview-button" type="submit">Start quiz</button>
+    </form>
+    <noscript><p>Enable JavaScript to use the quiz.</p></noscript>
+  </section>
+  <section class="panel c2c-quiz-panel" id="quiz-round" aria-labelledby="quiz-prompt" hidden>
+    <div class="c2c-quiz-meta"><p id="quiz-progress-label"></p><p id="quiz-score"></p></div>
+    <progress id="quiz-progress" aria-label="Questions answered"></progress>
+    <form id="quiz-question">
+      <h2 id="quiz-prompt" tabindex="-1"></h2>
+      <div id="quiz-response"></div>
+      <p id="quiz-message" role="alert"></p>
+      <div class="c2c-quiz-buttons">
+        <button class="preview-button" id="quiz-check" type="submit">Check answer</button>
+        <button class="secondary" id="quiz-next" type="button" hidden>Next question</button>
+        <button class="secondary" id="quiz-settings-link" type="button">Quiz settings</button>
+      </div>
+    </form>
+    <div class="c2c-quiz-feedback" id="quiz-feedback" tabindex="-1" hidden></div>
+  </section>
+  <section class="panel c2c-quiz-panel" id="quiz-review" aria-labelledby="quiz-finish" hidden>
+    <h2 id="quiz-finish" tabindex="-1">Round complete</h2>
+    <p id="quiz-total"></p>
+    <div class="c2c-quiz-buttons">
+      <button type="button" class="preview-button" id="quiz-retry">Retry missed questions</button>
+      <button type="button" class="secondary" id="quiz-new">New round</button>
+    </div>
+    <div id="quiz-missed"></div>
+  </section>
+</main>
+</body>
+</html>
