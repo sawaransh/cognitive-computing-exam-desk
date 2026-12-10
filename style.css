@@ -2108,6 +2108,15 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 .lecture-formula-scroll tbody th { text-align: left; color: var(--ink); }
 .lecture-formula-scroll tbody a { white-space: nowrap; }
 @media (max-width: 580px) {
-  .lecture-formula-scroll table { min-width: 0; table-layout: fixed; font-size: .79rem; }
+  .lecture-formula-scroll table { min-width: 34rem; font-size: .79rem; }
   .lecture-formula-scroll :is(th, td) { padding: 7px 6px; overflow-wrap: anywhere; }
+}
+
+.formula-math-line { display: block; margin-block: 2px 5px; }
+.lecture-formula-scroll math { font-size: 1.04em; math-style: normal; }
+.lecture-formula-scroll td p { margin: 0 0 5px; }
+.lecture-formula-scroll tbody th { width: 21%; }
+.lecture-page[data-subject="c2c"] { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 741px) and (max-width: 1350px) {
+  .lecture-page[data-subject="c2c"] .site-tabs :is(a, .finder-open) { padding-inline: 8px; }
 }
