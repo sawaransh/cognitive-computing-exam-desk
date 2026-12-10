@@ -1940,3 +1940,7 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
   .lecture-page .lecture-files .secondary { padding-inline: 7px; font-size: .75rem; }
   .lecture-page .lecture-transcript summary { min-height: 34px; }
 }
+
+@media (min-width: 741px) and (max-width: 1050px) {
+  .top-inner:has(#review) .subject-prefix { display: none; }
+}

@@ -7,11 +7,13 @@ const courseRoutes = {
   ucs420:{papers:'exam-papers.html',lectures:'lectures.html',label:'Cognitive Computing'},
   ucs510:{papers:'cao-exam-papers.html',lectures:'cao-lectures.html',label:'UCS 510'},
   ucs548:{papers:'ds-exam-papers.html',lectures:'ds-lectures.html',label:'UCS 548',storage:'ds'},
+  uml501:{papers:'ml-exam-papers.html',lectures:'ml-lectures.html',label:'UML 501',storage:'ml'},
   utd004:{papers:'c2c-exam-papers.html',lectures:'c2c-lectures.html',label:'UTD 004',storage:'c2c'}
 };
 function questionCourse(id) {
   if (id.startsWith('cao-')) return 'ucs510';
   if (id.startsWith('ds-')) return 'ucs548';
+  if (id.startsWith('ml-')) return 'uml501';
   if (id.startsWith('c2c-')) return 'utd004';
   return 'ucs420';
 }
@@ -176,7 +178,7 @@ function showPaper() {
     Math.min(...totals) === Math.max(...totals) ? totals[0]+' per paper' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
   byId('entries').textContent = paperRows().length;
   byId('listed-marks').textContent = total(paperRows()) + ' marks';
-  byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question to view the original scan, reveal the worked answer and see any related slides.' : 'Open a question to see the prompt and original scan, including figures, tables and answer options.';
+  byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question to view the original scan, reveal the worked answer and see any related slides.' : 'Open a question to see the prompt and original scan, including any figures and tables.';
   showProgress();
   byId('paper-selection-toggle').textContent = `Choose papers · ${chosen.length} of ${papers.length}`;
   for (const input of byId('papers').querySelectorAll('input')) {
