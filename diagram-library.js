@@ -18,10 +18,13 @@
   const isErm = document.body.dataset.subject === 'erm';
   const isCao = document.body.dataset.subject === 'cao';
   const isC2c = document.body.dataset.subject === 'c2c';
-  const starField = isC2c ? 'c2cDiagramStars' : isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
+  const isMl = document.body.dataset.subject === 'ml';
+  const groupByTopic = isCao || isMl;
+  const chronological = groupByTopic || isC2c;
+  const starField = isMl ? 'mlDiagramStars' : isC2c ? 'c2cDiagramStars' : isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
   const starKey = studyDataKeys[starField];
-  const layoutKey = isC2c ? 'exam-desk.c2c-diagram-layout.v1' : isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
-  const lecturePage = isC2c ? 'c2c-lectures.html' : isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
+  const layoutKey = isMl ? 'exam-desk.ml-diagram-layout.v1' : isC2c ? 'exam-desk.c2c-diagram-layout.v1' : isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
+  const lecturePage = isMl ? 'ml-lectures.html' : isC2c ? 'c2c-lectures.html' : isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
   const deckLabel = isCao || isErm ? 'Unit' : 'Lecture';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
   const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
@@ -41,7 +44,7 @@
   }
 
   const searchable = new Map(diagrams.map(({id,lecture,title,type,context})=>[
-    id, normalize(`${deckLabel} ${lecture.number} ${lecture.title} ${title} ${type} ${context}`)
+    id, normalize(`${deckLabel} ${lecture.number} ${lecture.title} ${isMl ? lecture.group : ''} ${title} ${type} ${context}`)
   ]));
 
   function readStars() {
@@ -54,7 +57,7 @@
   }
 
   function slideLabel(diagram) {
-    return `${deckLabel} ${diagram.lecture.number}${isCao || isC2c ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
+    return `${deckLabel} ${diagram.lecture.number}${chronological ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
   }
 
   function prepareStar(star,diagram) {
@@ -122,12 +125,12 @@
     const query = normalize(search.value);
     const visible = diagrams.filter(diagram=>
       (!starredOnly || stars.has(diagram.id)) &&
-      (!lectureFilter.value || (isCao ? diagram.lecture.group : diagram.deck) === lectureFilter.value) &&
+      (!lectureFilter.value || (groupByTopic ? diagram.lecture.group : diagram.deck) === lectureFilter.value) &&
       (!typeFilter.value || diagram.type === typeFilter.value) &&
       searchable.get(diagram.id).includes(query)
     );
     const pinned = visible.filter(diagram=>stars.has(diagram.id));
-    if (isCao || isC2c) {
+    if (chronological) {
       const allPins = diagrams.filter(d=>stars.has(d.id));
       byId('cao-pin-count').textContent = allPins.length;
       const pinList = byId('cao-pins').querySelector('ul');
@@ -145,7 +148,7 @@
         pinList.append(hint);
       }
     }
-    const ordered = isCao || isC2c ? visible : pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
+    const ordered = chronological ? visible : pinned.concat(visible.filter(diagram=>!stars.has(diagram.id)));
     byId('diagram-count').textContent = `${visible.length} of ${diagrams.length} entries${pinned.length ? ` · ${pinned.length} starred` : ''}`;
     reset.hidden = !search.value && !lectureFilter.value && !typeFilter.value && !starredOnly;
     empty.hidden = visible.length > 0;
@@ -194,7 +197,7 @@
 
   const decks = new Set(diagrams.map(diagram=>diagram.deck));
   for (const lecture of lectureCatalog) {
-    if (isCao) {
+    if (groupByTopic) {
       if (decks.has(lecture.id) && ![...lectureFilter.options].some(o=>o.value===lecture.group))
         lectureFilter.add(new Option(lecture.group,lecture.group));
     } else if (decks.has(lecture.id)) lectureFilter.add(new Option(`${deckLabel} ${lecture.number} · ${lecture.title}`,lecture.id));

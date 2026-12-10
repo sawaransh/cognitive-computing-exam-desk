@@ -13,7 +13,7 @@ const plain = html => collapse(html.replace(/<[^>]*>/g,' ').replace(/&(#x[\da-f]
   return String.fromCodePoint(number);
 }));
 const courses = [
-  {code:'uml501',catalog:'ml-lecture-catalog.js',viewer:'ml-lectures.html',syllabus:'ml-syllabus.html'},
+  {code:'uml501',diagrams:'ml-diagram-catalog.js',catalog:'ml-lecture-catalog.js',viewer:'ml-lectures.html',syllabus:'ml-syllabus.html'},
   {code:'ucs548',papers:'ds-papers.js',paperPage:'ds-exam-papers.html',catalog:'ds-lecture-catalog.js',viewer:'ds-lectures.html'},
   {code:'utd004',papers:'c2c-papers.js',paperPage:'c2c-exam-papers.html',diagrams:'c2c-diagram-catalog.js',catalog:'c2c-lecture-catalog.js',viewer:'c2c-lectures.html',syllabus:'c2c-syllabus.html'},
   {code:'ucs420',catalog:'lecture-catalog.js',viewer:'lectures.html',diagrams:'diagram-catalog.js'},
