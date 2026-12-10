@@ -15,7 +15,7 @@
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=uml501-diagrams"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
-<script defer src="finder.js?v=uml501-syllabus"></script>
+<script defer src="finder.js?v=uml501-syllabus-split"></script>
 </head>
 <body data-finder-subject="uml501">
 <a class="skip" href="#erm-main">Skip to syllabus</a>
@@ -39,24 +39,32 @@
     <a class="secondary" href="lecture-originals/uml501-syllabus.jpg" target="_blank" rel="noopener">Open original course syllabus <span aria-hidden="true">↗</span></a>
   </header>
   <nav class="answer-nav" aria-label="Jump to syllabus section">
-    <a class="secondary" href="#est">EST syllabus</a>
     <a class="secondary" href="#mst">MST syllabus</a>
+    <a class="secondary" href="#est">EST syllabus</a>
   </nav>
-  <section class="panel erm-question" id="est" aria-labelledby="est-heading">
-    <h2 id="est-heading">EST syllabus · End-Semester Test</h2>
-    <ol class="erm-units">
-      <li id="topic-1"><h3>Introduction to Machine Learning</h3><p>Well-posed learning problems, basic concepts, designing a learning system, and issues in machine learning. Types of learning include learning associations, supervised learning, unsupervised learning, and reinforcement learning.</p><a href="ml-lectures.html?deck=ml-01-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-2"><h3>Data Pre-processing</h3><p>Need for pre-processing. Data cleaning, integration, transformation, and reduction. Reducing large-scale sustainability datasets. Feature scaling through normalization and standardization. Splitting datasets into training and test sets.</p><a href="ml-lectures.html?deck=ml-02-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-3"><h3>Regression</h3><p>Linear, multiple linear, and polynomial regression. Predicting climate change patterns, crop yield, and economic growth. Evaluating regression models using root mean squared error (RMSE), mean absolute error (MAE), correlation, and R². Regularization methods.</p><a href="ml-lectures.html?deck=ml-03-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-4"><h3>Classification</h3><p>Need for and applications of classification. Logistic regression, decision trees, tree induction using information-theory and Gini-index splits, random forests, Naïve Bayes, K-nearest neighbours (K-NN), and support vector machines (SVM). Evaluation includes sensitivity, specificity, precision, and recall.</p><a href="ml-lectures.html?deck=ml-04-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-5"><h3>Clustering</h3><p>Need for and applications of clustering. Partitioning, hierarchical, and density-based methods. Applications include identifying poverty zones and analyzing air pollution levels.</p><a href="ml-lectures.html?deck=ml-05-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-6"><h3>Association Rules Learning</h3><p>Need for and applications of association rules. Basic association rule mining concepts, the naïve algorithm, and the Apriori algorithm.</p><a href="ml-lectures.html?deck=ml-06-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-7"><h3>Artificial Neural Networks</h3><p>Need for and applications of artificial neural networks. Network representation, how neural networks work, and activation functions.</p><a href="ml-lectures.html?deck=ml-07-01&amp;slide=1">Open lectures</a></li>
-    </ol>
-  </section>
   <section class="panel erm-question" id="mst" aria-labelledby="mst-heading">
     <h2 id="mst-heading">MST syllabus · Mid-Semester Test</h2>
-    <p>The MST topic list is awaiting confirmation.</p>
+    <ol class="erm-units" data-exam="MST">
+      <li id="mst-introduction"><h3>Introduction to Machine Learning</h3><p>Introduction, basic concepts, issues, and applications. Supervised, unsupervised, semi-supervised, and reinforcement learning, plus transfer learning.</p><a href="ml-lectures.html?deck=ml-01-01&amp;slide=1">ML foundations</a> <a href="ml-lectures.html?deck=ml-01-02&amp;slide=1">Types of learning</a></li>
+      <li id="mst-collection"><h3>Data Collection</h3><p>Structured and unstructured data.</p><a href="ml-lectures.html?deck=ml-02-01&amp;slide=3">Structured and unstructured data</a></li>
+      <li id="mst-preprocessing"><h3>Data Pre-processing</h3><p>Need for pre-processing. Data cleaning, integration, transformation, and reduction. Feature scaling through normalization and standardization.</p><a href="ml-lectures.html?deck=ml-02-01&amp;slide=7">Pre-processing and cleaning</a> <a href="ml-lectures.html?deck=ml-02-02&amp;slide=1">Integration and transformation</a> <a href="ml-lectures.html?deck=ml-02-03&amp;slide=1">Data reduction</a></li>
+      <li id="mst-regression"><h3>Regression</h3><p>Linear, multiple linear, and polynomial regression. Model evaluation using root mean squared error (RMSE), mean absolute error (MAE), correlation, and R². Regularization methods.</p><a href="ml-lectures.html?deck=ml-03-01&amp;slide=1">Linear and multiple regression</a> <a href="ml-lectures.html?deck=ml-03-03&amp;slide=1">Polynomial regression</a></li>
+      <li id="mst-sampling"><h3>Sampling Methods</h3><p>Training and test splits, holdout validation, K-fold cross-validation, and bootstrap sampling.</p><a href="ml-lectures.html?deck=ml-02-04&amp;slide=1">Sampling methods</a></li>
+      <li id="mst-classification"><h3>Classification</h3><p>Logistic regression, Naïve Bayes, and K-nearest neighbours (K-NN). Classification evaluation metrics, including sensitivity, specificity, precision, and recall.</p><a href="ml-lectures.html?deck=ml-04-01&amp;slide=8">Logistic regression</a> <a href="ml-lectures.html?deck=ml-04-06&amp;slide=1">Naïve Bayes</a> <a href="ml-lectures.html?deck=ml-04-07&amp;slide=1">K-NN</a> <a href="ml-lectures.html?deck=ml-04-10&amp;slide=1">Classification metrics</a></li>
+    </ol>
+  </section>
+  <section class="panel erm-question" id="est" aria-labelledby="est-heading">
+    <h2 id="est-heading">EST syllabus · End-Semester Test</h2>
+    <p>Topics beyond the MST syllabus.</p>
+    <ol class="erm-units" data-exam="EST">
+      <li id="topic-1"><h3>Learning Problems and System Design</h3><p>Well-posed learning problems and designing a learning system.</p><a href="ml-lectures.html?deck=ml-01-01&amp;slide=6">Well-posed learning problems</a> <a href="ml-lectures.html?deck=ml-01-01&amp;slide=10">Learning system design</a></li>
+      <li id="topic-2"><h3>Data Reduction for Sustainability</h3><p>Reducing large-scale sustainability datasets.</p><a href="ml-lectures.html?deck=ml-02-03&amp;slide=1">Data reduction methods</a></li>
+      <li id="topic-3"><h3>Applications of Regression</h3><p>Predicting climate change patterns, crop yield, and economic growth.</p><a href="ml-lectures.html?deck=ml-03-01&amp;slide=2">Regression concepts</a></li>
+      <li id="topic-4"><h3>Classification</h3><p>Need for and applications of classification. Decision trees and tree induction using information theory or the Gini index. Random forests and support vector machines (SVM).</p><a href="ml-lectures.html?deck=ml-04-02&amp;slide=1">Decision trees</a> <a href="ml-lectures.html?deck=ml-04-04&amp;slide=1">CART and Gini index</a> <a href="ml-lectures.html?deck=ml-04-05&amp;slide=1">Random forests</a> <a href="ml-lectures.html?deck=ml-04-08&amp;slide=1">Linear SVM</a> <a href="ml-lectures.html?deck=ml-04-09&amp;slide=1">Nonlinear SVM</a></li>
+      <li id="topic-5"><h3>Clustering</h3><p>Need for and applications of clustering. Partitioning, hierarchical, and density-based methods. Applications include identifying poverty zones and analyzing air pollution levels.</p><a href="ml-lectures.html?deck=ml-05-01&amp;slide=1">Clustering lectures</a></li>
+      <li id="topic-6"><h3>Association Rules Learning</h3><p>Learning associations, the need for and uses of association rules, basic association rule mining concepts, the naïve algorithm, and Apriori.</p><a href="ml-lectures.html?deck=ml-06-01&amp;slide=1">Association rule mining</a> <a href="ml-lectures.html?deck=ml-06-02&amp;slide=1">Apriori</a></li>
+      <li id="topic-7"><h3>Artificial Neural Networks</h3><p>Need for and applications of artificial neural networks, network representation and operation, and activation functions.</p><a href="ml-lectures.html?deck=ml-07-01&amp;slide=1">Perceptrons</a> <a href="ml-lectures.html?deck=ml-07-02&amp;slide=1">Multilayer networks and activation functions</a></li>
+    </ol>
   </section>
   <section class="panel erm-question" id="lab" aria-labelledby="lab-heading">
     <h2 id="lab-heading">Course laboratory work</h2>
