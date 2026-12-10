@@ -7,18 +7,18 @@
 <meta name="description" content="Browse and read the Computer Architecture and Organization course material.">
 <title>Lectures · UCS 510 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=scroll-1">
+<link rel="stylesheet" href="style.css?v=viewport-layout">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="cao-lecture-catalog.js?v=ucs510"></script>
-<script defer src="lecture-viewer.js?v=scroll-1"></script>
+<script defer src="lecture-viewer.js?v=viewport-layout"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="study-backup.js?v=cao-diagrams"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=cao-diagrams"></script>
 <script defer src="finder.js?v=utd004"></script>
 </head>
-<body data-finder-subject="ucs510" data-subject="cao">
+<body class="lecture-page" data-finder-subject="ucs510" data-subject="cao">
 <a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
@@ -83,8 +83,10 @@
         <p id="slide-text" aria-live="polite"></p>
       </details>
     </section>
-    <p id="lecture-source" class="footnote"></p>
-    <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    <footer class="lecture-files">
+      <p id="lecture-source" class="footnote"></p>
+      <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    </footer>
   </section>
 </main>
 </body></html>

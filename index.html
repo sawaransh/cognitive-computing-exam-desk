@@ -7,7 +7,7 @@
 <meta name="description" content="Choose a subject to open its question practice, lecture slides, and diagrams.">
 <title>Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=ucs510-search">
+<link rel="stylesheet" href="style.css?v=viewport-layout">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="study-backup.js?v=uml501-diagrams"></script>
@@ -32,14 +32,16 @@
   </div>
 </header>
 <main class="home-main" id="subjects" tabindex="-1" aria-labelledby="home-title">
-  <h1 id="home-title">Choose a subject</h1>
-  <p><a class="secondary" href="drive-backup.html">Google Drive backup</a></p>
+  <div class="home-heading">
+    <h1 id="home-title">Choose a subject</h1>
+    <a class="secondary" href="drive-backup.html">Google Drive backup</a>
+  </div>
   <ul class="home-subjects">
     <li>
       <a class="home-subject" href="exam-papers.html">
         <span class="home-code">UCS 420</span>
         <h2>Cognitive Computing</h2>
-        <p>Past papers, worked answers, lecture slides, and diagrams.</p>
+        <p>Past papers, solutions, lectures and diagrams.</p>
         <span class="home-arrow" aria-hidden="true">→</span>
       </a>
     </li>
@@ -47,7 +49,7 @@
       <a class="home-subject" href="erm-question-1.html">
         <span class="home-code">UCS 421</span>
         <h2>Ethics and Risk Mitigation in AI</h2>
-        <p>Practice questions, saved answer drafts, lecture slides, and diagrams.</p>
+        <p>Practice questions, answer drafts and lectures.</p>
         <span class="home-arrow" aria-hidden="true">→</span>
       </a>
     </li>
@@ -55,22 +57,22 @@
       <a class="home-subject" href="cao-exam-papers.html">
         <span class="home-code">UCS 510</span>
         <h2>Computer Architecture and Organization</h2>
-        <p>Solved exam papers, Unit 1–7 lectures, and the course syllabus.</p>
+        <p>Solved papers, Units 1–7 and syllabus.</p>
         <span class="home-arrow" aria-hidden="true">→</span>
       </a>
     </li>
-    <li><a class="home-subject" href="c2c-exam-papers.html"><span class="home-code">UTD 004</span><h2>C2C</h2><p>December 2025 exam paper, finance lectures and the FluorCo case study.</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
-    <li><a class="home-subject" href="ds-exam-papers.html"><span class="home-code">UCS 548</span><h2>Data Science</h2><p>December 2024 and 2025 exam papers, lecture slides and R Markdown notes.</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
+    <li><a class="home-subject" href="c2c-exam-papers.html"><span class="home-code">UTD 004</span><h2>C2C</h2><p>2025 exam paper, finance lectures and case study.</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
+    <li><a class="home-subject" href="ds-exam-papers.html"><span class="home-code">UCS 548</span><h2>Data Science</h2><p>2024–25 exam papers, lectures and R notes.</p><span class="home-arrow" aria-hidden="true">→</span></a></li>
     <li>
       <a class="home-subject" href="ml-lectures.html">
         <span class="home-code">UML 501</span>
         <h2>Machine Learning</h2>
-        <p>Lectures in syllabus order, from learning fundamentals to neural networks.</p>
+        <p>Lectures, syllabus and diagram index.</p>
         <span class="home-arrow" aria-hidden="true">→</span>
       </a>
     </li>
   </ul>
-  <p><a href="privacy.html">Privacy policy</a></p>
+  <footer class="home-footer"><a href="privacy.html">Privacy policy</a></footer>
 </main>
 </body>
 </html>

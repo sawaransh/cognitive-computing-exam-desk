@@ -359,6 +359,7 @@ function showDeck(deck, slide, fromClick=false) {
   scroller.setAttribute('aria-label',resource + ' image');
   byId('lecture-title').textContent = deck.title;
   byId('lecture-source').textContent = `Source file · ${deck.filename}`;
+  byId('lecture-source').title = deck.filename;
   byId('slide-zoom').value = 'fit';
   showZoom();
   for (const [id,link] of links) {
