@@ -1,5 +1,5 @@
 const quizById = new Map(c2cQuizBank.map(question => [question.id, question]));
-const quizKey = 'exam-desk:c2c-formula-quiz:v1';
+const quizKey = 'exam-desk:c2c-formula-quiz:v2';
 const quiz = Object.fromEntries(
   [...document.querySelectorAll('[id^="quiz-"]')].map(element => [element.id.slice(5), element])
 );
@@ -23,17 +23,18 @@ function readQuiz() {
   try {
     const saved = JSON.parse(localStorage.getItem(quizKey));
     if (!Array.isArray(saved?.round) || !saved.round.length || !Array.isArray(saved.responses)) return null;
-    if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= saved.round.length || saved.responses.length !== saved.round.length) return null;
+    if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= saved.round.length ||
+        saved.responses.length !== saved.round.length) return null;
+    const seen = new Set();
     for (const [index, entry] of saved.round.entries()) {
       const question = quizById.get(entry?.id);
       const response = saved.responses[index];
-      if (!question) return null;
-      if (question.mode === 'recall') {
-        const options = entry.options;
-        if (!Array.isArray(options) || options.length !== question.options.length ||
-            new Set(options).size !== options.length || !options.every(option => question.options.includes(option))) return null;
-        if (response !== null && !options.includes(response)) return null;
-      } else if (response !== null && !Number.isFinite(response)) return null;
+      const options = entry?.options;
+      if (!question || seen.has(entry.id) || !Array.isArray(options) || options.length !== question.options.length ||
+          new Set(options).size !== options.length ||
+          !options.every(option => Number.isInteger(option) && option >= 0 && option < question.options.length)) return null;
+      seen.add(entry.id);
+      if (response !== null && !options.includes(response)) return null;
       if (index < saved.index && response === null) return null;
       if (index > saved.index && response !== null) return null;
     }
@@ -52,17 +53,13 @@ function setQuizView(view) {
   for (const panel of ['setup', 'round', 'review']) quiz[panel].hidden = panel !== view;
 }
 function quizPool() {
-  return c2cQuizBank.filter(question =>
-    (quiz.topic.value === 'all' || question.topic === quiz.topic.value) &&
-    (quiz.mode.value === 'all' || question.mode === quiz.mode.value)
-  );
+  return quiz.topic.value === 'all' ? c2cQuizBank
+    : c2cQuizBank.filter(question => Object.hasOwn(question.sources, quiz.topic.value));
 }
 function updateQuizCount() {
   const count = quizPool().length;
-  const maximum = quiz.length.value === 'all' ? count : Number(quiz.length.value);
-  const size = Math.min(count, maximum);
-  quiz.available.textContent = size + (size === 1 ? ' question' : ' questions') + ' in this round · ' + count + ' available';
-  quiz.settings.querySelector('button[type=submit]').disabled = !size;
+  quiz.available.textContent = count + (count === 1 ? ' formula in this round' : ' formulas in this round');
+  quiz.settings.querySelector('button[type=submit]').disabled = !count;
 }
 function showQuizSetup(moveFocus = true) {
   updateQuizCount();
@@ -73,24 +70,16 @@ function showQuizSetup(moveFocus = true) {
 }
 function startQuiz(questions) {
   currentQuiz = {
-    round: questions.map(question => ({ id: question.id, options: question.options ? shuffled(question.options) : [] })),
+    round: questions.map(question => ({
+      id: question.id,
+      options: shuffled(question.options.map((_, index) => index)),
+    })),
     index: 0,
     responses: questions.map(() => null),
     finished: false,
   };
   saveQuiz();
   renderQuizQuestion();
-}
-function correctQuizAnswer(question, response) {
-  if (response === null) return false;
-  if (question.mode === 'recall') return response === question.answer;
-  return Math.abs(question.answer - response) < 1e-8;
-}
-function parseQuizNumber(input) {
-  const text = input.trim().replace(/^\u2212/, '-');
-  if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d*)?|\.\d+)$/.test(text)) return null;
-  const number = Number(text.replaceAll(',', ''));
-  return Number.isFinite(number) ? number : null;
 }
 function quizStats() {
   let correct = 0;
@@ -99,33 +88,37 @@ function quizStats() {
   currentQuiz.responses.forEach((response, index) => {
     if (response === null) return;
     answered++;
-    const question = quizById.get(currentQuiz.round[index].id);
-    if (correctQuizAnswer(question, response)) correct++;
-    else missed.push({ question, response });
+    if (response === 0) correct++;
+    else missed.push({ question: quizById.get(currentQuiz.round[index].id), response });
   });
   return { correct, answered, missed };
 }
-function quizAnswerLabel(question, answer) {
-  if (question.mode === 'recall') return answer;
-  return answer.toLocaleString('en-IN', {
-    minimumFractionDigits: question.digits ?? 0,
-    maximumFractionDigits: question.digits ?? 6,
-  }) + (question.unit === '%' ? '%' : ' ' + question.unit);
+function formulaNode(question, index) {
+  const formula = document.createElement('span');
+  formula.className = 'c2c-quiz-formula';
+  // MathML is authored in the bundled formula bank. The response only selects its index.
+  formula.innerHTML = question.options[index];
+  return formula;
 }
 function solutionNodes(question) {
   const explanation = document.createElement('p');
   explanation.textContent = question.reason;
-  const work = document.createElement('div');
-  work.className = 'c2c-quiz-worked';
-  // The worked equation is static MathML authored in the local question bank.
-  work.innerHTML = question.worked;
-  const slide = document.createElement('a');
-  slide.href = 'c2c-lectures.html?deck=' + question.topic + '&slide=' + question.slide;
-  slide.textContent = 'Open slide ' + question.slide;
-  slide.target = '_blank';
-  slide.rel = 'noopener';
-  slide.setAttribute('aria-label', slide.textContent + ' (new tab)');
-  return [explanation, work, slide];
+  const links = document.createElement('div');
+  links.className = 'formula-slide-links';
+  for (const [topic, slide] of Object.entries(question.sources)) {
+    const topicName = [...quiz.topic.options].find(option => option.value === topic)?.textContent ?? 'Lecture';
+    const link = document.createElement('a');
+    link.href = 'c2c-lectures.html?deck=' + topic + '&slide=' + slide;
+    link.textContent = topicName + ' · slide ' + slide;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', link.textContent + ' (new tab)');
+    links.append(link);
+  }
+  return [formulaNode(question, 0), explanation, links];
+}
+function questionPrompt(question) {
+  return 'Which formula gives ' + question.name + '?';
 }
 function renderQuizQuestion(moveFocus = true) {
   const { index, round, responses } = currentQuiz;
@@ -133,60 +126,41 @@ function renderQuizQuestion(moveFocus = true) {
   const response = responses[index];
   const checked = response !== null;
   const { correct, answered } = quizStats();
-
   setQuizView('round');
-  quiz['progress-label'].textContent = 'Question ' + (index + 1) + ' of ' + round.length;
+  quiz['progress-label'].textContent = 'Formula ' + (index + 1) + ' of ' + round.length;
   quiz.score.textContent = correct + ' correct of ' + answered + ' answered';
   quiz.progress.max = round.length;
   quiz.progress.value = answered;
-  quiz.prompt.textContent = question.prompt;
-  quiz.response.replaceChildren();
-  if (question.mode === 'recall') {
-    const choices = document.createElement('fieldset');
-    const legend = document.createElement('legend');
-    legend.className = 'sr';
-    legend.textContent = 'Choose one answer';
-    choices.append(legend);
-    for (const option of round[index].options) {
-      const label = document.createElement('label');
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'answer';
-      input.value = option;
-      input.checked = response === option;
-      label.append(input, document.createTextNode(option));
-      if (checked && option === question.answer) label.classList.add('quiz-correct');
-      if (checked && input.checked && option !== question.answer) label.classList.add('quiz-incorrect');
-      choices.append(label);
-    }
-    choices.disabled = checked;
-    quiz.response.append(choices);
-  } else {
+  quiz.prompt.textContent = questionPrompt(question);
+
+  const choices = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.className = 'sr';
+  legend.textContent = 'Choose one formula';
+  choices.append(legend);
+  for (const option of round[index].options) {
     const label = document.createElement('label');
     const input = document.createElement('input');
-    input.type = 'text';
-    input.inputMode = question.answer < 0 ? 'text' : 'decimal';
+    input.type = 'radio';
     input.name = 'answer';
-    input.autocomplete = 'off';
-    input.spellcheck = false;
-    input.value = checked ? String(response) : '';
-    input.readOnly = checked;
-    input.maxLength = 32;
-    label.className = 'c2c-quiz-number';
-    label.textContent = 'Enter a number (' + question.unit + ')';
-    label.append(input);
-    quiz.response.append(label);
+    input.value = String(option);
+    input.checked = response === option;
+    label.append(input, formulaNode(question, option));
+    if (checked && option === 0) label.classList.add('quiz-correct');
+    if (checked && input.checked && option !== 0) label.classList.add('quiz-incorrect');
+    choices.append(label);
   }
+  choices.disabled = checked;
+  quiz.response.replaceChildren(choices);
   quiz.message.textContent = '';
   quiz.check.hidden = checked;
   quiz.next.hidden = !checked;
-  quiz.next.textContent = index === round.length - 1 ? 'See results' : 'Next question';
+  quiz.next.textContent = index === round.length - 1 ? 'See results' : 'Next formula';
   quiz.feedback.hidden = !checked;
   if (checked) {
-    const right = correctQuizAnswer(question, response);
     const result = document.createElement('h3');
-    result.textContent = right ? 'Correct' : 'Correct answer · ' + quizAnswerLabel(question, question.answer);
-    quiz.feedback.dataset.result = right ? 'correct' : 'incorrect';
+    result.textContent = response === 0 ? 'Correct' : 'Correct formula';
+    quiz.feedback.dataset.result = response === 0 ? 'correct' : 'incorrect';
     quiz.feedback.replaceChildren(result, ...solutionNodes(question));
   }
   if (moveFocus) (checked ? quiz.feedback : quiz.prompt).focus();
@@ -194,17 +168,18 @@ function renderQuizQuestion(moveFocus = true) {
 function renderQuizReview(moveFocus = true) {
   const { correct, answered, missed } = quizStats();
   setQuizView('review');
-  quiz.total.textContent = correct + ' out of ' + answered + ' correct.';
+  quiz.total.textContent = correct + ' out of ' + answered + ' formulas correct.';
   quiz.retry.hidden = !missed.length;
   quiz.missed.replaceChildren();
   for (const { question, response } of missed) {
     const item = document.createElement('details');
     const summary = document.createElement('summary');
-    summary.textContent = question.prompt;
-    const comparison = document.createElement('p');
-    comparison.textContent = 'Your answer: ' + quizAnswerLabel(question, response) +
-      ' · Correct answer: ' + quizAnswerLabel(question, question.answer);
-    item.append(summary, comparison, ...solutionNodes(question));
+    summary.textContent = questionPrompt(question);
+    const chosen = document.createElement('p');
+    chosen.textContent = 'Your answer';
+    const answer = document.createElement('p');
+    answer.textContent = 'Correct formula';
+    item.append(summary, chosen, formulaNode(question, response), answer, ...solutionNodes(question));
     quiz.missed.append(item);
   }
   if (moveFocus) quiz.finish.focus();
@@ -213,24 +188,21 @@ function renderQuizReview(moveFocus = true) {
 quiz.settings.addEventListener('change', updateQuizCount);
 quiz.settings.addEventListener('submit', event => {
   event.preventDefault();
-  const pool = shuffled(quizPool());
-  const count = quiz.length.value === 'all' ? pool.length : Number(quiz.length.value);
-  if (pool.length) startQuiz(pool.slice(0, count));
+  const pool = quizPool();
+  if (pool.length) startQuiz(shuffled(pool));
 });
 resumeQuiz.addEventListener('click', () => renderQuizQuestion());
 quiz.question.addEventListener('submit', event => {
   event.preventDefault();
   const index = currentQuiz.index;
   if (currentQuiz.responses[index] !== null) return;
-  const question = quizById.get(currentQuiz.round[index].id);
   const value = new FormData(quiz.question).get('answer');
-  const response = question.mode === 'calculation' ? parseQuizNumber(value ?? '') : value;
-  if (response === null) {
-    quiz.message.textContent = question.mode === 'recall' ? 'Choose an answer first.' : 'Enter a number without the unit.';
+  if (value === null) {
+    quiz.message.textContent = 'Choose a formula first.';
     quiz.response.querySelector('input').focus();
     return;
   }
-  currentQuiz.responses[index] = response;
+  currentQuiz.responses[index] = Number(value);
   saveQuiz();
   renderQuizQuestion();
 });

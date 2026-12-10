@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8fd">
-<meta name="description" content="Recall the formula or work through the numbers. Check each answer and review the questions you miss.">
+<meta name="description" content="Choose the correct general equation for each formula. Every round covers all formulas in the selected topic.">
 <title>Formula practice · UTD 004 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
 <link rel="stylesheet" href="style.css?v=c2c-reference-formulas">
@@ -15,9 +15,9 @@
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=cao-diagrams"></script>
 <script defer src="finder.js?v=ds-c2c-papers"></script>
-<link rel="stylesheet" href="c2c-formulas.css">
-<script defer src="c2c-quiz-bank.js"></script>
-<script defer src="c2c-quiz.js"></script>
+<link rel="stylesheet" href="c2c-formulas.css?v=recall">
+<script defer src="c2c-quiz-bank.js?v=recall"></script>
+<script defer src="c2c-quiz.js?v=recall"></script>
 </head>
 <body class="c2c-formula-page" data-finder-subject="utd004">
 <a class="skip" href="#formula-main">Skip to content</a>
@@ -36,11 +36,11 @@
 </div></header>
 <main id="formula-main" class="c2c-formula-main" tabindex="-1">
   <header class="hero c2c-formula-hero">
-    <div class="hero-content"><div class="hero-meta"><span>UTD 004</span></div><h1>Formula practice</h1><p>Recall the formula or work through the numbers. Check each answer and review the questions you miss.</p></div>
+    <div class="hero-content"><div class="hero-meta"><span>UTD 004</span></div><h1>Formula practice</h1><p>Choose the correct general equation for each formula. Every round covers all formulas in the selected topic.</p></div>
     <a class="secondary" href="c2c-formulas.html">Formula library</a>
   </header>
   <section class="panel c2c-quiz-panel" aria-labelledby="quiz-setup-title" id="quiz-setup">
-    <h2 id="quiz-setup-title" tabindex="-1">Set up a round</h2>
+    <h2 id="quiz-setup-title" tabindex="-1">Choose a topic</h2>
     <form id="quiz-settings" class="c2c-quiz-settings">
       <label for="quiz-topic">Topic <select id="quiz-topic"><option value="all">All topics</option>
           <option value="c2c-cash-flow">Cash flow</option>
@@ -48,12 +48,6 @@
           <option value="c2c-market-capitalisation">Market capitalisation</option>
           <option value="c2c-gst">GST</option>
           <option value="c2c-case-study">FluorCo case study</option></select></label>
-      <label for="quiz-mode">Question type
-        <select id="quiz-mode"><option value="all">Mixed</option><option value="recall">Formula recall</option><option value="calculation">Calculations</option></select>
-      </label>
-      <label for="quiz-length">Round size
-        <select id="quiz-length"><option value="10">10 questions</option><option value="5">5 questions</option><option value="all">Full question bank</option></select>
-      </label>
       <p class="footnote" id="quiz-available" role="status"></p>
       <button class="preview-button" type="submit">Start quiz</button>
     </form>
@@ -69,7 +63,7 @@
       <div class="c2c-quiz-buttons">
         <button class="preview-button" id="quiz-check" type="submit">Check answer</button>
         <button class="secondary" id="quiz-next" type="button" hidden>Next question</button>
-        <button class="secondary" id="quiz-settings-link" type="button">Quiz settings</button>
+        <button class="secondary" id="quiz-settings-link" type="button">Choose topic</button>
       </div>
     </form>
     <div class="c2c-quiz-feedback" id="quiz-feedback" tabindex="-1" hidden></div>
