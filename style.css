@@ -2086,7 +2086,7 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 }
 .diagram-page .diagram-card { position: relative; }
 
-.lecture-formulas { width: min(920px, 94vw); }
+.lecture-formulas { width: min(1060px, 94vw); }
 .lecture-formula-heading {
   position: sticky;
   top: 0;
@@ -2101,7 +2101,26 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 }
 .lecture-formula-heading h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.45rem); }
 .lecture-formula-heading p { margin: 3px 0 0; color: var(--muted); font-size: .85rem; }
-.lecture-formula-content { padding: 2px clamp(12px, 3vw, 22px) 14px; font-size: .9rem; }
+.lecture-formula-content { padding: 10px clamp(12px, 3vw, 22px) 16px; font-size: .9rem; }
+.lecture-formula-section { margin-block: 8px; }
+.lecture-formula-section > summary {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--surface-low);
+  font-weight: 700;
+  cursor: pointer;
+}
+.lecture-formula-section[open] > summary { margin-bottom: 8px; }
+.lecture-formula-section > .footnote { margin: 8px 0 12px; }
+.formula-explanation {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.formula-slide-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .lecture-formula-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
 .lecture-formula-scroll table { min-width: 32rem; }
 .lecture-formula-scroll :is(th, td) { padding: 9px 11px; vertical-align: top; }
@@ -2115,7 +2134,7 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 .formula-math-line { display: block; margin-block: 2px 5px; }
 .lecture-formula-scroll math { font-size: 1.04em; math-style: normal; }
 .lecture-formula-scroll td p { margin: 0 0 5px; }
-.lecture-formula-scroll tbody th { width: 21%; }
+.lecture-formula-scroll tbody th { width: 32%; }
 .lecture-page[data-subject="c2c"] { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 741px) and (max-width: 1350px) {
   .lecture-page[data-subject="c2c"] .site-tabs :is(a, .finder-open) { padding-inline: 8px; }
