@@ -9,6 +9,8 @@ const deckLabel = deck => deck.section || (isErm || isCao ? 'Unit ' : 'Lecture '
 const pageLabel = deck => (deck.section || deck.pageMode) ? 'Page' : 'Slide';
 const pageCount = deck => `${deck.count} ${pageLabel(deck).toLowerCase()}s`;
 const sourcePdf = byId('lecture-pdf');
+const formulaButton = byId('lecture-formula-button');
+formulaButton?.addEventListener('click', () => byId('lecture-formulas').showModal());
 const position = {deck:null, slide:1};
 const documents = new Map();
 const image = byId('lecture-slide');
@@ -338,6 +340,7 @@ function showSlide(slide, updateAddress=true, fromScroll=false) {
 
 function showDeck(deck, slide, fromClick=false) {
   position.deck = deck;
+  if (formulaButton) formulaButton.hidden = formulaButton.dataset.formulaDeck !== deck.id;
   const original = byId('lecture-original');
   if (original) {
     original.hidden = !deck.filename.endsWith('.pptx');

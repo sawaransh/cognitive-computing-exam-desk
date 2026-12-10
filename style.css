@@ -2085,3 +2085,29 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
   .diagram-page .cao-pins ul { inset-inline: auto 0; }
 }
 .diagram-page .diagram-card { position: relative; }
+
+.lecture-formulas { width: min(920px, 94vw); }
+.lecture-formula-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px clamp(12px, 3vw, 22px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.lecture-formula-heading h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.45rem); }
+.lecture-formula-heading p { margin: 3px 0 0; color: var(--muted); font-size: .85rem; }
+.lecture-formula-content { padding: 2px clamp(12px, 3vw, 22px) 14px; font-size: .9rem; }
+.lecture-formula-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+.lecture-formula-scroll table { min-width: 32rem; }
+.lecture-formula-scroll :is(th, td) { padding: 9px 11px; vertical-align: top; }
+.lecture-formula-scroll tbody th { text-align: left; color: var(--ink); }
+.lecture-formula-scroll tbody a { white-space: nowrap; }
+@media (max-width: 580px) {
+  .lecture-formula-scroll table { min-width: 0; table-layout: fixed; font-size: .79rem; }
+  .lecture-formula-scroll :is(th, td) { padding: 7px 6px; overflow-wrap: anywhere; }
+}

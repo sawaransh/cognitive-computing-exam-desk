@@ -7,11 +7,11 @@
 <meta name="description" content="Browse and read the C2C course material.">
 <title>Lectures · UTD 004 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=viewport-layout">
+<link rel="stylesheet" href="style.css?v=cash-flow-formulas">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="c2c-lecture-catalog.js"></script>
-<script defer src="lecture-viewer.js?v=viewport-layout"></script>
+<script defer src="lecture-viewer.js?v=cash-flow-formulas"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="study-backup.js?v=cao-diagrams"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
@@ -86,8 +86,38 @@
     <footer class="lecture-files">
       <p id="lecture-source" class="footnote"></p>
       <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+      <button class="secondary" type="button" id="lecture-formula-button" data-formula-deck="c2c-cash-flow" aria-haspopup="dialog" aria-controls="lecture-formulas" hidden>Formula sheet</button>
       <a id="lecture-original" class="secondary" download>Download PowerPoint</a>
     </footer>
   </section>
 </main>
+<dialog class="lecture-formulas" id="lecture-formulas" aria-labelledby="formula-heading">
+  <header class="lecture-formula-heading">
+    <div><h2 id="formula-heading">Cash flow formula sheet</h2><p>UTD 004 · Lecture 1</p></div>
+    <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+  </header>
+  <div class="lecture-formula-content">
+    <p>Δ means closing balance minus opening balance. Subtract an increase in receivables or inventory and add a decrease.</p>
+    <div class="lecture-formula-scroll" role="region" aria-label="Cash flow formula table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Formula</th><th scope="col">Lecture example</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Operating cash flow (CFO / OCF)</th><td>Net income + depreciation − Δreceivables − Δinventory</td><td>45,000 + 8,000 + 4,000 − 6,000 = 51,000 <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=10" aria-label="View Operating cash flow (CFO / OCF) on slide 10">Slide 10</a></td></tr>
+        <tr><th scope="row">Investing cash flow (CFI)</th><td>Cash proceeds from asset sales − cash paid for asset purchases</td><td>12,000 − 25,000 = −13,000 <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=10" aria-label="View Investing cash flow (CFI) on slide 10">Slide 10</a></td></tr>
+        <tr><th scope="row">Financing cash flow (CFF)</th><td>Borrowing and share proceeds − debt repayments − cash dividends</td><td>20,000 − 10,000 − 5,000 = 5,000 <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=10" aria-label="View Financing cash flow (CFF) on slide 10">Slide 10</a></td></tr>
+        <tr><th scope="row">Net cash change and closing cash</th><td>Net change = CFO + CFI + CFF. Closing cash = opening cash + net change.</td><td>Net change: 51,000 − 13,000 + 5,000 = 43,000. Closing: 15,000 + 43,000 = 58,000. <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=10" aria-label="View Net cash change and closing cash on slide 10">Slide 10</a></td></tr>
+        <tr><th scope="row">Operating cash flow ratio</th><td>CFO ÷ current liabilities</td><td>120,000 ÷ 80,000 = 1.5× <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=21" aria-label="View Operating cash flow ratio on slide 21">Slide 21</a></td></tr>
+        <tr><th scope="row">Cash flow to debt ratio</th><td>CFO ÷ total debt</td><td>120,000 ÷ 300,000 = 40% <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=22" aria-label="View Cash flow to debt ratio on slide 22">Slide 22</a></td></tr>
+        <tr><th scope="row">Cash interest coverage</th><td>(CFO + interest paid + taxes paid) ÷ interest paid</td><td>(120,000 + 10,000 + 30,000) ÷ 10,000 = 16× <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=23" aria-label="View Cash interest coverage on slide 23">Slide 23</a></td></tr>
+        <tr><th scope="row">Capital expenditure coverage</th><td>CFO ÷ capital expenditure</td><td>120,000 ÷ 50,000 = 2.4× <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=24" aria-label="View Capital expenditure coverage on slide 24">Slide 24</a></td></tr>
+        <tr><th scope="row">Dividend coverage</th><td>CFO ÷ cash dividends paid</td><td>120,000 ÷ 20,000 = 6× <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=25" aria-label="View Dividend coverage on slide 25">Slide 25</a></td></tr>
+        <tr><th scope="row">Cash flow margin</th><td>CFO ÷ net sales. Multiply by 100 to report a percentage.</td><td>120,000 ÷ 600,000 = 20% <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=26" aria-label="View Cash flow margin on slide 26">Slide 26</a></td></tr>
+        <tr><th scope="row">Cash flow to net income</th><td>CFO ÷ net income</td><td>Compares cash generated by operations with reported profit. <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=19" aria-label="View Cash flow to net income on slide 19">Slide 19</a></td></tr>
+        <tr><th scope="row">Price to cash flow</th><td>Share price ÷ cash flow per share. Cash flow per share = CFO ÷ shares outstanding.</td><td>400 million ÷ 200 million = $2 per share. $20 ÷ $2 = 10×. <a href="c2c-lectures.html?deck=c2c-cash-flow&amp;slide=18" aria-label="View Price to cash flow on slide 18">Slide 18</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">The current liabilities coverage ratio on slide 15 is the same as the operating cash flow ratio. The interest coverage row follows the cash-basis example on slide 23. Slide 16 introduces an EBIT-based measure.</p>
+  </div>
+</dialog>
 </body></html>
