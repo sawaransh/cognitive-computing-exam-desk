@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8fd">
-<meta name="description" content="Official UML501 Machine Learning syllabus and lecture links.">
+<meta name="description" content="UML501 Machine Learning EST and MST syllabus sections with lecture links.">
 <title>Syllabus · UML 501 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
 <link rel="stylesheet" href="style.css?v=ucs510-search">
@@ -15,7 +15,7 @@
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=uml501-diagrams"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
-<script defer src="finder.js?v=uml501-worked"></script>
+<script defer src="finder.js?v=uml501-syllabus"></script>
 </head>
 <body data-finder-subject="uml501">
 <a class="skip" href="#erm-main">Skip to syllabus</a>
@@ -36,20 +36,31 @@
   <header class="hero erm-hero">
     <div class="hero-content"><div class="hero-meta"><span>UML 501</span></div><h1>Machine Learning syllabus</h1>
     <p>3 lecture hours and 2 lab hours per week · 4 credits</p></div>
-    <a class="secondary" href="lecture-originals/uml501-syllabus.jpg" target="_blank" rel="noopener">Open original syllabus <span aria-hidden="true">↗</span></a>
+    <a class="secondary" href="lecture-originals/uml501-syllabus.jpg" target="_blank" rel="noopener">Open original course syllabus <span aria-hidden="true">↗</span></a>
   </header>
-  <section class="panel erm-question">
-    <h2>Syllabus topics</h2>
+  <nav class="answer-nav" aria-label="Jump to syllabus section">
+    <a class="secondary" href="#est">EST syllabus</a>
+    <a class="secondary" href="#mst">MST syllabus</a>
+  </nav>
+  <section class="panel erm-question" id="est" aria-labelledby="est-heading">
+    <h2 id="est-heading">EST syllabus · End-Semester Test</h2>
     <ol class="erm-units">
-      <li id="topic-1"><h3>Introduction to Machine Learning</h3><p>Well-posed problems, designing a learning system, issues in machine learning, and learning associations, supervised, unsupervised and reinforcement learning.</p><a href="ml-lectures.html?deck=ml-01-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-2"><h3>Data Preprocessing</h3><p>Cleaning, integration, transformation and reduction, including large sustainability datasets, feature scaling by normalization and standardization, and train/test splits.</p><a href="ml-lectures.html?deck=ml-02-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-3"><h3>Regression</h3><p>Simple, multiple and polynomial regression. Applications to climate patterns, crop yield and economic growth. Evaluation using RMSE, MAE, correlation and R², plus regularization.</p><a href="ml-lectures.html?deck=ml-03-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-4"><h3>Classification</h3><p>Logistic regression, decision trees and information theory or Gini-based splits, random forests, Naive Bayes, k-nearest neighbours and SVMs. Evaluation includes sensitivity, specificity, precision and recall.</p><a href="ml-lectures.html?deck=ml-04-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-5"><h3>Clustering</h3><p>Partitioning, hierarchical and density-based methods, with applications to identifying poverty zones and air pollution levels.</p><a href="ml-lectures.html?deck=ml-05-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-6"><h3>Association Rule Learning</h3><p>Applications, basic rule-mining concepts, the naive algorithm and Apriori.</p><a href="ml-lectures.html?deck=ml-06-01&amp;slide=1">Open lectures</a></li>
-      <li id="topic-7"><h3>Artificial Neural Networks</h3><p>Applications, neural network representation and operation, and activation functions.</p><a href="ml-lectures.html?deck=ml-07-01&amp;slide=1">Open lectures</a></li>
-      <li id="lab"><h3>Laboratory work</h3><p>Implement preprocessing, simple and multiple linear regression, decision trees, random forests, Naive Bayes, k-nearest neighbours, SVM, k-means, Apriori and neural networks in Python, R, MATLAB, Mathematica or Weka.</p></li>
+      <li id="topic-1"><h3>Introduction to Machine Learning</h3><p>Well-posed learning problems, basic concepts, designing a learning system, and issues in machine learning. Types of learning include learning associations, supervised learning, unsupervised learning, and reinforcement learning.</p><a href="ml-lectures.html?deck=ml-01-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-2"><h3>Data Pre-processing</h3><p>Need for pre-processing. Data cleaning, integration, transformation, and reduction. Reducing large-scale sustainability datasets. Feature scaling through normalization and standardization. Splitting datasets into training and test sets.</p><a href="ml-lectures.html?deck=ml-02-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-3"><h3>Regression</h3><p>Linear, multiple linear, and polynomial regression. Predicting climate change patterns, crop yield, and economic growth. Evaluating regression models using root mean squared error (RMSE), mean absolute error (MAE), correlation, and R². Regularization methods.</p><a href="ml-lectures.html?deck=ml-03-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-4"><h3>Classification</h3><p>Need for and applications of classification. Logistic regression, decision trees, tree induction using information-theory and Gini-index splits, random forests, Naïve Bayes, K-nearest neighbours (K-NN), and support vector machines (SVM). Evaluation includes sensitivity, specificity, precision, and recall.</p><a href="ml-lectures.html?deck=ml-04-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-5"><h3>Clustering</h3><p>Need for and applications of clustering. Partitioning, hierarchical, and density-based methods. Applications include identifying poverty zones and analyzing air pollution levels.</p><a href="ml-lectures.html?deck=ml-05-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-6"><h3>Association Rules Learning</h3><p>Need for and applications of association rules. Basic association rule mining concepts, the naïve algorithm, and the Apriori algorithm.</p><a href="ml-lectures.html?deck=ml-06-01&amp;slide=1">Open lectures</a></li>
+      <li id="topic-7"><h3>Artificial Neural Networks</h3><p>Need for and applications of artificial neural networks. Network representation, how neural networks work, and activation functions.</p><a href="ml-lectures.html?deck=ml-07-01&amp;slide=1">Open lectures</a></li>
     </ol>
+  </section>
+  <section class="panel erm-question" id="mst" aria-labelledby="mst-heading">
+    <h2 id="mst-heading">MST syllabus · Mid-Semester Test</h2>
+    <p>The MST topic list is awaiting confirmation.</p>
+  </section>
+  <section class="panel erm-question" id="lab" aria-labelledby="lab-heading">
+    <h2 id="lab-heading">Course laboratory work</h2>
+    <p>Implement preprocessing, simple and multiple linear regression, decision trees, random forests, Naïve Bayes, K-nearest neighbours, SVM, k-means, Apriori, and neural networks in Python, R, MATLAB, Mathematica, or Weka.</p>
   </section>
 </main>
 </body>
