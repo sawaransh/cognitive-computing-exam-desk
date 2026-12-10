@@ -1957,3 +1957,131 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 }
 .ml-solution-figure figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
 .ml-boundary { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-dasharray: 5 3; }
+
+/* The diagram index keeps the controls in view and scrolls its results. */
+.diagram-page .diagram-library { padding-block: 12px; }
+.diagram-page .diagram-hero {
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 10px 16px;
+  gap: 6px 12px;
+  border-radius: var(--radius);
+}
+.diagram-page .diagram-hero h1 {
+  margin: 0 0 3px;
+  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+  line-height: 1.16;
+}
+.diagram-page .diagram-hero p { font-size: .83rem; line-height: 1.35; }
+.diagram-page .diagram-backup { width: auto; text-align: end; }
+.diagram-page .diagram-backup .backup-button { min-height: 36px; padding-inline: 10px; font-size: .81rem; }
+.diagram-page .diagram-backup .backup-status {
+  position: static;
+  width: auto;
+  max-width: 25ch;
+  margin: 3px 0 0;
+}
+.diagram-page .diagram-filters { padding: 7px 10px; gap: 5px 9px; }
+.diagram-page .diagram-filters label { gap: 3px; font-size: .76rem; }
+.diagram-page .diagram-filters :is(input, select, .select-trigger, #diagram-starred) { min-height: 37px; }
+.diagram-page .diagram-results { min-height: 0; padding: 0 2px; gap: 4px 8px; }
+.diagram-page .diagram-result-status { gap: 3px 7px; }
+.diagram-page .diagram-results #diagram-reset { min-height: 32px; padding-inline: 8px; font-size: .78rem; }
+.diagram-page .diagram-view-switch { padding: 2px; margin-inline-start: auto; }
+.diagram-page .diagram-view-switch button { min-height: 35px; padding-inline: 9px; font-size: .8rem; }
+.diagram-page .cao-pins {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border-color: var(--border);
+  border-radius: var(--pill);
+}
+.diagram-page .cao-pins summary { padding: 6px 10px; font-size: .8rem; }
+.diagram-page .cao-pins ul {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: -1px;
+  width: min(22rem, calc(100vw - 26px));
+  max-height: min(27dvh, 13rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 10px 12px 10px 26px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--elevation);
+}
+.diagram-page .cao-pins li + li { margin-top: 5px; }
+.diagram-workspace { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+
+@media (min-height: 560px) {
+  .diagram-page {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .diagram-page .diagram-library {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-self: stretch;
+    min-height: 0;
+    width: 100%;
+    margin-block: 0;
+  }
+  .diagram-workspace { min-height: 0; }
+  .diagram-workspace > :is(.diagram-grid, .diagram-split, .diagram-empty) { flex: 1; min-height: 0; }
+  .diagram-workspace .diagram-grid {
+    overflow: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    scrollbar-gutter: stable;
+    padding: 4px 6px 7px;
+    gap: 10px;
+  }
+  .diagram-workspace .diagram-split { align-items: stretch; gap: 10px; }
+  .diagram-workspace .diagram-split > * { min-height: 0; min-width: 0; max-height: none; }
+  .diagram-workspace .diagram-list { align-content: start; }
+  .diagram-workspace .diagram-detail { overflow: auto; overscroll-behavior: contain; border-radius: var(--radius); }
+  .diagram-workspace .diagram-detail .diagram-card { min-height: 100%; height: 100%; }
+  .diagram-workspace .diagram-detail .diagram-preview {
+    aspect-ratio: auto;
+    flex: 1 0 95px;
+    min-height: 0;
+    max-height: none;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .diagram-workspace .diagram-detail .diagram-card-body { flex: none; padding: 7px 12px; }
+  .diagram-workspace .diagram-detail .diagram-open { min-height: 34px; }
+  .diagram-workspace .diagram-empty { align-self: start; flex: none; }
+  .diagram-workspace :is(.diagram-grid, .diagram-list, .diagram-detail):focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 900px) {
+  .diagram-page .subject-prefix { display: none; }
+}
+@media (max-width: 740px) {
+  .diagram-page .diagram-library { padding: 7px 8px; }
+  .diagram-page .subject-switch { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .diagram-page .subject-switch a { flex: none; }
+  .diagram-page .diagram-hero { display: flex; flex-direction: row; align-items: center; padding: 7px 10px; }
+  .diagram-page .diagram-hero .hero-content > p { display: none; }
+  .diagram-page .diagram-filters { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 5px 7px; }
+  .diagram-page .diagram-filters label:first-child { grid-column: 1; }
+  .diagram-page .diagram-filters label[for=diagram-lecture] { grid-area: 2 / 1; }
+  .diagram-page .diagram-filters label[for=diagram-type] { grid-area: 2 / 2; }
+  .diagram-page #diagram-starred { grid-area: 1 / 2; }
+  .diagram-page .diagram-results { font-size: .76rem; }
+  .diagram-page .diagram-view-switch { margin-inline-start: 0; }
+}
+@media (max-width: 740px) and (min-height: 560px) {
+  .diagram-workspace .diagram-split { grid-template-rows: minmax(0, 31%) minmax(0, 1fr); gap: 6px; }
+  .diagram-workspace .diagram-list .diagram-pick { min-height: 42px; }
+  .diagram-workspace .diagram-detail .diagram-context { font-size: .8rem; }
+}
+@media (max-width: 740px) {
+  .diagram-page .diagram-results { position: relative; }
+  .diagram-page .cao-pins { position: static; }
+  .diagram-page .cao-pins ul { inset-inline: auto 0; }
+}
+.diagram-page .diagram-card { position: relative; }

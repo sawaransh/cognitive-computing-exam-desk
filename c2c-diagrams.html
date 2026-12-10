@@ -7,19 +7,19 @@
 <meta name="description" content="Browse key diagrams, flowcharts, and worked tables from the five C2C decks.">
 <title>Diagram index · UTD 004 · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=cao-diagrams">
+<link rel="stylesheet" href="style.css?v=diagram-workspace">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 <script defer src="study-backup.js?v=ds-c2c"></script>
 <script defer src="c2c-lecture-catalog.js"></script>
 <script defer src="c2c-diagram-catalog.js"></script>
-<script defer src="diagram-library.js?v=ds-c2c"></script>
+<script defer src="diagram-library.js?v=diagram-workspace"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=ds-c2c"></script>
 <script defer src="finder.js?v=ds-c2c-papers"></script>
 </head>
-<body data-finder-subject="utd004" data-subject="c2c">
+<body class="diagram-page" data-finder-subject="utd004" data-subject="c2c">
 <a class="skip" href="#diagram-heading">Skip to diagram index</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
@@ -45,8 +45,7 @@
       <p class="backup-status" id="diagram-backup-status" role="status"></p>
     </div>
   </header>
-  <p><a class="secondary" href="drive-backup.html">Google Drive backup</a></p>
-  <section aria-label="Browse lecture diagrams">
+  <section class="diagram-workspace" aria-label="Browse lecture diagrams">
     <div class="diagram-filters">
       <label>Search diagrams <input type="search" id="diagram-search" placeholder="Try cash flow, GST or FluorCo"></label>
       <label for="diagram-lecture">Lecture <select id="diagram-lecture"><option value="">All lectures</option></select></label>
@@ -58,17 +57,17 @@
         <p id="diagram-count" role="status"></p>
         <button class="secondary" type="button" id="diagram-reset" hidden>Clear filters</button>
       </div>
+      <details id="cao-pins" class="cao-pins"><summary>Starred diagrams (<span id="cao-pin-count">0</span>)</summary><ul></ul></details>
       <div class="diagram-view-switch" role="group" aria-label="Diagram layout">
         <button type="button" data-diagram-view="large" aria-pressed="true">Large</button>
         <button type="button" data-diagram-view="compact" aria-pressed="false">Compact</button>
         <button type="button" data-diagram-view="list" aria-pressed="false">List + Preview</button>
       </div>
     </div>
-    <details id="cao-pins" class="cao-pins"><summary>Starred diagrams (<span id="cao-pin-count">0</span>)</summary><ul></ul></details>
-    <div id="diagram-grid" class="diagram-grid"></div>
+    <div id="diagram-grid" class="diagram-grid" role="region" aria-label="Diagram results" tabindex="0"></div>
     <div id="diagram-split" class="diagram-split" hidden>
       <div id="diagram-list" class="diagram-list panel" role="region" aria-label="Diagram list" tabindex="0"></div>
-      <div id="diagram-detail" class="diagram-detail" role="region" aria-label="Selected diagram preview" aria-live="polite"></div>
+      <div id="diagram-detail" class="diagram-detail" role="region" aria-label="Selected diagram preview" tabindex="0" aria-live="polite"></div>
     </div>
     <p class="diagram-empty panel" id="diagram-empty" hidden></p>
   </section>

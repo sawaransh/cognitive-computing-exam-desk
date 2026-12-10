@@ -79,6 +79,7 @@
     preview.setAttribute('aria-label',`Preview ${diagram.title} on its original slide (new tab)`);
     const image = card.querySelector('img');
     const asset = `${diagram.deck}/${diagram.slide}.webp`;
+    if (!showStar) image.loading = 'eager';
     image.src = showStar ? `slide-previews/screen/${asset}` : `lectures/${asset}`;
     card.querySelector('.diagram-type').textContent = diagram.type;
     card.querySelector('.diagram-source').textContent = slideLabel(diagram);
@@ -98,6 +99,7 @@
     if (renderedDiagram === diagram) return;
     renderedDiagram = diagram;
     detail.replaceChildren(...(diagram ? [makeCard(diagram,false)] : []));
+    detail.scrollTop = 0;
   }
 
   function makeRow(diagram) {
@@ -112,9 +114,7 @@
       list.querySelector('.diagram-pick[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
       pick.setAttribute('aria-pressed','true');
       showPreview(diagram);
-      if (matchMedia('(max-width: 740px)').matches && detail.getBoundingClientRect().bottom > window.innerHeight) {
-        detail.scrollIntoView({block:'start'});
-      }
+
     });
     prepareStar(row.querySelector('.diagram-star'),diagram);
     return row;
@@ -168,7 +168,9 @@
       list.replaceChildren(...ordered.map(makeRow));
       list.scrollTop = listOffset;
     } else {
+      const gridOffset = grid.scrollTop;
       grid.replaceChildren(...ordered.map(diagram=>makeCard(diagram)));
+      grid.scrollTop = gridOffset;
     }
     if (matchingFocus) (active.querySelector(matchingFocus) || starredFilter).focus({preventScroll:true});
   }
